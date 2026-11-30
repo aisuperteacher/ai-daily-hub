@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>每日科技工作简报｜2026-11-30（历史补编）</title><style>body{margin:0;background:#f4f4ef;color:#14221f;font:1.05rem/1.75 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:1.1rem}header{border-top:.65rem solid #d66c30;padding:2rem 1rem 1rem}article,nav,aside{padding:1rem 1.25rem;background:#fff;border:1px solid #afbcb3;border-radius:.5rem;margin:1rem 0}h1,h2{line-height:1.28;margin:.35rem 0}h1{font-size:clamp(1.65rem,5vw,2.8rem)}h2{font-size:1.38rem}a{color:#104c61;overflow-wrap:anywhere}p{margin:.6rem 0}.tag{font-weight:700;color:#07553a}</style></head><body><main><header><span class="tag">科技工作简报 · 事后补编 · 北京时间</span><h1>每日科技工作简报｜2026-11-30（历史补编）</h1><p>11 月 30 日缺期事后补编，不是原自动化输出。主要回顾 11 月 29 日官方公告至北京时间 30 日早间的窗口。仅给本地日期的出处按原文标注；较新的指南仅用来核对行为，不当成当时另一条发布。</p></header><nav aria-label="五条速览"><h2>五条速览</h2><ol>
+<li><a href="#item-1">AgentCore 把实际结账接入对话，但仍需要顾客批准具体购物车</a></li>
+<li><a href="#item-2">Spring AI Alibaba v2.1.0.1 分开升级代码和切换检查点格式</a></li>
+<li><a href="#item-3">AgentCore Runtime V2 新增 x86-64 容器目标</a></li>
+<li><a href="#item-4">OpenSearch 3.9+ 提供冷热分层的超大向量检索</a></li>
+<li><a href="#item-5">AWS 的开源工作负载选址工具把跨云取舍做成可审阅评分</a></li>
+</ol></nav>
+<article id="item-1"><h2>1｜AgentCore 把实际结账接入对话，但仍需要顾客批准具体购物车</h2><p class="tag">金融科技｜AWS · 官方 11 月 29 日</p><p>AWS 让商家的购物 Agent 通过统一支付意图接入 Stripe、PayPal 和 Amazon Pay。顾客先批准确切商家、商品及总额，再通过支付方控件完成认证及支付；模型不持有卡号或支付网关密钥。</p>
+<p><strong>关键事实：</strong>公告列出美国北弗吉尼亚、俄亥俄、俄勒冈，以及欧洲爱尔兰、巴黎五个区域。支持即扣或后来捕获款项；商户仍负责其原有退款和争议流程，支付提供方移动资金。</p>
+<p><strong>为什么值得关注：</strong>先区分顾客批准订单、支付方验证身份、资金实际捕获三个状态。只有核实的结果才算资金事件；Agent 说“已买好”不能作为发货或账务记录。</p>
+<p><strong>工程行动：</strong>用模拟订单覆盖四种边界：批准后改价必须重批、超时先按业务键查现有支付意图、异步回调不能重复履约、取消和退款走各自状态。无需真实支付。</p>
+<p>来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/" rel="noopener noreferrer">AWS 发布公告</a>；<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html" rel="noopener noreferrer">AgentCore 商家结账技术文档</a></p></article>
+<article id="item-2"><h2>2｜Spring AI Alibaba v2.1.0.1 分开升级代码和切换检查点格式</h2><p class="tag">Java 与 AI 工程｜Alibaba · GitHub 11 月 29 日</p><p>已有工作流存储在混合版本期中，新框架保持写入旧进度格式。待所有读写实例升级、停收新作业并排空写入且保留可恢复备份后，团队再显式启用新格式。</p>
+<p><strong>关键事实：</strong>发布说明给出 Spring AI 2.1.0 与 Spring Boot 4.2.0 基线。指南演练了 PostgreSQL 的同一审批线程跨格式恢复：切换前验证旧实例能读新实例写的旧格式，切换后新实例恢复暂停任务。</p>
+<p><strong>为什么值得关注：</strong>应用包版本能降回去，并不等同于持久化数据能降回去；格式切换后若必须退回 2.1.0.0，应使用切换前恢复点，之后的进度不在该快照里。已产生的外部工单也不能靠恢复检查点回滚。</p>
+<p><strong>工程行动：</strong>在隔离库暂停一条合成审批，验证两个版本在混部期间读写兼容。切换后恢复同一线程，测试重复投递只生成一个工单，记录恢复点与外部流水如何核对。</p>
+<p>来源：<a href="https://github.com/alibaba/spring-ai-alibaba/releases/tag/v2.1.0.1" rel="noopener noreferrer">Spring AI Alibaba v2.1.0.1 官方发布</a>；<a href="https://java2ai.com/docs/frameworks/graph-core/core/checkpoint-rolling-upgrade/" rel="noopener noreferrer">官方滚动升级与回退指南</a></p></article>
+<article id="item-3"><h2>3｜AgentCore Runtime V2 新增 x86-64 容器目标</h2><p class="tag">云平台｜AWS · 官方 11 月 29 日</p><p>AgentCore Runtime V2 的 microVM 在支持的区域增加 x86-64 选项，因此仅提供 Linux x86-64 构建的原生依赖有了新的部署目标。ARM64 仍是默认；操作系统与 CPU 是两层兼容性，Windows x64 二进制不能因此直接运行。</p>
+<p><strong>关键事实：</strong>AWS 详细指南写明 CPU 架构创建后不可变；UpdateAgentRuntime 请求可指定平台版本，但没有 CPU 配置字段。公告用词较宽，实施以独立新建目标而非就地切换为准。</p>
+<p><strong>为什么值得关注：</strong>对既有 ARM 部署，迁移需要验证新镜像和运行行为，也要交接流量、在途任务及业务状态。只变镜像标签不会把包里编译好的原生库变成另一种指令集。</p>
+<p><strong>工程行动：</strong>从镜像清单核对 linux/amd64，然后在同架构测试实例上加载真实构建的依赖并跑一条合成请求；为新端点安排独立小流量和回滚，不假设旧会话会迁移。</p>
+<p>来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/" rel="noopener noreferrer">AWS x86 发布公告</a>；<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html" rel="noopener noreferrer">AWS Runtime microVM 文档</a>；<a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateAgentRuntime.html" rel="noopener noreferrer">AWS UpdateAgentRuntime 请求参考</a></p></article>
+<article id="item-4"><h2>4｜OpenSearch 3.9+ 提供冷热分层的超大向量检索</h2><p class="tag">搜索与数据基础设施｜AWS · 官方 11 月 29 日</p><p>AWS 公告中，单个 OpenSearch Service 域可承载万亿级向量，常访问集合放热层，较少访问的数据仍可在较低成本层查写。容量来自半精度、紧凑编码、重打分和按需载入等组合，而不是单一步骤。</p>
+<p><strong>关键事实：</strong>官方发布给出热数据 p90 低于 25 毫秒及召回率高于 90% 的陈述，并对照默认设置宣称单位向量成本降低超过 40 倍。这不是端到端 RAG 延迟、冷查询结果或实际团队账单的保证；有关配置采用 OpenSearch 3.9 及以上并核对 OI2 和区域条件。</p>
+<p><strong>为什么值得关注：</strong>企业知识库纳入历史客服资料时，分层可能比一律放热存储便宜，但冷集可能是实际合规查询最常命中的地方。只测随机近邻会掩盖业务效果和租户约束。</p>
+<p><strong>工程行动：</strong>用带真值的合成查询和租户过滤建立基线，分冷热记录 recall@k、p95、建索引时间和处理存储成本。把“关联到本租户证据”作为单独验收项。</p>
+<p>来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/opensearch-trillion-scale-vectors/" rel="noopener noreferrer">AWS OpenSearch 发布公告</a></p></article>
+<article id="item-5"><h2>5｜AWS 的开源工作负载选址工具把跨云取舍做成可审阅评分</h2><p class="tag">架构决策｜AWS · 官方 11 月 29 日</p><p>Multicloud Placement Advisor 用优先级、可移植性及组织能力问卷来计算工作负载的上云选址建议。模型帮助明晰输入，评分由多属性效用方法生成；建议用来做决策依据，不自动迁移任何应用。</p>
+<p><strong>关键事实：</strong>官方将工具按 Apache 2.0 发布，列出偏差、锁定、财务、集中度及合规五类风险。项目说明指出分析调用 Bedrock 会计费；开源不等于零运行成本或云厂商中立结论。</p>
+<p><strong>为什么值得关注：</strong>架构评审最费工的通常不是画图，而是说清为什么这个系统必须留、可以迁或应该拆开。公开评分理由和假设可以减少单凭某个团队经验拍板。</p>
+<p><strong>工程行动：</strong>先用虚构的支付网关和报表服务做双案例，改变数据驻留与可替代成本权重，看推荐是否稳定。把任何法规硬约束放在打分前，不能因总分高而覆盖它。</p>
+<p>来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/multicloud-placement-advisor/" rel="noopener noreferrer">AWS 发布公告</a>；<a href="https://github.com/awslabs/multicloud-placement-advisor" rel="noopener noreferrer">AWS Labs 项目与使用说明</a></p></article>
+<aside><h2>行动优先级</h2><p>把“批准、写入、回查”画成一张状态图：支付和审批分别做一次响应丢失模拟；云迁移每次只改一个维度，先拿原生依赖、查询延迟和回滚数据做证据。</p></aside></main></body></html>

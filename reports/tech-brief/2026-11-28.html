@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>每日科技工作简报｜2026-11-28（历史补编）</title><style>body{margin:0;background:#f4f4ef;color:#14221f;font:1.05rem/1.75 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:1.1rem}header{border-top:.65rem solid #d66c30;padding:2rem 1rem 1rem}article,nav,aside{padding:1rem 1.25rem;background:#fff;border:1px solid #afbcb3;border-radius:.5rem;margin:1rem 0}h1,h2{line-height:1.28;margin:.35rem 0}h1{font-size:clamp(1.65rem,5vw,2.8rem)}h2{font-size:1.38rem}a{color:#104c61;overflow-wrap:anywhere}p{margin:.6rem 0}.tag{font-weight:700;color:#07553a}</style></head><body><main><header><span class="tag">科技工作简报 · 事后补编 · 北京时间</span><h1>每日科技工作简报｜2026-11-28（历史补编）</h1><p>11 月 28 日缺期事后补编，不是原自动化输出。以 11 月 27 日至 28 日早间为编辑窗口；只有日期的厂商公告保留原站日期，不推断北京时间分钟级首发时间。以下均取公开原始来源。</p></header><nav aria-label="五条速览"><h2>五条速览</h2><ol>
+<li><a href="#item-1">欧洲即时支付 TIPS 完成新版报文切换</a></li>
+<li><a href="#item-2">Neptune Graph Sessions 为间歇型图任务提供空闲停算</a></li>
+<li><a href="#item-3">TrueLayer 用银行授权额度演示 Agent 开放银行结账</a></li>
+<li><a href="#item-4">Google 托管 Spark on GKE v2 进入私有预览</a></li>
+<li><a href="#item-5">Devin 群组共享可以开启 Bot 间消息</a></li>
+</ol></nav>
+<article id="item-1"><h2>1｜欧洲即时支付 TIPS 完成新版报文切换</h2><p class="tag">金融科技｜ECB · 法兰克福 11 月 27 日，最终状态折合北京时间 11 月 28 日凌晨</p><p>欧洲央行公告确认，TIPS 的 11 月版本部署已完成，新报文格式在两个方向均已启用。滚动窗口中，参与机构可发送旧版或新版报文，但平台返回的仍是旧版；不能把这段兼容窗口理解成两个方向同时切换。</p>
+<p><strong>关键事实：</strong>状态页最终公告记录为当地 18:50，对应北京时间次日 01:50。这是公告时间而非实际切换时刻，也不表示 T2、T2S 或 ECMS 在相同时刻完成。</p>
+<p><strong>为什么值得关注：</strong>支付网关的序列化与反序列化应独立配置。只做新版往返测试，会漏掉“发送新报文、接收旧报文”这类迁移中间态。</p>
+<p><strong>工程行动：</strong>建三组契约用例：旧到旧、双写能力下的新发旧收、切换完成后的新到新；将回执、拒绝码和重试幂等都纳入，并给格式异常配置单独告警。</p>
+<p>来源：<a href="https://www.ecb.europa.eu/paym/target/html/tips_history.ga.html" rel="noopener noreferrer">欧洲央行 TIPS 运行状态（含 27 日记录）</a>；<a href="https://www.ecb.europa.eu/press/intro/news/html/ecb.mipnews260904.en.html" rel="noopener noreferrer">欧洲央行 TARGET 变更通知</a></p></article>
+<article id="item-2"><h2>2｜Neptune Graph Sessions 为间歇型图任务提供空闲停算</h2><p class="tag">云基础设施｜AWS · 官方 11 月 27 日</p><p>AWS 在 Neptune Analytics 增加 Graph Sessions，针对时不时才被访问的图任务自动调整算力。图和数据会保留；下一次查询会启动计算，因此它不是每次都从原始数据重建的临时图。</p>
+<p><strong>关键事实：</strong>起始规格为 4 或 8 s-NCU，内存上限分别可到 8 或 16 s-NCU；计算空闲 15 分钟后可停，厂商称查询到来后可在秒级恢复。没有依据把这描述为总账单归零。</p>
+<p><strong>为什么值得关注：</strong>多租户 GraphRAG 若常常按会话或任务建图，原先需要在租户隔离和常驻成本间二选一。停算提供第三种选择，但冷启动时间、图容量和持久存储仍是预算项。</p>
+<p><strong>工程行动：</strong>在两个合成租户上测首次启动与越过闲置阈值后的查询 P95，跟踪持续请求及图存储费用，并与共享图加租户过滤的方案对照。</p>
+<p>来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available/" rel="noopener noreferrer">AWS 上线公告</a>；<a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/doc-history.html" rel="noopener noreferrer">Neptune Analytics 更新历史</a></p></article>
+<article id="item-3"><h2>3｜TrueLayer 用银行授权额度演示 Agent 开放银行结账</h2><p class="tag">支付产品｜TrueLayer · 官方 11 月 27 日，监管展示 11 月 26 日</p><p>TrueLayer 和 Papa Johns 在英国 FCA 沙盒中演示了对话式购物后从关联银行账户付款，参与银行包括 Lloyds 和 NatWest。银行授权留在银行应用，Agent 不接触账户凭据；沙盒演示不是公开全面上线的承诺。</p>
+<p><strong>关键事实：</strong>试点中，顾客关联银行账户时可在银行侧设消费额度；监管展示在 11 月 26 日举行，TrueLayer 的公开文章次日发布。</p>
+<p><strong>为什么值得关注：</strong>对支付应用，商品推荐、顾客意愿、银行授权和实际扣款可以由不同组件处理。即使模型误解购物意图，金额约束也不能只依赖提示词。</p>
+<p><strong>工程行动：</strong>用模拟支付接口验收：超额拒绝；购物车内容变更后重新确认；付款响应丢失先查状态再重试；撤销银行授权后不发起新扣款。无需真实交易。</p>
+<p>来源：<a href="https://truelayer.com/newsroom/announcements/papa-johns-truelayer-agentic-pay-by-bank/" rel="noopener noreferrer">TrueLayer 试点原文</a></p></article>
+<article id="item-4"><h2>4｜Google 托管 Spark on GKE v2 进入私有预览</h2><p class="tag">数据平台｜Google Cloud · 官方 11 月 27 日</p><p>Google 公告让托管 Apache Spark 作业在 Standard GKE 集群上原生运行的新一代方案进入私有预览。它不是一般可用功能，试用需要相应项目加入许可名单。</p>
+<p><strong>关键事实：</strong>v2 的公开说明明确写的是 Standard GKE 与 Private Preview；不要把托管 Spark 其他部署形态的版本、区域或性能数据直接套用。</p>
+<p><strong>为什么值得关注：</strong>对于已有 K8s 运营团队，统一权限、网络与容量管理可能更方便；混部也有可能让日常 Web 服务与批任务争抢资源。</p>
+<p><strong>工程行动：</strong>先用同一套非敏感分区数据比较现有平台与预览路线，记录排队时间、任务失败后恢复、节点成本和跨命名空间权限；试验无法得到的能力不写进生产承诺。</p>
+<p>来源：<a href="https://docs.cloud.google.com/managed-spark/docs/release-notes#November_27_2026" rel="noopener noreferrer">Google Cloud 托管 Spark 更新日志</a></p></article>
+<article id="item-5"><h2>5｜Devin 群组共享可以开启 Bot 间消息</h2><p class="tag">AI 编程｜Cognition · 官方 11 月 27 日</p><p>Devin 更新允许用群组共享来开启组内 Bot 间消息，并更新了 Bot 夜间整理记忆时所用的规则。发布说明未给出复用记忆后正确率或吞吐提升的量化证据。</p>
+<p><strong>关键事实：</strong>该条变更面向群组里的 Bot；“可开启”不等于所有组织已默认开启。相同日期还改了工作区和界面，不能把界面可用与协同授权混为一谈。</p>
+<p><strong>为什么值得关注：</strong>分工 Bot 可以把 PR 上游分析交给测试 Bot，但消息发送者的分享范围不应自动成为目标 Bot 的工具权限。</p>
+<p><strong>工程行动：</strong>先用两个只读 Bot 测一条带稳定任务 ID 的交接；检查重复投递、无权接收及应停机的条件，让合并代码和发布继续由独立授权控制。</p>
+<p>来源：<a href="https://docs.devin.ai/release-notes/overview" rel="noopener noreferrer">Devin 官方更新日志</a></p></article>
+<aside><h2>行动优先级</h2><p>优先做两项低成本测试：对支付报文独立验证入站/出站版本；对 Agent 审批后的超时重试验证外部效果只发生一次。云产品先用合成负载试验，再评估真实成本。</p></aside></main></body></html>

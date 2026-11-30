@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 136
+    "verified_full_reports": 144
   },
   "categories": [
     {
@@ -17,6 +17,27 @@
       "description": "逐日核对 OpenAI、Anthropic、Google、xAI、Z.ai、DeepSeek、腾讯、阿里、Kimi、字节、TypeSafe、Meta、百度的官方变化，附工程实践与版本迁移。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-11-30",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-30（补刊）",
+          "label": "2026-11-30",
+          "path": "reports/official-ai/2026-11-30.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-29",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-29（补刊）",
+          "label": "2026-11-29",
+          "path": "reports/official-ai/2026-11-29.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-28",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-28（补刊）",
+          "label": "2026-11-28",
+          "path": "reports/official-ai/2026-11-28.html",
+          "kind": "full"
+        },
         {
           "date": "2026-11-24",
           "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-24（13 家厂商完整版）",
@@ -444,6 +465,20 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-11-30",
+          "title": "GitHub 热榜日报｜2026-11-30（补刊）",
+          "label": "2026-11-30",
+          "path": "reports/github-trending/2026-11-30.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-29",
+          "title": "GitHub 热榜日报｜2026-11-29（补刊）",
+          "label": "2026-11-29",
+          "path": "reports/github-trending/2026-11-29.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-11-28",
           "title": "GitHub 热榜日报｜2026-11-28（8 个仓库完整分析）",
           "label": "2026-11-28 · LoopForge / Arcane / StarRocks",
@@ -868,6 +903,27 @@
       "description": "每日精选有业务与工程价值的 AI、云计算、GitHub、数字银行和全球科技新闻。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-11-30",
+          "title": "每日科技工作简报｜2026-11-30（历史补编）",
+          "label": "2026-11-30",
+          "path": "reports/tech-brief/2026-11-30.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-29",
+          "title": "每日科技工作简报｜2026-11-29（历史补编）",
+          "label": "2026-11-29",
+          "path": "reports/tech-brief/2026-11-29.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-28",
+          "title": "每日科技工作简报｜2026-11-28（历史补编）",
+          "label": "2026-11-28",
+          "path": "reports/tech-brief/2026-11-28.html",
+          "kind": "full"
+        },
         {
           "date": "2026-11-16",
           "title": "每日科技工作简报｜2026 年 11 月 16 日",

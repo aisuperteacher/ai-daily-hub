@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>每日科技工作简报｜2026-11-29（历史补编）</title><style>body{margin:0;background:#f4f4ef;color:#14221f;font:1.05rem/1.75 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:1.1rem}header{border-top:.65rem solid #d66c30;padding:2rem 1rem 1rem}article,nav,aside{padding:1rem 1.25rem;background:#fff;border:1px solid #afbcb3;border-radius:.5rem;margin:1rem 0}h1,h2{line-height:1.28;margin:.35rem 0}h1{font-size:clamp(1.65rem,5vw,2.8rem)}h2{font-size:1.38rem}a{color:#104c61;overflow-wrap:anywhere}p{margin:.6rem 0}.tag{font-weight:700;color:#07553a}</style></head><body><main><header><span class="tag">科技工作简报 · 事后补编 · 北京时间</span><h1>每日科技工作简报｜2026-11-29（历史补编）</h1><p>11 月 29 日缺期事后补编，不是原自动化输出。重点核对 11 月 28 日和北京时间 29 日早间；另有标明日期的近期工程补录。不将发布线能力误写成补丁新增。</p></header><nav aria-label="五条速览"><h2>五条速览</h2><ol>
+<li><a href="#item-1">Qwen Code v0.29.0 让托管会话能在 Broker 故障后恢复</a></li>
+<li><a href="#item-2">DeepSeek Harness alpha.3 把 MCP 管理和运行轨迹摆到眼前</a></li>
+<li><a href="#item-3">韩国东海 GS AI 数据中心举行开工仪式</a></li>
+<li><a href="#item-4">ClickHouse 发布 26.11.5.8-stable，升版优先验证聚合和对象存储</a></li>
+<li><a href="#item-5">Radar v1.22 系列给远程 Kubernetes MCP 加上 OIDC 身份约束</a></li>
+</ol></nav>
+<article id="item-1"><h2>1｜Qwen Code v0.29.0 让托管会话能在 Broker 故障后恢复</h2><p class="tag">AI 编程｜QwenLM · GitHub 11 月 28 日版本 v0.29.0</p><p>托管 Harness 在核验结果与检查点后恢复原本中断的轮次。新版本也把经确认的工作区记忆绑定到会话启动目录或已登记的工作区，可跨任务 worktree 使用；旧记忆提供迁移命令。</p>
+<p><strong>关键事实：</strong>发布说明列出 Web Shell 归档搜索与分工作区分页，另在 /auth 中支持从兼容供应方端点获取模型候选。官方没有列出已知破坏性变更，但不能据此省略项目自己的回归。</p>
+<p><strong>为什么值得关注：</strong>工作区记忆的复用减少重复交代约束，却可能让任务特定假设串到另一分支。恢复原轮次也不保证你的外部 API 或 CI 写入天然幂等。</p>
+<p><strong>工程行动：</strong>用两个合成 worktree，记录稳定的业务请求 ID，模拟一次审批后的 Broker 重启，并核验只是继续同一轮次、不会重复提交。逐条检查被共享的记忆内容，不用公司真实数据做首次试验。</p>
+<p>来源：<a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0" rel="noopener noreferrer">Qwen Code v0.29.0 发行说明</a></p></article>
+<article id="item-2"><h2>2｜DeepSeek Harness alpha.3 把 MCP 管理和运行轨迹摆到眼前</h2><p class="tag">AI Agent｜DeepSeek · GitHub 11 月 28 日预发行 dsh-v0.2.3-alpha.3</p><p>插件管理页新增连接器标签，可以管理官方连接器并添加、测试自定义 MCP 服务。对话和轨迹还可按来源展示系统指令变化；语音朗读、原生 Office 预览及 IM 插件仍标为实验性。</p>
+<p><strong>关键事实：</strong>该版本是预发行，官方同时列出云端语音识别及工作区浏览的变化。浏览链接目标与获得写权限不是一回事，更新说明明确说目录链接变化不扩大写权限。</p>
+<p><strong>为什么值得关注：</strong>把连接器接上只是发现工具，生产授权还要另行判断谁能读、谁能改、谁批准，以及数据是否外发。可看的轨迹可以帮助还原这一判断。</p>
+<p><strong>工程行动：</strong>创建一个只读的合成工具，记录来源、请求、审批与响应；再验证写入仍被拒绝。对语音、IM、Office 预览先单独确认数据流向和使用条件，再考虑用真实资料。</p>
+<p>来源：<a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3" rel="noopener noreferrer">DeepSeek Harness 官方发行说明</a></p></article>
+<article id="item-3"><h2>3｜韩国东海 GS AI 数据中心举行开工仪式</h2><p class="tag">科技产业｜韩国总统府 · 韩方当地 11 月 28 日</p><p>总统府确认江原道东海项目开工活动，并把它放在 6 月 29 日公布的东海 AI 数据中心建设计划之下。总统府提及规划最大 2.4 GW，这个数不是已经投产或可下单的算力。</p>
+<p><strong>关键事实：</strong>公开新闻稿把该项目定位为江原地区首个大型项目投资活动；韩方 2030 年区域枢纽目标属于计划，不是交付时间保证。具体供给要等设施、GPU、网络和商业服务逐步确认。</p>
+<p><strong>为什么值得关注：</strong>做亚洲云资源规划时，电力规模是供应线索，不能等同于某个区域已能订到 GPU，也不能代表数据驻留或延迟满足要求。</p>
+<p><strong>工程行动：</strong>为候选地区建一页证据表：电网接入、一期交付、运营商产品、网络时延、合规与跨境数据限制分别打勾，不提前锁定供应。</p>
+<p>来源：<a href="https://www.president.go.kr/actually/UxGqbcah" rel="noopener noreferrer">韩国总统府公告</a>；<a href="https://www.president.go.kr/images/2026/11/1795875232775_0_0.pdf" rel="noopener noreferrer">韩国总统府新闻稿</a></p></article>
+<article id="item-4"><h2>4｜ClickHouse 发布 26.11.5.8-stable，升版优先验证聚合和对象存储</h2><p class="tag">数据库｜ClickHouse · 标签 11 月 28 日；26.11 系列背景来自 11 月 24 日发布会</p><p>ClickHouse GitHub 可核对到 26.11.5.8-stable 这一维护标签；该标签页面没有独立列出功能增量。系列层面的发布会介绍了高基数聚合对于内存和磁盘溢写的改进，以及 Parquet 和 Iceberg 读取优化。</p>
+<p><strong>关键事实：</strong>官方 26.11 发布会的一项高基数 GROUP BY 示例，从 26.10 的 0.47 秒、4.9 GB 降至 0.24 秒、1.9 GB。这里是官方特定数据和查询，不是补丁独有收益，也不是所有环境的预期。</p>
+<p><strong>为什么值得关注：</strong>对审计、追踪或报表场景，更少内存可提高并发余量；但 JOIN 顺序和数据湖请求模式变化都应通过固定数据集复跑。</p>
+<p><strong>工程行动：</strong>用 10 条最贵查询在相同机器、线程与冷热缓存条件下作对照，记录结果集、峰值内存、P95 与对象存储请求数，确认财务汇总没有语义变化才提高流量。</p>
+<p>来源：<a href="https://github.com/ClickHouse/ClickHouse/releases/tag/v26.11.5.8-stable" rel="noopener noreferrer">ClickHouse 维护标签</a>；<a href="https://presentations.clickhouse.com/2026-release-26.11/" rel="noopener noreferrer">ClickHouse 26.11 官方发布会</a></p></article>
+<article id="item-5"><h2>5｜Radar v1.22 系列给远程 Kubernetes MCP 加上 OIDC 身份约束</h2><p class="tag">工程运维｜Radar · v1.22.0 为 11 月 27 日补录，v1.22.1 维护标签 11 月 28 日</p><p>Radar v1.22.0 更新了远程 MCP 经 OAuth 登录的方式，并增加 Flux 源版本到部署版本之间的状态链。11 月 28 日 v1.22.1 是维护标签；不能把 v1.22.0 的功能改写成次日新上线。</p>
+<p><strong>关键事实：</strong>官方列出远程登录需独立 OIDC 模式与单副本，命令以登录者的 Kubernetes 权限执行，只读凭据不能访问完整 MCP 端点或 REST API。</p>
+<p><strong>为什么值得关注：</strong>诊断 Agent 有了可归因身份后，仍要管 RBAC、凭据有效期和服务拓扑。Flux 修订链有助于在不开放写权限的前提下定位“代码已合并、集群没更新”。</p>
+<p><strong>工程行动：</strong>在测试命名空间模拟一个 Flux 版本落后，要求 Agent 说明最后成功版本和等待状态。随后验收只读身份无法修改资源，不把只读演练提升为自动修复。</p>
+<p>来源：<a href="https://radarhq.io/changelog" rel="noopener noreferrer">Radar 官方变更日志</a></p></article>
+<aside><h2>行动优先级</h2><p>先在无真实客户信息的仓库，测一次 Agent 中断恢复并核对单次外部效果；再在隔离环境检查工作区记忆和 Kubernetes 只读访问。数据库升级以本地回归为准，不照抄供应商示例数字。</p></aside></main></body></html>
