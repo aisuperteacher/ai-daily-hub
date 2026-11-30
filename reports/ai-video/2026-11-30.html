@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 短剧技术雷达｜2026-11-30（历史补报）</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f3e7;color:#272019;font:1rem/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(96%,910px);margin:1.6rem auto 4rem}header{background:#ffda66;border:2px solid #332c21;box-shadow:4px 4px #332c21;border-radius:.9rem;padding:1rem 1.3rem}h1{font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.18}.subtitle{font-size:1.2rem;font-weight:700}h2{border-bottom:2px solid #ae8435;padding-bottom:.3rem}h3{line-height:1.34}nav{margin:1.1rem 0;display:flex;flex-wrap:wrap;gap:.6rem}a{color:#125271;text-underline-offset:.14em}a:focus-visible{outline:3px solid #9c4311}article{background:#fffef8;border:1px solid #aba17e;border-radius:.75rem;padding:.95rem;margin:.8rem 0}article p{margin:.42rem 0}.tag{color:#2e530c;background:#eaf3d2;padding:.22rem .58rem;border-radius:.55rem;font-size:.86rem;display:inline-block}li{margin:.4rem 0}footer{margin:1.6rem 0;color:#5a4a33}@media print{header{background:white;box-shadow:none}article{break-inside:avoid}nav{display:none}}</style></head><body><main>
+<header><h1>AI 短剧技术雷达｜2026-11-30（历史补报）</h1><p class="subtitle">先锁对白，再用分轨修声音</p><p>北京时间 11 月 30 日缺期历史补编，主线采用该自然日结束前公开的信息。11 月 30 日发布的更新不冒充早上七点原稿；较早材料明注日期。</p><p>音频不是成片的附属物，而是能独立验收的资产：用同一画面比较两套声音方案，只替换一条有问题的轨。</p></header>
+<nav aria-label="目录"><a href="#s1">重大更新</a><a href="#s2">值得测试的新技术</a><a href="#s3">开源与论文</a><a href="#s4">生产实践</a><a href="#top">Top 3</a><a href="#impact">流程判断</a><a href="#exercise">今日小练习</a></nav>
+<section id="s1"><h2>重大更新</h2>
+<article><span class="tag">字节 Seed 官方 11 月 30 日发布</span><h3>01｜Seed Audio 1.5：视频参考、分轨和更长声音编排</h3>
+<p><strong>发生了什么：</strong>加入输入视频，兼容文本、音频参考，可进行跨语种翻配，并按角色或声音类别拆分音频。</p>
+<p><strong>核心技术变化：</strong>把视频作为声音生成的条件，将时间戳控制扩展到环境、音效和音乐。单次由约 2 分钟延长至 6 分钟。</p>
+<p><strong>相比之前提升：</strong>从只拿到粗混扩大为能逐轨修订；时长上限不保证每一段都保持相同质量。</p>
+<p><strong>对短剧制作的具体价值：</strong>脚步偏移或一句台词出错时，只改对应轨，保留已经批准的画面。</p>
+<p><strong>可用性／成本／限制：</strong>发布当日官方列即梦和剪映体验入口；火山引擎 API 为随后该周计划，不能视为当天已开。费用和区域按入口确认。</p>
+<p><strong>是否值得立即测试：</strong>用一条 10 秒原创镜头先确认能否得到独立轨，再判断音色、串扰、同步。</p>
+<p><a href="https://seed.bytedance.com/zh/blog/%E4%BB%8E%E9%9F%B3%E9%A2%91%E5%88%9B%E4%BD%9C%E8%B5%B0%E5%90%91%E4%B8%93%E4%B8%9A%E7%94%9F%E4%BA%A7-seed-audio-1-5-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83">来源 1</a> · <a href="https://docs.volcengine.com/docs/doubao-voice/audio1-5marketingplan?lang=zh">来源 2</a></p></article>
+<article><span class="tag">11 月 30 日公开工作流评测，非产品首发</span><h3>02｜腾讯 WorkRally：流水线价值在于任务与资产可复用</h3>
+<p><strong>发生了什么：</strong>腾讯官方仓库提供面向 Agent 的漫剧制作工具。当天操作报道展示剧本、资产、批量制作、剪辑的组织方式。</p>
+<p><strong>核心技术变化：</strong>文本和视觉素材按项目进入生产；创建任务与查询其状态分开。官方工具支持文生视频、图生视频和多步骤处理。</p>
+<p><strong>相比之前提升：</strong>相比在几个独立工具中搬运，可以围绕同一项目追踪进度；第三方界面演示不能证明所有账户同样可用。</p>
+<p><strong>对短剧制作的具体价值：</strong>验证同一角色与场景是否能复用，能否只返工一条镜头且仍保留其他已批准产物。</p>
+<p><strong>可用性／成本／限制：</strong>官方工具代码与生成服务计费分开；外部服务授权、积分和素材处理方式需按账户核对。</p>
+<p><strong>是否值得立即测试：</strong>先用虚构素材演练三镜头，提交任何计费生成前先确认。</p>
+<p><a href="https://github.com/Tencent/workrally">来源 1</a> · <a href="https://www.woshipm.com/ai/6502455.html">来源 2</a></p></article>
+</section>
+<section id="s2"><h2>值得测试的新技术</h2>
+<article><span class="tag">11 月 19 日官方发布，作为工作流补录</span><h3>03｜Ideogram 4.6：关键帧局部修改先画编辑窗口</h3>
+<p><strong>发生了什么：</strong>提供 Generate 和 Precise Edit，最高到 4K；编辑可用遮罩和上下文窗口。</p>
+<p><strong>核心技术变化：</strong>只改一处领带、反光或道具，保存整帧构图及窗口外区域供对照。</p>
+<p><strong>相比之前提升：</strong>相比从头重生成，缩小修改范围；实际仍要看窗口边缘和文字。</p>
+<p><strong>对短剧制作的具体价值：</strong>用于定妆/reference frame 一处修订，不必每次重新抽全部资产。</p>
+<p><strong>可用性／成本／限制：</strong>官方 API 示例价 Edit 2K Low 每张 USD 0.03，4K High 为 USD 0.60；别和 web 订阅或其他渠道混算。</p>
+<p><strong>是否值得立即测试：</strong>有合格构图值得做一次 A/B，先看区外是否未动再交给视频模型。</p>
+<p><a href="https://ideogram.ai/models/4.6/">来源 1</a> · <a href="https://developer.ideogram.ai/v2/api-reference/images/precise-edit/ideogram-4-6">来源 2</a></p></article>
+<article><span class="tag">官方帮助 11 月 13 日更新，既有能力补录</span><h3>04｜PixVerse Canvas：把续写和剪辑当不同操作</h3>
+<p><strong>发生了什么：</strong>帮助中心区分 Extend 和 Canvas 拼接，说明可生成 1–30 秒片段。</p>
+<p><strong>核心技术变化：</strong>Extend 延展当前片段；Canvas 组装不同镜头。可以把反打、插入和空镜当独立输出。</p>
+<p><strong>相比之前提升：</strong>分开后可定位究竟是转场问题还是生成缺陷，不必为改切点重渲画面。</p>
+<p><strong>对短剧制作的具体价值：</strong>做双人对白，加一条听者反应镜头，避免让同一视角一镜到底。</p>
+<p><strong>可用性／成本／限制：</strong>时长受模型与设置限制；水印、商用和额度以账户规则为准。</p>
+<p><strong>是否值得立即测试：</strong>有账户先做三条短样片；没有也可用本地剪辑验证同一组织法。</p>
+<p><a href="https://pixverse.ai/en/help-center/models-features">来源 1</a> · <a href="https://www.youtube.com/watch?v=qxj1GMpzFfk">来源 2</a></p></article>
+</section>
+<section id="s3"><h2>开源与论文</h2>
+<article><span class="tag">arXiv 11 月 24 日提交，研究补录</span><h3>05｜Residual Guidance：把指令差异施加到后续生成块</h3>
+<p><strong>发生了什么：</strong>研究针对互动生成中后续画面容易延续旧提示的现象，提出无需重新训练的引导法。</p>
+<p><strong>核心技术变化：</strong>将条件变化的作用注入后续块；作者的方法每块新增一次前向计算。</p>
+<p><strong>相比之前提升：</strong>追求遵循新设定的同时保留原人物和布局，不是简单把新 prompt 硬塞进上下文。</p>
+<p><strong>对短剧制作的具体价值：</strong>观众选择支线后，可以把道具或角色动作作为唯一变化目标，保持环境与角色连续。</p>
+<p><strong>可用性／成本／限制：</strong>预印本；没有已验证的通用延时、商用方案或价格。</p>
+<p><strong>是否值得立即测试：</strong>暂不换模型，先给互动短剧列出一变三不变的验收表。</p>
+<p><a href="https://arxiv.org/abs/2611.32820">来源 1</a> · <a href="https://residual-guidance.github.io/">来源 2</a></p></article>
+<article><span class="tag">11 月 18 日论文修订，非当日新发布</span><h3>06｜Kandinsky 6.0：把联合音画当作一条可比较基线</h3>
+<p><strong>发生了什么：</strong>提供 Lite 3B 和 Pro 29B，从文字或图像条件生成 5 秒视频与同步音频。</p>
+<p><strong>核心技术变化：</strong>项目公开推理路径，并记录首尾帧与音频驱动等模式；本质是视频和声音一起生成。</p>
+<p><strong>相比之前提升：</strong>和声音后加路线相比，可观察事件联合对齐；却也意味着修声时可能连画面都要重算。</p>
+<p><strong>对短剧制作的具体价值：</strong>测试开门、人说话和脚步三种事件；同镜头用分轨路线对照。</p>
+<p><strong>可用性／成本／限制：</strong>检查具体权重和配套依赖的许可及显存；本版未实测速度与算力成本。</p>
+<p><strong>是否值得立即测试：</strong>已有本地推理环境值得做第二路线，没有则先测试分轨后期。</p>
+<p><a href="https://github.com/kandinskylab/kandinsky-6">来源 1</a> · <a href="https://arxiv.org/abs/2610.05608">来源 2</a></p></article>
+</section>
+<section id="s4"><h2>生产实践</h2>
+<article><span class="tag">11 月 20 日创作者访谈；11 月 29 日有第三方画布解读</span><h3>07｜《丑狐》从人物外形到关键镜头：借方法，不照搬素材</h3>
+<p><strong>发生了什么：</strong>创作者受访描述角色外貌设计曾迭代。第三方画布解读提出先锁资产与关键场面，再补连接镜头。</p>
+<p><strong>核心技术变化：</strong>分出不能改变的角色设定、最关键的故事画面和可替换的承接镜头。</p>
+<p><strong>相比之前提升：</strong>先锁最难场面可尽早发现美术方向问题；这是生产启发，不是经过控制的效果对照。</p>
+<p><strong>对短剧制作的具体价值：</strong>适合需要鲜明角色辨识度的原创作品；同一个反复出现的道具应有固定资产。</p>
+<p><strong>可用性／成本／限制：</strong>本版未独立验证账户内画布权限或复制流程，且不引用未核验流量。</p>
+<p><strong>是否值得立即测试：</strong>先为原创短剧定三张关键帧和一个贯穿道具，再请同伴盲判是否同一故事。</p>
+<p><a href="https://m.weibo.cn/2/detail/5367291182057848">来源 1</a> · <a href="https://duan.cn/all?category=production-ai&amp;tag=%E6%95%99%E7%A8%8B%2F%E5%AE%9E%E8%B7%B5">来源 2</a></p></article>
+<article><span class="tag">ElevenLabs 已有文档能力，生产补录</span><h3>08｜配音 WebVTT：把字幕交付当独立资产而非链接</h3>
+<p><strong>发生了什么：</strong>Dubbing 文档说明翻配字幕可作为与源语音时序对应的 WebVTT 获得。</p>
+<p><strong>核心技术变化：</strong>并存原文、配音和校对后的字幕版本；签名临时链接不应进入分发页面。</p>
+<p><strong>相比之前提升：</strong>相比只有混音，可单独检查错误否定、角色错配和字幕越界。</p>
+<p><strong>对短剧制作的具体价值：</strong>制作两语种短剧时，保持人名、情节关键信息和显示安全区，语种差异有处可查。</p>
+<p><strong>可用性／成本／限制：</strong>访问按项目授权；签名链接有期，不对外发。不能以机器生成代替语义校对。</p>
+<p><strong>是否值得立即测试：</strong>用两句合成台词或自录台词试本地 VTT 与剪辑器导入，逐条核验。</p>
+<p><a href="https://elevenlabs.io/docs/changelog">来源 1</a> · <a href="https://elevenlabs.io/docs/api-reference/dubbing">来源 2</a></p></article>
+</section>
+<section id="top"><h2>今天最值得测试的 3 个技术／工具</h2><ul><li>Seed Audio 1.5：10 秒原创镜头验证对白、效果、环境能否分开导出。</li><li>WorkRally：用测试素材验证只返修一个镜头、其他已批资产不动。</li><li>VTT 校验：核查两句台词的说话者、时间码和不可改词。</li></ul></section>
+<section id="impact"><h2>对 AI 短剧生产流程的影响判断</h2><ul><li>画面、对白、环境、效果和字幕版本分别保存，混音应能重建，原始声轨保留到审查结束。</li><li>流水线可以减少搬运，但不能自动解决授权、剧情节奏和角色持续性；验收应要求支持局部返工。</li><li>每条镜头记录重渲次数、单轨修补耗时、文本错误与成本，不用厂商样片和时长上限代替指标。</li></ul></section>
+<section id="exercise"><h2>今日小练习｜25 分钟：两句台词、一个叩门声，只换一轨</h2><ul><li>目标：做一段 10 秒对白，修一个声音错误而不重渲画面。</li><li>准备：原创 10 秒镜头或纯文字分镜、自录台词与环境声、本地多轨剪辑器；可选 Seed Audio 1.5。不要上传未经授权的声音。</li><li>0–5 分钟：固定 00:01.000 的问题“你带钥匙了吗？”，00:03.400 叩门，00:04.100 答“我没带”。</li><li>5–10 分钟：分铺对白、叩门声和环境声三轨；无需付费 API，可自录。没有视频素材时用纸面推演。</li><li>10–16 分钟：备两版，A 的叩门早 0.4 秒，B 与手接触对齐而对白不变。写下同伴盲听结果与时间码。</li><li>16–21 分钟：为问题和答案写字幕；手动确认“没”字和说话人，用手机检查竖屏安全区。</li><li>21–25 分钟：导出 B、字幕和三条轨道，记录实测项、重做次数、费用以及素材授权。纸面模拟不得标为实测。</li><li>验收：画面未经重渲，只换一轨；叩门对齐目标误差不超过约 100 毫秒；保留 A、B 及匹配对白的字幕。</li><li>思考题：配乐盖过对白与配音念错词，为什么应该开两张不同修复工单？</li><li>真实制作扩展：以 scene_id、shot_id、语言和版权授权来追踪音轨；新语种先改文字及对白再决定是否重做口型。</li></ul></section>
+<footer>资料来源为公开文档、论文和公开案例；未运行或未复现的能力不视为实测。</footer></main></body></html>

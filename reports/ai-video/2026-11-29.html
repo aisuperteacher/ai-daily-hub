@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 短剧技术雷达｜2026-11-29（历史补报）</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f3e7;color:#272019;font:1rem/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(96%,910px);margin:1.6rem auto 4rem}header{background:#ffda66;border:2px solid #332c21;box-shadow:4px 4px #332c21;border-radius:.9rem;padding:1rem 1.3rem}h1{font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.18}.subtitle{font-size:1.2rem;font-weight:700}h2{border-bottom:2px solid #ae8435;padding-bottom:.3rem}h3{line-height:1.34}nav{margin:1.1rem 0;display:flex;flex-wrap:wrap;gap:.6rem}a{color:#125271;text-underline-offset:.14em}a:focus-visible{outline:3px solid #9c4311}article{background:#fffef8;border:1px solid #aba17e;border-radius:.75rem;padding:.95rem;margin:.8rem 0}article p{margin:.42rem 0}.tag{color:#2e530c;background:#eaf3d2;padding:.22rem .58rem;border-radius:.55rem;font-size:.86rem;display:inline-block}li{margin:.4rem 0}footer{margin:1.6rem 0;color:#5a4a33}@media print{header{background:white;box-shadow:none}article{break-inside:avoid}nav{display:none}}</style></head><body><main>
+<header><h1>AI 短剧技术雷达｜2026-11-29（历史补报）</h1><p class="subtitle">动作、角色和道具，各自通过再烧正式片</p><p>北京时间 11 月 29 日缺期的事后补编。选取截至该日公开、尚未在 11 月 28 日版展开的相关进展。条目注明实际发布日期或为既有材料；不是原定早上 07:00 已发的报告。</p><p>先在纸面或低分辨率预演测试动作、角色绑定、道具连续性，避免把高分辨率当审核结果。</p></header>
+<nav aria-label="目录"><a href="#s1">重大更新</a><a href="#s2">值得测试的新技术</a><a href="#s3">开源与论文</a><a href="#s4">生产实践</a><a href="#top">Top 3</a><a href="#impact">流程判断</a><a href="#exercise">今日小练习</a></nav>
+<section id="s1"><h2>重大更新</h2>
+<article><span class="tag">近期版本补录；官方页面未列精确发布日期</span><h3>01｜Cascadeur 2026.3：动作预演可单独控制脸、骨骼和动捕</h3>
+<p><strong>发生了什么：</strong>新增长链 IK、MetaHuman 面部动画 Alpha、动捕清理与早期 AI Cloud。</p>
+<p><strong>核心技术变化：</strong>先做粗动作，再修脚滑、抖动与肢体偏移；支持的 Unreal Live Link 路径可衔接身体、面部和相机。</p>
+<p><strong>相比之前提升：</strong>相较旧 Spline IK，长链工具处理更灵活的尾巴等结构；面部表演可以单独调整。</p>
+<p><strong>对短剧制作的具体价值：</strong>短剧中需要角色拿杯转身的镜头，先确认脚、手和道具时序再交给生成器。</p>
+<p><strong>可用性／成本／限制：</strong>AI Cloud 需联网和订阅积分；面部仍是 Alpha；旧 Rig 可能需要重建或回到旧模式。</p>
+<p><strong>是否值得立即测试：</strong>已有角色骨架就试一个短动作；静图工作流暂不换套件。</p>
+<p><a href="https://cascadeur.com/blog/view/cascadeur-2026-3-mcp-facial-animation-creature-animation">来源 1</a> · <a href="https://cascadeur.com/help/category/327">来源 2</a></p></article>
+</section>
+<section id="s2"><h2>值得测试的新技术</h2>
+<article><span class="tag">Runware 接口文档 11 月 27 日</span><h3>02｜Topaz Wonder 4：以目标宽高管理素材交付</h3>
+<p><strong>发生了什么：</strong>Wonder 4 允许以目标宽、高替代 upscaling 倍数。</p>
+<p><strong>核心技术变化：</strong>保留原比例；给两边则适配外框，不保证填满。属于静图增强，不是视频补帧。</p>
+<p><strong>相比之前提升：</strong>不再只靠固定倍率估算，横竖版参考图的交付规格更可控。</p>
+<p><strong>对短剧制作的具体价值：</strong>从同一角色母图导出不同规格的分镜，不为再生图破坏已批人物。</p>
+<p><strong>可用性／成本／限制：</strong>每边需为原图的 1–6 倍；上限 256 MP、单边 32,000 像素；不得同时传倍率；价格以接口报价为准。</p>
+<p><strong>是否值得立即测试：</strong>以一张授权素材核对尺寸和耳环、眼睛纹理；也检查是否过度修复。</p>
+<p><a href="https://runware.ai/docs/changelog#topaz-labs-wonder-4-output-size">来源 1</a></p></article>
+<article><span class="tag">平台日志 11 月 28 日</span><h3>03｜PixelDojo：画幅与报价一致，测试是否仍多生音乐</h3>
+<p><strong>发生了什么：</strong>平台统一工具与画布的尺寸、画幅、时长标签，修复价格显示，并更新生成提示改写。</p>
+<p><strong>核心技术变化：</strong>平台改写提示时描述场景声和音乐需求；生成模型没有因此替换。</p>
+<p><strong>相比之前提升：</strong>比在几个页面手工猜测名称更好复用；画布报价更便于预审。</p>
+<p><strong>对短剧制作的具体价值：</strong>把同一竖屏试片的环境声与音乐要求拆开，保留独立的混音空间。</p>
+<p><strong>可用性／成本／限制：</strong>不保证全部生成结果无多余音乐；生成费用按提交页，不是同一款模型新定价。</p>
+<p><strong>是否值得立即测试：</strong>先在配置页核对，再用一条 5 秒测试验证音轨，避免盲买额度。</p>
+<p><a href="https://pixeldojo.ai/changelog/2026-11">来源 1</a></p></article>
+<article><span class="tag">11 月 24 日官方发布，作为角色资产补录</span><h3>04｜Niji 8：用编辑能力复用角色，而非逐镜重抽</h3>
+<p><strong>发生了什么：</strong>官方将新编辑能力定位为 Niji 6 角色参考的替代路径，便于为同一角色换姿势和背景。</p>
+<p><strong>核心技术变化：</strong>使用已批准的角色图，从固定设定出发，每次只改变一个动作或视角。</p>
+<p><strong>相比之前提升：</strong>比逐次复用形容词多了一个可比较的视觉依据，不承诺人物所有细节冻结。</p>
+<p><strong>对短剧制作的具体价值：</strong>适合做三景别定妆、表情参考和漫剧关键帧。</p>
+<p><strong>可用性／成本／限制：</strong>Discord 可写 --niji 8，Web 可选版本；额度按账户。静图一致不等于逐帧一致。</p>
+<p><strong>是否值得立即测试：</strong>拿三张原创建设图做盲辨，再只将能认出的候选送去做视频。</p>
+<p><a href="https://nijijourney.com/en/blog/niji-8">来源 1</a></p></article>
+</section>
+<section id="s3"><h2>开源与论文</h2>
+<article><span class="tag">项目日志 11 月 28 日</span><h3>05｜社区 ComfyUI_Seedance v0.28.11：对白当作可复用音频资产</h3>
+<p><strong>发生了什么：</strong>第三方节点接入 Seed TTS 3.0；维护者称带 502 个可搜索音色，支持短名或完整 ID。</p>
+<p><strong>核心技术变化：</strong>接受表达指令与 0.5–2 倍语速；输出 24 kHz 单声道 WAV 和 ComfyUI AUDIO。</p>
+<p><strong>相比之前提升：</strong>相较逐段导出再搬运，声音 ID、节拍和输出文件可跟着工作流留档。</p>
+<p><strong>对短剧制作的具体价值：</strong>先审两句对白，再只为返工台词重算下游镜头。</p>
+<p><strong>可用性／成本／限制：</strong>这是第三方客户端，不是官方模型新发布；空密钥示例不代表服务免费或本地无密钥。</p>
+<p><strong>是否值得立即测试：</strong>先检查授权和节点依赖，再用虚构台词试一条；记录文件长度、停顿和费用。</p>
+<p><a href="https://github.com/T8mars/ComfyUI_Seedance/blob/main/README_EN.md">来源 1</a></p></article>
+<article><span class="tag">arXiv 11 月 25 日提交</span><h3>06｜ProxyGenBench：把运动、内容补全、条件归属分开测</h3>
+<p><strong>发生了什么：</strong>研究以 60 个场景、312 个用例和 5 个生成器测试结构代理引导。</p>
+<p><strong>核心技术变化：</strong>分别检查应该保留的空间运动、应该补全的内容，以及角色与文字、声音、图片条件是否绑定。</p>
+<p><strong>相比之前提升：</strong>草模可能改善时空控制；作者也发现细节更多不保证补全更好。</p>
+<p><strong>对短剧制作的具体价值：</strong>短剧里演员走到了桌边却拿错道具，不能和走位错误归同类。</p>
+<p><strong>可用性／成本／限制：</strong>预印本、作者报告、限定模型；检查方法可借用，但在线工具算力并不免费。</p>
+<p><strong>是否值得立即测试：</strong>值得把验收拆成三个小问题：走到哪，拿哪个，说了什么。</p>
+<p><a href="https://arxiv.org/abs/2611.34457">来源 1</a> · <a href="https://2kxx.github.io/ProxyGenBench/">来源 2</a></p></article>
+<article><span class="tag">arXiv 11 月 25 日提交</span><h3>07｜VibeVideoAgent：程序生成的短片也要看片再改</h3>
+<p><strong>发生了什么：</strong>针对代码驱动视频，研究加入独立感知评审，反馈带证据的问题给代码生成者。</p>
+<p><strong>核心技术变化：</strong>检查渲染帧和音轨，区分成功编译、满足描述与真正画面合格。</p>
+<p><strong>相比之前提升：</strong>作者对 239 个任务的实验报告多个模型在整体影音评分上改善，不能外推到所有视频。</p>
+<p><strong>对短剧制作的具体价值：</strong>适合有代码组件的片头、动画字幕和可复用的社交媒体视频模板。</p>
+<p><strong>可用性／成本／限制：</strong>这是预印本；复现实验需准备渲染环境、审查模型和测试成本。</p>
+<p><strong>是否值得立即测试：</strong>先做人工版：抓帧、写时间码、只修一项，再回看前后镜头。</p>
+<p><a href="https://arxiv.org/abs/2611.34237">来源 1</a></p></article>
+</section>
+<section id="s4"><h2>生产实践</h2>
+<article><span class="tag">Hugging Face 工程博客 11 月 27 日</span><h3>08｜LTX-2.5 在 Trainium3 上的有声视频工程案例</h3>
+<p><strong>发生了什么：</strong>作者移植 LTX-2.5 到 trn3.48xlarge，展示 10 秒有声片生成。</p>
+<p><strong>核心技术变化：</strong>以序列并行把一个片段分给多个 NeuronCores；完成优化且模型加载后，用约半台机器热态约 22–23 秒。</p>
+<p><strong>相比之前提升：</strong>相比初次移植缩短主机和设备阶段；不是冷启动、排队时延或通用 SLA。</p>
+<p><strong>对短剧制作的具体价值：</strong>做大量试片时同时记冷启动、热态、失败重试和实际合格率，决定是否值得换硬件。</p>
+<p><strong>可用性／成本／限制：</strong>规格大、编译和缓存复杂，未测普通账户总成本，不能套用厂商实验速率。</p>
+<p><strong>是否值得立即测试：</strong>个人读流程即可；有批渲染平台的团队再用同一组输入比较。</p>
+<p><a href="https://huggingface.co/blog/video-trainium3">来源 1</a></p></article>
+</section>
+<section id="top"><h2>今天最值得测试的 3 个技术／工具</h2><ul><li>Niji 8：同角色三景别先认脸后生成视频。</li><li>ProxyGenBench：三列区分走位、画面补全与归属。</li><li>社区 TTS 节点：一条虚构对白测试授权、时长、语气和复用。</li></ul></section>
+<section id="impact"><h2>对 AI 短剧生产流程的影响判断</h2><ul><li>先用低成本候选，只有动作、脸、道具各自通过，才付高画质费用。</li><li>保留声音、静图、运动源资产和批准版本，更新其中之一不等于整集重做。</li><li>同时记人工修订时间和每个通过镜头的实际成本，而非只看每次生成价格。</li></ul></section>
+<section id="exercise"><h2>今日小练习｜25 分钟：走到桌前，却拿错了杯</h2><ul><li>目标：在不购买额度时完成三镜头验收，分开记录结构、补全和归属</li><li>准备：纸笔或表格、两个虚构角色（蓝衣甲和灰衣乙）、蓝杯和灰杯。可选本地剪辑器。</li><li>0–5 分钟：S01 甲从左走到桌前；S02 甲拿蓝杯；S03 乙回答，灰杯留在桌上。</li><li>5–10 分钟：画三格，分别填入画位置、接触细节、拿杯人／说话人。</li><li>10–17 分钟：模拟候选 A 按要求走但拿灰杯，B 拿对杯但错配乙的台词。标失败原因应互不相同；实片写实际时间码，纸面注明模拟。</li><li>17–25 分钟：记录失败、应保留的内容及局部修复。使用工具真生成时才记录实耗与费用。</li><li>验收：三镜都有三列断言，两条错误候选未通过且返修项不同。没有执行的测试标未实测。</li><li>思考题：动作成功但道具错误的高分镜头，为什么可能不能用？</li><li>真实制作扩展：按场景记录失败标签与原因，逐周比较；重拍只动失败镜头。</li></ul></section>
+<footer>资料来源为公开文档、论文和公开案例；未运行或未复现的能力不视为实测。</footer></main></body></html>
