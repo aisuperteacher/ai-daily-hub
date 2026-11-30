@@ -1,0 +1,505 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Dev Tools Daily Brief｜2026-12-01｜11/27—12/01 补刊</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#20283a;background:#faf6ed;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}header{padding:28px max(20px,calc((100vw - 1100px)/2));background:#ffd965;border-bottom:4px solid #20283a}header b{font-size:clamp(26px,4.5vw,44px);line-height:1.15;display:block;letter-spacing:-.035em}header small{letter-spacing:.09em}header p{margin:8px 0}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:28px;max-width:1220px;margin:auto;padding:24px 18px 60px}nav{position:sticky;top:16px;max-height:92vh;overflow:auto;align-self:start;background:white;border:2px solid #20283a;padding:15px;box-shadow:4px 4px #e99caa}nav a{display:block;padding:5px 0;border-bottom:1px dotted #bbb;text-decoration:none;font-size:13px}nav a.sub{padding-left:12px;color:#465467}main{min-width:0}main h1{font-size:26px;margin:0 0 14px}h2{background:#283b58;color:#fff;padding:10px 14px;box-shadow:4px 4px #e99caa;margin:36px 0 20px;font-size:23px;scroll-margin-top:12px}h3{border-left:6px solid #efb841;padding-left:12px;margin:28px 0 12px;font-size:20px}h4{font-size:17px;margin:22px 0 8px}p,li{overflow-wrap:anywhere}a{color:#14598c}code{font-family:Consolas,monospace;font-size:.93em;background:#eee7db;padding:2px 4px;border-radius:3px}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#20283a;color:white;padding:15px;border-radius:4px}pre code{background:none;padding:0;color:inherit} .table-wrap{overflow-x:auto;border:1px solid #969696}table{border-collapse:collapse;width:100%;min-width:490px;font-size:14px}td,th{padding:10px;border:1px solid #c0b9ad;vertical-align:top;text-align:left}th{background:#f5cc74}tr:nth-child(even){background:#eee8df}hr{border:0;border-top:1px dashed #a69f91;margin:32px 0}details{padding:14px;border:1px solid #969696;background:white}summary{cursor:pointer;font-weight:600}details pre{background:#faf6ed;color:#20283a}@media(max-width:800px){.layout{display:block;padding:14px}nav{position:static;max-height:250px;margin-bottom:24px}h2{font-size:21px}h3{font-size:18px}body{font-size:15px}}@media print{nav{display:none}.layout{display:block}header,h2{background:white;color:black;box-shadow:none}pre{background:white;color:black;border:1px solid #aaa}}</style></head><body><header><small>OFFICIAL RELEASE TRACKER · 2026-12-01 · BEIJING</small><b>AI DEV TOOLS DAILY BRIEF</b><p>11/27—12/01 漏报补刊 · 实际生成及发布日期 2026-12-01；非历史原始发布</p></header><div class="layout"><nav aria-label="目录"><strong>目录</strong><a class="" href="#s2">一、近期核心更新总览</a><a class="" href="#s3">二、11 月 27 日日报补编</a><a class="sub" href="#s4">2.1 OpenCode 2.4.2：权限控制与自动化行为变更</a><a class="sub" href="#s8">2.2 Google Antigravity CLI 1.5.18：Windows 跨盘插件及权限修复</a><a class="" href="#s9">三、11 月 28 日日报补编</a><a class="sub" href="#s10">3.1 Pi 1.7.0：重要正式版本</a><a class="sub" href="#s16">3.2 Antigravity App 2.36.0：Skills 发现与权限范围变化</a><a class="" href="#s17">四、11 月 29 日日报补编</a><a class="sub" href="#s18">4.1 Antigravity CLI 1.5.19：修复管理员权限规则失效</a><a class="" href="#s20">五、11 月 30 日日报补编</a><a class="sub" href="#s21">5.1 OpenCode 2.4.3：Agent 编排与 MCP Skills 权限机制</a><a class="sub" href="#s27">5.2 Antigravity CLI 1.5.20：修复 Headless 假成功</a><a class="" href="#s30">六、12 月 1 日即时复核</a><a class="sub" href="#s31">6.1 Claude Code：Opus 4.8 Fast Mode 弃用期限</a><a class="sub" href="#s32">6.2 Claude Code：Managed Marketplace 自动更新</a><a class="sub" href="#s33">6.3 Pi 下一阶段开发动态：原生桌面宿主</a><a class="" href="#s34">七、其他工具核验结果</a><a class="" href="#s35">八、Windows + PowerShell 升级建议</a><a class="" href="#s36">九、近期技术趋势</a></nav><main><h1 id="s1">AI Dev Tools Daily Brief｜近期漏报补刊</h1><p><strong>覆盖：2026 年 11 月 27 日—12 月 1 日（北京时间）</strong></p><p>本次按照每日北京时间 07:00 的报告周期重建缺失内容，保留各项更新的实际发布日期。12 月 1 日为截至本次核验的即时内容。</p><h2 id="s2">一、近期核心更新总览</h2><div class="table-wrap"><table><thead><tr><th>日报日期</th><th>核心变化</th><th>优先级</th></tr></thead><tbody><tr><td>11 月 27 日</td><td>OpenCode 2.4.2、Antigravity CLI 1.5.18</td><td>High</td></tr><tr><td>11 月 28 日</td><td>Pi 1.7.0、Antigravity App 2.36.0</td><td>High</td></tr><tr><td>11 月 29 日</td><td>Antigravity CLI 1.5.19</td><td>High</td></tr><tr><td>11 月 30 日</td><td>OpenCode 2.4.3、Antigravity CLI 1.5.20</td><td>High</td></tr><tr><td>12 月 1 日</td><td>Claude Code 弃用期限及 Marketplace 政策复核、Pi 开发动态</td><td>High</td></tr></tbody></table></div><p>截至本次核验，各工具的公开版本状态如下。</p><div class="table-wrap"><table><thead><tr><th>工具</th><th>已核实版本</th><th>建议</th></tr></thead><tbody><tr><td>Pi</td><td>1.7.0</td><td>优先测试升级</td></tr><tr><td>OpenCode V2</td><td>2.4.3</td><td>优先测试升级</td></tr><tr><td>Antigravity CLI</td><td>GitHub 1.5.20</td><td>优先测试升级</td></tr><tr><td>Antigravity App</td><td>2.36.0</td><td>检查权限变化</td></tr><tr><td>Claude Code</td><td>2.1.332</td><td>检查模型及插件配置</td></tr><tr><td>Codex CLI</td><td>0.172.0</td><td>保持正式版</td></tr><tr><td>Gemini CLI</td><td>0.71.1</td><td>无需重复升级</td></tr><tr><td>Cursor SDK</td><td>1.5.0</td><td>无新增升级建议</td></tr><tr><td>Grok Build</td><td>官方日志 1.0.92</td><td>暂无新增升级建议</td></tr></tbody></table></div><p>Pi、OpenCode、Claude Code 和 Gemini CLI 已交叉核对 GitHub 与 npm 发行信息。Claude Code 的 npm <code>latest</code> 为 2.1.332，而 <code>stable</code> 为 2.1.326，两者需要区分。Antigravity CLI 的 GitHub Release 比官网版本列表更新，实际分发状态仍需本地确认。</p><hr><h2 id="s3">二、11 月 27 日日报补编</h2><h3 id="s4">2.1 OpenCode 2.4.2：权限控制与自动化行为变更</h3><p>实际发布时间：2026-11-26 08:59（北京时间）。</p><h4 id="s5">Web Fetch 权限范围收紧</h4><p>此前对网站访问选择 Always allow，可能授权后续所有 URL。新版将新授权限制在对应网站。</p><p>但是，旧版本已保存的授权不会自动收紧。</p><p>技术意义：最小权限原则开始落实到外部网络工具的授权范围，而不仅是工具名称。</p><ul><li><strong>严重度：High｜安全利好。</strong></li><li>受影响场景：MCP、Web Fetch、自动化 Agent、企业权限策略。</li><li>行动：Change config。检查历史全局放行规则，重新授权必要网站。</li><li>Breaking-risk：Medium。</li><li>可以忽略：未使用 Web Fetch 的用户。</li></ul><h4 id="s6">自动化任务失败后继续调度</h4><p>单次运行失败不再导致整个 Automation 暂停；下次仍会按计划执行。失效的目录、会话或任务配置仍可能导致暂停。超时 Shell 命令会被终止，而不是转为后台运行。</p><p>技术意义：任务失败与调度器生命周期被明确分离，但需要避免连续失败和重复执行副作用。</p><p>对于 CI、定时 Agent 和自动发布任务，严重度 High，属于可靠性利好及行为变化；行动为 Test before upgrading，Breaking-risk Medium–High。验证幂等、失败告警、超时和下一次调度。普通交互用户可以忽略。</p><h4 id="s7">GPT-6.2、Plan Mode 与插件接口</h4><p>GPT-6.2 Sol、Astra 及 <code>gpt-latest</code> 使用专门的 System Prompt；Plan Mode 规则进入 System Prompt，改善上下文压缩后重复注入造成的循环；宽泛 deny 之后附加细粒度 deny 时，修复工具仍然可见的问题。</p><p>Plugins 可以为选中的 Agent 提供动态 <code>instructions</code>，切换时尽量保留 Prompt Cache；Promise API 支持 <code>signal</code> 取消。图像和视频工具移入 Code Mode，减少常驻工具定义开销。<code>@opencode/sdk/workerd</code> 需要宿主转发 Durable Object 的 <code>alarm()</code>，以支持空闲挂起。</p><p>技术意义：模型提示、权限、插件指令与运行时状态必须独立验证，不能仅凭工具可见性判断授权。</p><p>对于自研 Agent、Plugins、长上下文、第三方 API 网关和 Cloudflare Workerd，严重度 High，行动为 Test before upgrading，Breaking-risk Medium–High。测试计划模式、权限拒绝、取消信号、OpenAI 自定义工具响应和休眠恢复。无自定义集成者可忽略 SDK 专项。</p><p>Windows 用户还可关注 <code>~\</code> 路径移动会话修复，以及 Desktop 增量更新。严重度 Medium，利好，Breaking-risk Low；正常升级即可，不必为此单独迁移。</p><p>来源：<a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.2" rel="noopener noreferrer">OpenCode 2.4.2 Release</a> · <a href="https://opencode.ai/changelog" rel="noopener noreferrer">官方 Changelog</a>。</p><h3 id="s8">2.2 Google Antigravity CLI 1.5.18：Windows 跨盘插件及权限修复</h3><p>实际发布时间：2026-11-26 13:52（北京时间）。</p><p>这次修复了两个值得优先关注的问题：</p><ul><li>Windows 工作区和 Antigravity 配置目录位于不同磁盘时，Plugins 无法加载。</li><li>经 <code>file:///</code> URI 访问文件时，文件权限规则和审批可能没有正确应用。新版先解析真实路径再检查权限。</li></ul><p>另外修复损坏图片导致后续请求反复失败的问题。</p><p>技术意义：配置目录和项目目录不必位于同一磁盘，但权限检查必须针对实际访问目标，而不是 URI 的表面字符串。</p><div class="table-wrap"><table><thead><tr><th>场景</th><th>严重度</th><th>行动</th><th>Breaking-risk</th></tr></thead><tbody><tr><td>Windows 跨盘开发</td><td>High／利好</td><td>Test before upgrading</td><td>Medium</td></tr><tr><td>文件 URI、权限、Sandbox</td><td>High／安全利好</td><td>Upgrade now（先验证）</td><td>Medium</td></tr><tr><td>普通同盘且不涉及上述操作</td><td>Low</td><td>No action</td><td>Low</td></tr></tbody></table></div><p>建议在测试项目中检查不同盘符的 Plugin 加载，以及普通路径与 <code>file:///</code> 路径是否受到相同权限控制。无上述场景者可忽略专项。</p><p>来源：<a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.18" rel="noopener noreferrer">Antigravity CLI 1.5.18</a>。</p><hr><h2 id="s9">三、11 月 28 日日报补编</h2><h3 id="s10">3.1 Pi 1.7.0：重要正式版本</h3><p>发布时间：2026-11-28 01:01:43（北京时间）。</p><p>GitHub / npm / 官方 Changelog 三源一致。</p><h4 id="s11">终端重启后恢复 Agent Session</h4><p>Pi 新增 OSC 7577 Program Resume Protocol 支持。兼容终端可以在重启后重新启动此前的 Pi Session。</p><p>新增：</p><pre data-lang="text"><code>--agent-dir &lt;dir&gt;</code></pre><p>这是 <code>PI_CODING_AGENT_DIR</code> 对应的命令行参数。终端自动恢复时还会保留原始工具限制、Extension、Skill 和 System Prompt 等启动参数。Pi 启动的子进程不会继承用于该协议的认证 Token。</p><p>技术意义：恢复会话不只是恢复历史消息，还必须恢复原有配置、权限及运行环境，避免恢复后意外获得更多权限。</p><p>对于多项目独立配置、长任务、终端重启和自定义 Extensions，严重度 High，属于可靠性和安全利好；行动为 Test before upgrading，Breaking-risk Medium。</p><p>普通不支持 OSC 7577 的终端不会自动获得该恢复能力，可以忽略协议专项。Windows 用户不应假定所有 Windows Terminal 或 PowerShell 宿主均支持 OSC 7577。</p><h4 id="s12">GitHub Copilot Prompt Cache 改善</h4><p>支持的 GPT-6 和 Claude 5.x 模型在调整 Thinking Level 时，可以继续利用原有 Prompt Cache；支持的 Claude 5.x 还可以在工具集合变化时保留缓存，并支持 Cache Warming。</p><p><strong>切换推理等级时的缓存行为</strong></p><p>旧行为：可能使原有缓存失效。历史上下文 + High → XHigh → 可能需要重新计算历史前缀。</p><p>1.7.0：支持的模型可尽量保留缓存。复用历史前缀缓存 + 配置更新。</p><p>机制示意，不代表实测性能或固定节省比例。</p><p>技术意义：长会话切换推理强度时，可能减少重复输入计算，但缓存命中仍取决于模型、Provider 和请求变化。</p><p>对于 Copilot Provider、长上下文、动态工具及 Agent 路由，严重度 High，性能利好；行动为 Test before upgrading，Breaking-risk Medium。对比升级前后的 cached input、cache write、总费用和实际 effort。不使用 Copilot 的用户可忽略。</p><h4 id="s13">Cloudflare、Ant Ling、Qwen 默认模型变化</h4><div class="table-wrap"><table><thead><tr><th>Provider</th><th>变化</th></tr></thead><tbody><tr><td>Cloudflare Workers AI / AI Gateway</td><td>默认改为 <code>@cf/zai-org/glm-5.3</code></td></tr><tr><td>Ant Ling</td><td>默认改为 <code>Ling-3.1-flash</code></td></tr><tr><td>Qwen Token Plan Individual</td><td><code>qwen4-max-preview</code> 替换为 <code>qwen4-max</code></td></tr></tbody></table></div><p><code>thinkingFormat: &quot;ant-ling&quot;</code> 仍可作为 <code>deepseek</code> 的弃用兼容别名。</p><p>技术意义：未显式固定模型的工作流，升级后可能自动使用不同模型，影响工具调用、推理、成本和输出。</p><p>严重度 High，兼容风险；行动 Change config + Test before upgrading，Breaking-risk High（依赖默认模型者）。核对 <code>models.json</code>、实际模型 ID、模型可用性与工具 Schema。不使用相关 Provider 或已固定模型的用户可忽略专项。</p><h4 id="s14">Windows、Bedrock 与自定义模型修复</h4><p>Windows Ctrl+Break 现在能正常触发关闭流程，避免退出后终端仍停留在异常状态。</p><p>Bedrock Kimi K3.1、GLM 5.3 修复 Thinking Level 传递；Kimi K3/K3.1 不再向 Bedrock 回传早期推理内容，以避免后续轮次失败。这也意味着早期推理内容不会以原方式保留。</p><p>Pi 的 print、JSON、RPC 及 SDK 模式会报告非法 <code>models.json</code> 的诊断信息；<code>!!</code> 本地命令输出不再错误占用模型上下文估算，降低无意义 Compaction 的概率。</p><p>对于 Windows PowerShell、Bedrock、自定义 Provider、JSON/RPC 和长上下文，严重度 High，可靠性利好；行动 Test before upgrading，Breaking-risk Medium。测试多轮工具调用、实际 effort、配置错误诊断、终端退出和上下文统计。无相关场景者可忽略专项。</p><h4 id="s15">明确的 Breaking Change：删除安装遥测接口</h4><p>Pi 1.7.0 移除安装和升级遥测上报，以及：</p><pre data-lang="text"><code>enableInstallTelemetry
+getEnableInstallTelemetry()
+setEnableInstallTelemetry()
+PI_TELEMETRY</code></pre><p>这属于安装遥测机制的删除，不代表所有 Provider 或网络服务均不再收集数据。</p><p>对自定义 Extension 开发者，严重度 High，Breaking-risk High，行动 Change config，检查旧 API 调用并重新进行 TypeScript 类型检查。普通用户无需迁移这些 SDK 方法。</p><p>Code Mode 同时增加 Radius 图像生成及 OpenRouter 图像尺寸参数，修复部分失败响应被误报成功的问题。涉及媒体工具的自研集成需测试返回状态和费用统计，严重度 Medium，利好，Breaking-risk Medium；无相关集成者可忽略。</p><p>来源：<a href="https://github.com/earendil-works/pi/releases/tag/v1.7.0" rel="noopener noreferrer">Pi 1.7.0 Release</a> · <a href="https://pi.dev/changelog" rel="noopener noreferrer">官方 Changelog</a> · <a href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent?activeTab=versions" rel="noopener noreferrer">npm 发行标签</a>。</p><h3 id="s16">3.2 Antigravity App 2.36.0：Skills 发现与权限范围变化</h3><p>官网发布日期：2026-11-27，未提供精确时区；属于本期补报。</p><p>新增对以下共享 Skills 目录的发现：</p><pre data-lang="text"><code>~/.agents/skills</code></pre><p>同名冲突时，<code>~/.gemini</code> 下的 Skill 优先。</p><p>这对同时使用多款 Coding Agent、共享 <code>SKILL.md</code> 的开发者非常重要。</p><p>Auto Mode 也扩展了项目外部分安全编辑的自动批准范围，包括其他版本控制仓库中的安全编辑及部分不覆盖现有文件的新增操作。同时修复旧权限模式下项目外访问绕过敏感配置文件保护的问题。</p><p>另外改进 MCP OAuth 刷新凭据、长任务认证恢复、Windows 跨盘 Plugins 加载，以及 Orchestrator 规划与执行模型选择。</p><p>技术意义：统一 Skills 目录有利于复用，但各工具的发现优先级和权限策略仍不完全一致；Auto Mode 也不能被视作只在当前项目内操作。</p><div class="table-wrap"><table><thead><tr><th>场景</th><th>严重度</th><th>行动</th><th>Breaking-risk</th></tr></thead><tbody><tr><td>跨工具共享 Skills</td><td>High／利好</td><td>Test before upgrading</td><td>Medium</td></tr><tr><td>同名 Skills</td><td>High／兼容风险</td><td>Change config</td><td>High</td></tr><tr><td>Auto Mode 项目外访问</td><td>High／行为风险</td><td>Change config + Test before upgrading</td><td>High</td></tr><tr><td>MCP OAuth、跨盘 Plugins</td><td>High／利好</td><td>Test before upgrading</td><td>Medium</td></tr></tbody></table></div><p>建议建立同名 Skill 测试、审计项目外写入权限，并检查 OAuth 刷新。只使用传统 Gemini CLI、不使用 Antigravity App 的用户可忽略本项。</p><p>来源：<a href="https://antigravity.google/docs/changelog" rel="noopener noreferrer">Google Antigravity Changelog</a>。官网已公布版本，未独立验证所有客户端的分阶段推送状态。</p><hr><h2 id="s17">四、11 月 29 日日报补编</h2><h3 id="s18">4.1 Antigravity CLI 1.5.19：修复管理员权限规则失效</h3><p>发布时间：2026-11-28 16:03（北京时间）。</p><p>重要安全修复：被管理员策略移除的旧 Always allow 规则，此前可能在执行过程中重新生效并自动批准本应阻止或要求审批的操作。</p><p>新版修复这一问题。</p><p>技术意义：权限规则不仅需要正确加载，还需要在 Agent 整个执行生命周期持续遵守管理员最新策略，避免旧授权重新出现。</p><ul><li>严重度：High。</li><li>性质：安全利好。</li><li>行动：Upgrade now，先通过隔离环境的权限回归。</li><li>Breaking-risk：Medium。</li><li>受影响：企业 Managed Policy、自动审批、Headless、CI。</li><li>可以忽略专项：不使用上述管理策略的普通用户。</li></ul><h4 id="s19">会话管理与长任务改进</h4><p>新增：</p><pre data-lang="powershell"><code>agy conversations list
+agy conversations clean --dry-run</code></pre><p>清理工具支持按时间、大小、保留数量或会话 ID 筛选，并涉及相关子 Agent 会话。</p><p>同时增加 Transcript 浏览、搜索和只回退聊天内容的 Rewind；文件不会随此 Rewind 自动回滚。改进 Gemini API Key 会话自动压缩、历史搜索、后台任务及 Subagent 仍运行时的停滞问题。</p><p>Auto Mode 无法使用终端 Sandbox 时，CLI 会更明确地显示原因；ACP 修复 MCP Tool 和文件读取输出缺失的问题。</p><p>技术意义：对话状态、文件状态和后台执行状态是不同对象，不能将聊天回退视为代码回滚。</p><p>对于长上下文、ACP、IDE、自研 Agent 和大量历史会话，严重度 Medium–High，可靠性利好；行动 Test before upgrading，Breaking-risk Medium。先 dry-run，核对保留范围、子 Agent、后台任务及工作区文件。无相关场景者可忽略专项。</p><p>来源：<a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19" rel="noopener noreferrer">Antigravity CLI 1.5.19</a>。</p><hr><h2 id="s20">五、11 月 30 日日报补编</h2><h3 id="s21">5.1 OpenCode 2.4.3：Agent 编排与 MCP Skills 权限机制</h3><p>发布时间：2026-11-30 03:38:33（北京时间）。</p><p>这是最近几天非常值得 AI Agent 开发者研究的版本。</p><h4 id="s22">MCP Skills 增加版本级审批</h4><p>OpenCode 加载 MCP Server 提供的 Skill 时，支持按版本进行审批。</p><p>技术意义：Skill 内容更新可能改变执行方法、工具使用及风险，不能将一次授权无限延伸到未来所有版本。</p><p>对于企业 Skills 集中分发、MCP Server、自定义工作流，严重度 High，安全利好；行动 Test before upgrading，Breaking-risk Medium–High。验证同一 Skill 更新版本后是否重新审批、拒绝操作是否生效。仅使用本地 Skills 的用户可忽略专项。</p><h4 id="s23">Code Mode 增加 Agent 和 LLM 编排接口</h4><p>新增实验能力：</p><pre data-lang="text"><code>agent()
+llm()</code></pre><p>支持可选 JSON Schema 输出，受 <code>codemode_agents</code> 特性开关控制。原生 Windows Machine Worker 受 <code>machines</code> 特性开关控制。</p><p>技术意义：Agent 可以通过代码组织多个 Agent 和 LLM 调用，而不只是依赖自然语言进行任务调度。结构化输出有利于在工作流中传递结果。</p><p>严重度 High（自研编排场景），能力利好；行动 Test before adopting，Breaking-risk Medium–High。检查 Schema 校验、任务失败、取消、权限继承、Token 成本和 Windows Worker 的实际可用性。普通用户可以忽略实验功能，不能将开关后的能力描述为全面正式可用。</p><h4 id="s24">Extension 内部工具调用保持权限检查</h4><p>新增：</p><pre data-lang="typescript"><code>context.tool.call(name, input)</code></pre><p>允许一个工具调用另一个已注册工具，并保留输入校验、Hooks 与权限检查。</p><p>技术意义：工具组合不能绕过原有执行控制。这是自研 Agent Harness 中很重要的设计原则。</p><p>严重度 High，安全与能力利好；行动 Test before adopting，Breaking-risk Medium。验证被拒绝的工具在嵌套调用时仍然被拒绝，检查 Hook 触发次数和参数校验。未开发 Extensions 的用户可忽略。</p><h4 id="s25">MCP OAuth 与运行时可靠性</h4><p>本版修复 Entra OAuth 刷新时的 Scope、Google OAuth Refresh Token 请求、HTTP 5xx 探测后的 legacy transport 回退、等价配置连接复用，以及连接断开后事件流泄漏。</p><p>同时改进 ACP Worktree CWD、Subagent 成本统计、Claude Agent 空闲子进程退出、ChatGPT 多账户 OAuth、Copilot GPT 推理等级切换缓存、OpenAI Responses 与第三方 Provider 兼容。</p><p>技术意义：身份、连接池、子进程、工作目录和费用统计均属于实际运行时契约。</p><p>对于企业 Gateway、OAuth、MCP、IDE、长会话和多 Agent，严重度 High，可靠性利好；行动 Test before upgrading，Breaking-risk Medium–High。测试重新认证、连接断开、失败重试、真实 CWD、子进程退出和费用归集。无相关 Provider 和集成者可忽略专项。</p><h4 id="s26">Windows 与自动化管理</h4><p>Desktop 提供统一 Automations 管理入口，可查看定时及事件触发任务，暂停、恢复或删除任务。关闭窗口时，应用可能继续运行后台会话、终端和 MCP Server；可检查 Keep running in the background 设置。</p><p>修复 PTY 清理、<code>opencode run</code> 工作目录解析和 Windows 安装进度；<code>opencode://open-project</code> 和 <code>opencode://new-session</code> 链接要求确认，并拒绝部分不安全路径。</p><p>Markdown Agent 文件允许使用 <code>name</code> frontmatter 指定 Agent ID。Workerd SDK 扩展 WebSocket 休眠、workspace、CORS 等宿主接口。</p><p>对于 Windows、CI、自动化、SDK 和深链接，严重度 High，可靠性和安全利好；行动 Test before upgrading，Breaking-risk Medium。核对后台进程、重复触发、Agent ID、链接确认及 SDK 休眠。纯交互用户可忽略自动化和 SDK 专项。</p><p>来源：<a href="https://github.com/anomalyco/opencode/releases/tag/v2.4.3" rel="noopener noreferrer">OpenCode 2.4.3 Release</a> · <a href="https://opencode.ai/changelog" rel="noopener noreferrer">Changelog</a> · <a href="https://www.npmjs.com/package/@opencode/cli?activeTab=versions" rel="noopener noreferrer">npm 发行标签</a>。</p><h3 id="s27">5.2 Antigravity CLI 1.5.20：修复 Headless 假成功</h3><p>发布时间：2026-11-29 11:17:42（北京时间）。</p><h4 id="s28">无效会话 ID 不再默默创建新会话</h4><p>旧行为：Headless 使用不存在的 <code>--conversation</code> ID，可能启动新会话并返回 Exit 0。</p><p>新版：直接返回非零退出码和会话不存在错误，不再创建新会话。</p><p>技术意义：自动化任务恢复必须识别真实失败，避免任务历史丢失、重复执行以及错误的成功统计。</p><p>严重度 High，可靠性利好；行动 Upgrade now（通过回归后），Breaking-risk High（依赖旧回退行为的脚本）。</p><p>PowerShell 验证示例：</p><pre data-lang="powershell"><code>agy -p &quot;Reply OK&quot; --conversation invalid-test-id
+$LASTEXITCODE</code></pre><p>应返回非零退出码，并且不创建新的 Session。测试仅在隔离环境执行。</p><p>ACP 也不再把其他应用的会话列为可恢复会话，加载不兼容会话会提前返回 JSON-RPC <code>-32002</code>。对 ACP 客户端应补充错误处理。纯交互用户可忽略 Headless/ACP 专项。</p><h4 id="s29">会话压缩与自定义模型推理等级</h4><p>新增：</p><pre data-lang="powershell"><code>agy conversations compact --dry-run</code></pre><p>针对空闲历史会话去除重复元数据，保留原始文件作为备份，并支持 <code>--undo</code>、<code>--delete-backups</code>。清理会话也涉及其备份。</p><p>这与模型上下文 Compaction 不同：此处主要处理本地历史文件存储，不应理解为重新总结模型上下文。</p><p>自定义模型及模型 URL 支持 <code>xhigh</code>、<code>max</code> 推理等级，Gemini Developer API 编解码层能够处理 <code>max</code>。</p><p>对于自定义 Provider、长上下文、历史会话管理，严重度 Medium–High，能力利好；行动 Test before upgrading，Breaking-risk Medium。先预览磁盘操作，再验证实际模型是否支持对应 effort、请求参数和费用。无相关场景者可忽略。</p><p>来源：<a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.20" rel="noopener noreferrer">Antigravity CLI 1.5.20</a>。</p><hr><h2 id="s30">六、12 月 1 日即时复核</h2><h3 id="s31">6.1 Claude Code：Opus 4.8 Fast Mode 弃用期限</h3><p>官方此前公告，Opus 4.8 Fast Mode 将于 2026-11-30 移除。移除后，相关 Fast Mode 请求会报错，不会自动降级为普通 Opus 4.8。</p><p>官方建议使用 Opus 5.5 保留加速能力。</p><p>这是已公告的到期风险，本次没有实际调用 API 验证各账户是否已执行切换。</p><p>对于固定 Opus 4.8、Fast Mode、Gateway、CI 和 Agent SDK，严重度 High，弃用风险；行动 Change config，Breaking-risk High。检查实际模型、Fast Mode 状态、费用与网关可用性；不能使用 Opus 5.5 时，应选择支持的普通模式。不使用 Opus 4.8 Fast Mode 的用户可以忽略。</p><h3 id="s32">6.2 Claude Code：Managed Marketplace 自动更新</h3><p>2.1.331 已预告，在 2026-11-30 当天或之后的未来版本中，Managed <code>extraKnownMarketplaces</code> 默认开启自动更新。</p><p>但本次 GitHub、官方 Changelog、npm 仍显示 2.1.332 为最新已核验发行版本。因此，<strong>不能宣称新默认行为已经上线</strong>。</p><p>对于企业插件供应链、Managed Skills 和 Hooks，严重度 High，潜在供应链风险；行动 Change config。</p><p>需要保持人工审核更新的 Marketplace，可在对应条目内显式设置：</p><pre data-lang="json"><code>{
+  &quot;autoUpdate&quot;: false
+}</code></pre><p>Breaking-risk High（依赖旧默认行为者）。这是条目内字段，不是完整 Marketplace 配置。建议检查 <code>/plugin</code>、<code>/status</code> 和管理员策略。无 Managed Marketplace 的用户可忽略专项。</p><p>来源：<a href="https://code.claude.com/docs/en/changelog" rel="noopener noreferrer">Claude Code 官方 Changelog</a> · <a href="https://github.com/anthropics/claude-code/releases" rel="noopener noreferrer">GitHub Releases</a> · <a href="https://www.npmjs.com/package/@anthropic-ai/claude-code?activeTab=versions" rel="noopener noreferrer">npm Tags</a>。</p><h3 id="s33">6.3 Pi 下一阶段开发动态：原生桌面宿主</h3><p>11 月 30 日 UTC 的官方仓库提交显示，开发分支正在推进 Windows WebView2 宿主、macOS 宿主、每个 Pi 的独立 WebView Profile 和 Host Bridge。</p><p>这是仓库开发动态，不是 Pi 1.7.0 已发行功能，也不能据此确认正式桌面产品发布时间。</p><p>对于 Agent 桌面宿主、独立身份配置及原生应用开发，严重度 Medium，技术观察；行动 No action，等待正式版本。Breaking-risk 尚无法评估。普通 CLI 用户无需操作。</p><p>来源：<a href="https://github.com/earendil-works/pi/commits/main/" rel="noopener noreferrer">Pi 官方提交记录</a> · <a href="https://github.com/earendil-works/pi/commit/f240619594929e03227a0686fcfc61fde658b104" rel="noopener noreferrer">Windows WebView2 Profile 提交</a>。</p><hr><h2 id="s34">七、其他工具核验结果</h2><p><strong>Codex CLI：</strong> GitHub 正式 Release、官方 Changelog 均指向 0.172.0；11 月 28 日北京时间 00:56 出现 0.174.0-alpha.9，但没有足够的变更说明用于推荐迁移。npm 直读受限。正式版用户 No action，不建议仅为版本号升级 Alpha。<a href="https://github.com/openai/codex/releases" rel="noopener noreferrer">GitHub Releases</a> · <a href="https://developers.openai.com/codex/changelog" rel="noopener noreferrer">官方 Changelog</a>。</p><p><strong>Cursor：</strong> 综合 Release Notes 最近列出的新版本是 11 月 24 日 SDK 1.5.0；产品 Changelog 本次未发现更晚的重要记录。不重复上一期已报告内容。<a href="https://prod.cursor.com/docs/release-notes" rel="noopener noreferrer">官方 Release Notes</a> · <a href="https://cursor.com/changelog" rel="noopener noreferrer">产品 Changelog</a>。</p><p><strong>Gemini CLI：</strong> GitHub 和 npm <code>latest</code> 均为 0.71.1。个人用户还应关注作为新主要 Coding Agent 的 Antigravity CLI（<code>agy</code>），不能只追踪传统 <code>gemini</code> 命令。<a href="https://github.com/google-gemini/gemini-cli/releases" rel="noopener noreferrer">GitHub Releases</a> · <a href="https://www.npmjs.com/package/@google/gemini-cli?activeTab=versions" rel="noopener noreferrer">npm</a>。</p><p><strong>Grok Build：</strong> 官方 Changelog 仍标示 11 月 19 日发布的 1.0.92；API Release Notes 本次访问受限，未获得独立二进制版本信号，不能作出绝对无更新判断。<a href="https://x.ai/changelog/build" rel="noopener noreferrer">Build Changelog</a> · <a href="https://docs.x.ai/developers/release-notes" rel="noopener noreferrer">API Release Notes</a>。</p><p>本次也未发现可以可靠确认的跨工具 AGENTS.md、CLAUDE.md、Cursor Rules 优先级统一变更。上述状态均为本次可读取公开来源的核验结果，不是对所有分发渠道的保证。</p><h2 id="s35">八、Windows + PowerShell 升级建议</h2><p>结合原生 Windows 开发环境，近期升级优先级为：</p><ul><li>Pi 1.7.0：终端恢复、模型默认值、Provider、缓存</li><li>Antigravity CLI 1.5.20：权限修复、跨盘插件、Headless 假成功</li><li>OpenCode 2.4.3：MCP Skills、Code Mode、自动化、OAuth</li><li>Claude Code：检查弃用模型与 Marketplace 配置</li><li>Codex / Cursor / Grok：没有新增的正式版升级依据</li></ul><p>定性优先级示意，并非性能测试或官方风险评分。</p><p>先检查本地安装来源和 npm 发行标签：</p><pre data-lang="powershell"><code>Get-Command pi,claude,codex,opencode,gemini,agy,grok,agent `
+  -All -ErrorAction SilentlyContinue
+
+npm view @earendil-works/pi-coding-agent dist-tags --json
+npm view @opencode/cli dist-tags --json
+npm view @anthropic-ai/claude-code dist-tags --json
+npm view @openai/codex dist-tags --json
+npm view @google/gemini-cli dist-tags --json
+
+pi --version
+opencode --version
+agy --version
+claude --version</code></pre><p>确认原有安装渠道后，npm 全局安装用户可以选择固定版本升级：</p><pre data-lang="powershell"><code>npm install -g @earendil-works/pi-coding-agent@1.7.0
+npm install -g @opencode/cli@2.4.3</code></pre><p>Antigravity CLI 可以通过 <code>agy update</code> 使用其官方升级渠道；无需为了追求版本号而混用安装器。升级前备份配置及会话，禁止将认证文件提交到公开仓库。</p><h2 id="s36">九、近期技术趋势</h2><p>这几天的核心变化集中在四个工程方向：</p><div class="table-wrap"><table><thead><tr><th>方向</th><th>典型变化</th></tr></thead><tbody><tr><td>Agent Skills 分发与治理</td><td>MCP Skills、版本审批、共享 Skills 目录</td></tr><tr><td>Agent Harness</td><td>代码化 Agent 编排、嵌套工具调用、生命周期恢复</td></tr><tr><td>成本与上下文管理</td><td>Prompt Cache 保留、推理等级变化、历史存储压缩</td></tr><tr><td>安全与可靠性</td><td>URI 权限检查、旧授权失效、OAuth 刷新、真实退出状态</td></tr></tbody></table></div><p>对于 AI 应用开发而言，最值得深入学习的是：<strong>如何在 Agent 编排、动态 Skills 加载和工具嵌套调用中保持权限一致性，并使任务可以安全恢复。</strong></p><p>这比单纯比较各模型写代码的能力更接近企业级 Agent 工程的核心问题。</p><p>核验边界：本次未实际安装软件或执行 Windows、PowerShell、MCP、Gateway、CI 回归；Antigravity CLI 新版本已确认 GitHub Release，但官网版本列表尚未同步，Grok API 与 Codex npm 直读受限。严重度及 Breaking-risk 属于工程影响评估，不是官方 CVE 评分。</p><details><summary>完整正文原文（供核对及复制）</summary><pre id="original-text"># AI Dev Tools Daily Brief｜近期漏报补刊
+
+**覆盖：2026 年 11 月 27 日—12 月 1 日（北京时间）**
+
+本次按照每日北京时间 07:00 的报告周期重建缺失内容，保留各项更新的实际发布日期。12 月 1 日为截至本次核验的即时内容。
+
+## 一、近期核心更新总览
+
+| 日报日期 | 核心变化 | 优先级 |
+|---|---|---|
+| 11 月 27 日 | OpenCode 2.4.2、Antigravity CLI 1.5.18 | High |
+| 11 月 28 日 | Pi 1.7.0、Antigravity App 2.36.0 | High |
+| 11 月 29 日 | Antigravity CLI 1.5.19 | High |
+| 11 月 30 日 | OpenCode 2.4.3、Antigravity CLI 1.5.20 | High |
+| 12 月 1 日 | Claude Code 弃用期限及 Marketplace 政策复核、Pi 开发动态 | High |
+
+截至本次核验，各工具的公开版本状态如下。
+
+| 工具 | 已核实版本 | 建议 |
+|---|---|---|
+| Pi | 1.7.0 | 优先测试升级 |
+| OpenCode V2 | 2.4.3 | 优先测试升级 |
+| Antigravity CLI | GitHub 1.5.20 | 优先测试升级 |
+| Antigravity App | 2.36.0 | 检查权限变化 |
+| Claude Code | 2.1.332 | 检查模型及插件配置 |
+| Codex CLI | 0.172.0 | 保持正式版 |
+| Gemini CLI | 0.71.1 | 无需重复升级 |
+| Cursor SDK | 1.5.0 | 无新增升级建议 |
+| Grok Build | 官方日志 1.0.92 | 暂无新增升级建议 |
+
+Pi、OpenCode、Claude Code 和 Gemini CLI 已交叉核对 GitHub 与 npm 发行信息。Claude Code 的 npm `latest` 为 2.1.332，而 `stable` 为 2.1.326，两者需要区分。Antigravity CLI 的 GitHub Release 比官网版本列表更新，实际分发状态仍需本地确认。
+
+---
+
+## 二、11 月 27 日日报补编
+
+### 2.1 OpenCode 2.4.2：权限控制与自动化行为变更
+
+实际发布时间：2026-11-26 08:59（北京时间）。
+
+#### Web Fetch 权限范围收紧
+
+此前对网站访问选择 Always allow，可能授权后续所有 URL。新版将新授权限制在对应网站。
+
+但是，旧版本已保存的授权不会自动收紧。
+
+技术意义：最小权限原则开始落实到外部网络工具的授权范围，而不仅是工具名称。
+
+- **严重度：High｜安全利好。**
+- 受影响场景：MCP、Web Fetch、自动化 Agent、企业权限策略。
+- 行动：Change config。检查历史全局放行规则，重新授权必要网站。
+- Breaking-risk：Medium。
+- 可以忽略：未使用 Web Fetch 的用户。
+
+#### 自动化任务失败后继续调度
+
+单次运行失败不再导致整个 Automation 暂停；下次仍会按计划执行。失效的目录、会话或任务配置仍可能导致暂停。超时 Shell 命令会被终止，而不是转为后台运行。
+
+技术意义：任务失败与调度器生命周期被明确分离，但需要避免连续失败和重复执行副作用。
+
+对于 CI、定时 Agent 和自动发布任务，严重度 High，属于可靠性利好及行为变化；行动为 Test before upgrading，Breaking-risk Medium–High。验证幂等、失败告警、超时和下一次调度。普通交互用户可以忽略。
+
+#### GPT-6.2、Plan Mode 与插件接口
+
+GPT-6.2 Sol、Astra 及 `gpt-latest` 使用专门的 System Prompt；Plan Mode 规则进入 System Prompt，改善上下文压缩后重复注入造成的循环；宽泛 deny 之后附加细粒度 deny 时，修复工具仍然可见的问题。
+
+Plugins 可以为选中的 Agent 提供动态 `instructions`，切换时尽量保留 Prompt Cache；Promise API 支持 `signal` 取消。图像和视频工具移入 Code Mode，减少常驻工具定义开销。`@opencode/sdk/workerd` 需要宿主转发 Durable Object 的 `alarm()`，以支持空闲挂起。
+
+技术意义：模型提示、权限、插件指令与运行时状态必须独立验证，不能仅凭工具可见性判断授权。
+
+对于自研 Agent、Plugins、长上下文、第三方 API 网关和 Cloudflare Workerd，严重度 High，行动为 Test before upgrading，Breaking-risk Medium–High。测试计划模式、权限拒绝、取消信号、OpenAI 自定义工具响应和休眠恢复。无自定义集成者可忽略 SDK 专项。
+
+Windows 用户还可关注 `~\` 路径移动会话修复，以及 Desktop 增量更新。严重度 Medium，利好，Breaking-risk Low；正常升级即可，不必为此单独迁移。
+
+来源：[OpenCode 2.4.2 Release](https://github.com/anomalyco/opencode/releases/tag/v2.4.2) · [官方 Changelog](https://opencode.ai/changelog)。
+
+### 2.2 Google Antigravity CLI 1.5.18：Windows 跨盘插件及权限修复
+
+实际发布时间：2026-11-26 13:52（北京时间）。
+
+这次修复了两个值得优先关注的问题：
+
+- Windows 工作区和 Antigravity 配置目录位于不同磁盘时，Plugins 无法加载。
+- 经 `file:///` URI 访问文件时，文件权限规则和审批可能没有正确应用。新版先解析真实路径再检查权限。
+
+另外修复损坏图片导致后续请求反复失败的问题。
+
+技术意义：配置目录和项目目录不必位于同一磁盘，但权限检查必须针对实际访问目标，而不是 URI 的表面字符串。
+
+| 场景 | 严重度 | 行动 | Breaking-risk |
+|---|---|---|---|
+| Windows 跨盘开发 | High／利好 | Test before upgrading | Medium |
+| 文件 URI、权限、Sandbox | High／安全利好 | Upgrade now（先验证） | Medium |
+| 普通同盘且不涉及上述操作 | Low | No action | Low |
+
+建议在测试项目中检查不同盘符的 Plugin 加载，以及普通路径与 `file:///` 路径是否受到相同权限控制。无上述场景者可忽略专项。
+
+来源：[Antigravity CLI 1.5.18](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.18)。
+
+---
+
+## 三、11 月 28 日日报补编
+
+### 3.1 Pi 1.7.0：重要正式版本
+
+发布时间：2026-11-28 01:01:43（北京时间）。
+
+GitHub / npm / 官方 Changelog 三源一致。
+
+#### 终端重启后恢复 Agent Session
+
+Pi 新增 OSC 7577 Program Resume Protocol 支持。兼容终端可以在重启后重新启动此前的 Pi Session。
+
+新增：
+
+~~~text
+--agent-dir &lt;dir&gt;
+~~~
+
+这是 `PI_CODING_AGENT_DIR` 对应的命令行参数。终端自动恢复时还会保留原始工具限制、Extension、Skill 和 System Prompt 等启动参数。Pi 启动的子进程不会继承用于该协议的认证 Token。
+
+技术意义：恢复会话不只是恢复历史消息，还必须恢复原有配置、权限及运行环境，避免恢复后意外获得更多权限。
+
+对于多项目独立配置、长任务、终端重启和自定义 Extensions，严重度 High，属于可靠性和安全利好；行动为 Test before upgrading，Breaking-risk Medium。
+
+普通不支持 OSC 7577 的终端不会自动获得该恢复能力，可以忽略协议专项。Windows 用户不应假定所有 Windows Terminal 或 PowerShell 宿主均支持 OSC 7577。
+
+#### GitHub Copilot Prompt Cache 改善
+
+支持的 GPT-6 和 Claude 5.x 模型在调整 Thinking Level 时，可以继续利用原有 Prompt Cache；支持的 Claude 5.x 还可以在工具集合变化时保留缓存，并支持 Cache Warming。
+
+**切换推理等级时的缓存行为**
+
+旧行为：可能使原有缓存失效。历史上下文 + High → XHigh → 可能需要重新计算历史前缀。
+
+1.7.0：支持的模型可尽量保留缓存。复用历史前缀缓存 + 配置更新。
+
+机制示意，不代表实测性能或固定节省比例。
+
+技术意义：长会话切换推理强度时，可能减少重复输入计算，但缓存命中仍取决于模型、Provider 和请求变化。
+
+对于 Copilot Provider、长上下文、动态工具及 Agent 路由，严重度 High，性能利好；行动为 Test before upgrading，Breaking-risk Medium。对比升级前后的 cached input、cache write、总费用和实际 effort。不使用 Copilot 的用户可忽略。
+
+#### Cloudflare、Ant Ling、Qwen 默认模型变化
+
+| Provider | 变化 |
+|---|---|
+| Cloudflare Workers AI / AI Gateway | 默认改为 `@cf/zai-org/glm-5.3` |
+| Ant Ling | 默认改为 `Ling-3.1-flash` |
+| Qwen Token Plan Individual | `qwen4-max-preview` 替换为 `qwen4-max` |
+
+`thinkingFormat: &quot;ant-ling&quot;` 仍可作为 `deepseek` 的弃用兼容别名。
+
+技术意义：未显式固定模型的工作流，升级后可能自动使用不同模型，影响工具调用、推理、成本和输出。
+
+严重度 High，兼容风险；行动 Change config + Test before upgrading，Breaking-risk High（依赖默认模型者）。核对 `models.json`、实际模型 ID、模型可用性与工具 Schema。不使用相关 Provider 或已固定模型的用户可忽略专项。
+
+#### Windows、Bedrock 与自定义模型修复
+
+Windows Ctrl+Break 现在能正常触发关闭流程，避免退出后终端仍停留在异常状态。
+
+Bedrock Kimi K3.1、GLM 5.3 修复 Thinking Level 传递；Kimi K3/K3.1 不再向 Bedrock 回传早期推理内容，以避免后续轮次失败。这也意味着早期推理内容不会以原方式保留。
+
+Pi 的 print、JSON、RPC 及 SDK 模式会报告非法 `models.json` 的诊断信息；`!!` 本地命令输出不再错误占用模型上下文估算，降低无意义 Compaction 的概率。
+
+对于 Windows PowerShell、Bedrock、自定义 Provider、JSON/RPC 和长上下文，严重度 High，可靠性利好；行动 Test before upgrading，Breaking-risk Medium。测试多轮工具调用、实际 effort、配置错误诊断、终端退出和上下文统计。无相关场景者可忽略专项。
+
+#### 明确的 Breaking Change：删除安装遥测接口
+
+Pi 1.7.0 移除安装和升级遥测上报，以及：
+
+~~~text
+enableInstallTelemetry
+getEnableInstallTelemetry()
+setEnableInstallTelemetry()
+PI_TELEMETRY
+~~~
+
+这属于安装遥测机制的删除，不代表所有 Provider 或网络服务均不再收集数据。
+
+对自定义 Extension 开发者，严重度 High，Breaking-risk High，行动 Change config，检查旧 API 调用并重新进行 TypeScript 类型检查。普通用户无需迁移这些 SDK 方法。
+
+Code Mode 同时增加 Radius 图像生成及 OpenRouter 图像尺寸参数，修复部分失败响应被误报成功的问题。涉及媒体工具的自研集成需测试返回状态和费用统计，严重度 Medium，利好，Breaking-risk Medium；无相关集成者可忽略。
+
+来源：[Pi 1.7.0 Release](https://github.com/earendil-works/pi/releases/tag/v1.7.0) · [官方 Changelog](https://pi.dev/changelog) · [npm 发行标签](https://www.npmjs.com/package/@earendil-works/pi-coding-agent?activeTab=versions)。
+
+### 3.2 Antigravity App 2.36.0：Skills 发现与权限范围变化
+
+官网发布日期：2026-11-27，未提供精确时区；属于本期补报。
+
+新增对以下共享 Skills 目录的发现：
+
+~~~text
+~/.agents/skills
+~~~
+
+同名冲突时，`~/.gemini` 下的 Skill 优先。
+
+这对同时使用多款 Coding Agent、共享 `SKILL.md` 的开发者非常重要。
+
+Auto Mode 也扩展了项目外部分安全编辑的自动批准范围，包括其他版本控制仓库中的安全编辑及部分不覆盖现有文件的新增操作。同时修复旧权限模式下项目外访问绕过敏感配置文件保护的问题。
+
+另外改进 MCP OAuth 刷新凭据、长任务认证恢复、Windows 跨盘 Plugins 加载，以及 Orchestrator 规划与执行模型选择。
+
+技术意义：统一 Skills 目录有利于复用，但各工具的发现优先级和权限策略仍不完全一致；Auto Mode 也不能被视作只在当前项目内操作。
+
+| 场景 | 严重度 | 行动 | Breaking-risk |
+|---|---|---|---|
+| 跨工具共享 Skills | High／利好 | Test before upgrading | Medium |
+| 同名 Skills | High／兼容风险 | Change config | High |
+| Auto Mode 项目外访问 | High／行为风险 | Change config + Test before upgrading | High |
+| MCP OAuth、跨盘 Plugins | High／利好 | Test before upgrading | Medium |
+
+建议建立同名 Skill 测试、审计项目外写入权限，并检查 OAuth 刷新。只使用传统 Gemini CLI、不使用 Antigravity App 的用户可忽略本项。
+
+来源：[Google Antigravity Changelog](https://antigravity.google/docs/changelog)。官网已公布版本，未独立验证所有客户端的分阶段推送状态。
+
+---
+
+## 四、11 月 29 日日报补编
+
+### 4.1 Antigravity CLI 1.5.19：修复管理员权限规则失效
+
+发布时间：2026-11-28 16:03（北京时间）。
+
+重要安全修复：被管理员策略移除的旧 Always allow 规则，此前可能在执行过程中重新生效并自动批准本应阻止或要求审批的操作。
+
+新版修复这一问题。
+
+技术意义：权限规则不仅需要正确加载，还需要在 Agent 整个执行生命周期持续遵守管理员最新策略，避免旧授权重新出现。
+
+- 严重度：High。
+- 性质：安全利好。
+- 行动：Upgrade now，先通过隔离环境的权限回归。
+- Breaking-risk：Medium。
+- 受影响：企业 Managed Policy、自动审批、Headless、CI。
+- 可以忽略专项：不使用上述管理策略的普通用户。
+
+#### 会话管理与长任务改进
+
+新增：
+
+~~~powershell
+agy conversations list
+agy conversations clean --dry-run
+~~~
+
+清理工具支持按时间、大小、保留数量或会话 ID 筛选，并涉及相关子 Agent 会话。
+
+同时增加 Transcript 浏览、搜索和只回退聊天内容的 Rewind；文件不会随此 Rewind 自动回滚。改进 Gemini API Key 会话自动压缩、历史搜索、后台任务及 Subagent 仍运行时的停滞问题。
+
+Auto Mode 无法使用终端 Sandbox 时，CLI 会更明确地显示原因；ACP 修复 MCP Tool 和文件读取输出缺失的问题。
+
+技术意义：对话状态、文件状态和后台执行状态是不同对象，不能将聊天回退视为代码回滚。
+
+对于长上下文、ACP、IDE、自研 Agent 和大量历史会话，严重度 Medium–High，可靠性利好；行动 Test before upgrading，Breaking-risk Medium。先 dry-run，核对保留范围、子 Agent、后台任务及工作区文件。无相关场景者可忽略专项。
+
+来源：[Antigravity CLI 1.5.19](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19)。
+
+---
+
+## 五、11 月 30 日日报补编
+
+### 5.1 OpenCode 2.4.3：Agent 编排与 MCP Skills 权限机制
+
+发布时间：2026-11-30 03:38:33（北京时间）。
+
+这是最近几天非常值得 AI Agent 开发者研究的版本。
+
+#### MCP Skills 增加版本级审批
+
+OpenCode 加载 MCP Server 提供的 Skill 时，支持按版本进行审批。
+
+技术意义：Skill 内容更新可能改变执行方法、工具使用及风险，不能将一次授权无限延伸到未来所有版本。
+
+对于企业 Skills 集中分发、MCP Server、自定义工作流，严重度 High，安全利好；行动 Test before upgrading，Breaking-risk Medium–High。验证同一 Skill 更新版本后是否重新审批、拒绝操作是否生效。仅使用本地 Skills 的用户可忽略专项。
+
+#### Code Mode 增加 Agent 和 LLM 编排接口
+
+新增实验能力：
+
+~~~text
+agent()
+llm()
+~~~
+
+支持可选 JSON Schema 输出，受 `codemode_agents` 特性开关控制。原生 Windows Machine Worker 受 `machines` 特性开关控制。
+
+技术意义：Agent 可以通过代码组织多个 Agent 和 LLM 调用，而不只是依赖自然语言进行任务调度。结构化输出有利于在工作流中传递结果。
+
+严重度 High（自研编排场景），能力利好；行动 Test before adopting，Breaking-risk Medium–High。检查 Schema 校验、任务失败、取消、权限继承、Token 成本和 Windows Worker 的实际可用性。普通用户可以忽略实验功能，不能将开关后的能力描述为全面正式可用。
+
+#### Extension 内部工具调用保持权限检查
+
+新增：
+
+~~~typescript
+context.tool.call(name, input)
+~~~
+
+允许一个工具调用另一个已注册工具，并保留输入校验、Hooks 与权限检查。
+
+技术意义：工具组合不能绕过原有执行控制。这是自研 Agent Harness 中很重要的设计原则。
+
+严重度 High，安全与能力利好；行动 Test before adopting，Breaking-risk Medium。验证被拒绝的工具在嵌套调用时仍然被拒绝，检查 Hook 触发次数和参数校验。未开发 Extensions 的用户可忽略。
+
+#### MCP OAuth 与运行时可靠性
+
+本版修复 Entra OAuth 刷新时的 Scope、Google OAuth Refresh Token 请求、HTTP 5xx 探测后的 legacy transport 回退、等价配置连接复用，以及连接断开后事件流泄漏。
+
+同时改进 ACP Worktree CWD、Subagent 成本统计、Claude Agent 空闲子进程退出、ChatGPT 多账户 OAuth、Copilot GPT 推理等级切换缓存、OpenAI Responses 与第三方 Provider 兼容。
+
+技术意义：身份、连接池、子进程、工作目录和费用统计均属于实际运行时契约。
+
+对于企业 Gateway、OAuth、MCP、IDE、长会话和多 Agent，严重度 High，可靠性利好；行动 Test before upgrading，Breaking-risk Medium–High。测试重新认证、连接断开、失败重试、真实 CWD、子进程退出和费用归集。无相关 Provider 和集成者可忽略专项。
+
+#### Windows 与自动化管理
+
+Desktop 提供统一 Automations 管理入口，可查看定时及事件触发任务，暂停、恢复或删除任务。关闭窗口时，应用可能继续运行后台会话、终端和 MCP Server；可检查 Keep running in the background 设置。
+
+修复 PTY 清理、`opencode run` 工作目录解析和 Windows 安装进度；`opencode://open-project` 和 `opencode://new-session` 链接要求确认，并拒绝部分不安全路径。
+
+Markdown Agent 文件允许使用 `name` frontmatter 指定 Agent ID。Workerd SDK 扩展 WebSocket 休眠、workspace、CORS 等宿主接口。
+
+对于 Windows、CI、自动化、SDK 和深链接，严重度 High，可靠性和安全利好；行动 Test before upgrading，Breaking-risk Medium。核对后台进程、重复触发、Agent ID、链接确认及 SDK 休眠。纯交互用户可忽略自动化和 SDK 专项。
+
+来源：[OpenCode 2.4.3 Release](https://github.com/anomalyco/opencode/releases/tag/v2.4.3) · [Changelog](https://opencode.ai/changelog) · [npm 发行标签](https://www.npmjs.com/package/@opencode/cli?activeTab=versions)。
+
+### 5.2 Antigravity CLI 1.5.20：修复 Headless 假成功
+
+发布时间：2026-11-29 11:17:42（北京时间）。
+
+#### 无效会话 ID 不再默默创建新会话
+
+旧行为：Headless 使用不存在的 `--conversation` ID，可能启动新会话并返回 Exit 0。
+
+新版：直接返回非零退出码和会话不存在错误，不再创建新会话。
+
+技术意义：自动化任务恢复必须识别真实失败，避免任务历史丢失、重复执行以及错误的成功统计。
+
+严重度 High，可靠性利好；行动 Upgrade now（通过回归后），Breaking-risk High（依赖旧回退行为的脚本）。
+
+PowerShell 验证示例：
+
+~~~powershell
+agy -p &quot;Reply OK&quot; --conversation invalid-test-id
+$LASTEXITCODE
+~~~
+
+应返回非零退出码，并且不创建新的 Session。测试仅在隔离环境执行。
+
+ACP 也不再把其他应用的会话列为可恢复会话，加载不兼容会话会提前返回 JSON-RPC `-32002`。对 ACP 客户端应补充错误处理。纯交互用户可忽略 Headless/ACP 专项。
+
+#### 会话压缩与自定义模型推理等级
+
+新增：
+
+~~~powershell
+agy conversations compact --dry-run
+~~~
+
+针对空闲历史会话去除重复元数据，保留原始文件作为备份，并支持 `--undo`、`--delete-backups`。清理会话也涉及其备份。
+
+这与模型上下文 Compaction 不同：此处主要处理本地历史文件存储，不应理解为重新总结模型上下文。
+
+自定义模型及模型 URL 支持 `xhigh`、`max` 推理等级，Gemini Developer API 编解码层能够处理 `max`。
+
+对于自定义 Provider、长上下文、历史会话管理，严重度 Medium–High，能力利好；行动 Test before upgrading，Breaking-risk Medium。先预览磁盘操作，再验证实际模型是否支持对应 effort、请求参数和费用。无相关场景者可忽略。
+
+来源：[Antigravity CLI 1.5.20](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.20)。
+
+---
+
+## 六、12 月 1 日即时复核
+
+### 6.1 Claude Code：Opus 4.8 Fast Mode 弃用期限
+
+官方此前公告，Opus 4.8 Fast Mode 将于 2026-11-30 移除。移除后，相关 Fast Mode 请求会报错，不会自动降级为普通 Opus 4.8。
+
+官方建议使用 Opus 5.5 保留加速能力。
+
+这是已公告的到期风险，本次没有实际调用 API 验证各账户是否已执行切换。
+
+对于固定 Opus 4.8、Fast Mode、Gateway、CI 和 Agent SDK，严重度 High，弃用风险；行动 Change config，Breaking-risk High。检查实际模型、Fast Mode 状态、费用与网关可用性；不能使用 Opus 5.5 时，应选择支持的普通模式。不使用 Opus 4.8 Fast Mode 的用户可以忽略。
+
+### 6.2 Claude Code：Managed Marketplace 自动更新
+
+2.1.331 已预告，在 2026-11-30 当天或之后的未来版本中，Managed `extraKnownMarketplaces` 默认开启自动更新。
+
+但本次 GitHub、官方 Changelog、npm 仍显示 2.1.332 为最新已核验发行版本。因此，**不能宣称新默认行为已经上线**。
+
+对于企业插件供应链、Managed Skills 和 Hooks，严重度 High，潜在供应链风险；行动 Change config。
+
+需要保持人工审核更新的 Marketplace，可在对应条目内显式设置：
+
+~~~json
+{
+  &quot;autoUpdate&quot;: false
+}
+~~~
+
+Breaking-risk High（依赖旧默认行为者）。这是条目内字段，不是完整 Marketplace 配置。建议检查 `/plugin`、`/status` 和管理员策略。无 Managed Marketplace 的用户可忽略专项。
+
+来源：[Claude Code 官方 Changelog](https://code.claude.com/docs/en/changelog) · [GitHub Releases](https://github.com/anthropics/claude-code/releases) · [npm Tags](https://www.npmjs.com/package/@anthropic-ai/claude-code?activeTab=versions)。
+
+### 6.3 Pi 下一阶段开发动态：原生桌面宿主
+
+11 月 30 日 UTC 的官方仓库提交显示，开发分支正在推进 Windows WebView2 宿主、macOS 宿主、每个 Pi 的独立 WebView Profile 和 Host Bridge。
+
+这是仓库开发动态，不是 Pi 1.7.0 已发行功能，也不能据此确认正式桌面产品发布时间。
+
+对于 Agent 桌面宿主、独立身份配置及原生应用开发，严重度 Medium，技术观察；行动 No action，等待正式版本。Breaking-risk 尚无法评估。普通 CLI 用户无需操作。
+
+来源：[Pi 官方提交记录](https://github.com/earendil-works/pi/commits/main/) · [Windows WebView2 Profile 提交](https://github.com/earendil-works/pi/commit/f240619594929e03227a0686fcfc61fde658b104)。
+
+---
+
+## 七、其他工具核验结果
+
+**Codex CLI：** GitHub 正式 Release、官方 Changelog 均指向 0.172.0；11 月 28 日北京时间 00:56 出现 0.174.0-alpha.9，但没有足够的变更说明用于推荐迁移。npm 直读受限。正式版用户 No action，不建议仅为版本号升级 Alpha。[GitHub Releases](https://github.com/openai/codex/releases) · [官方 Changelog](https://developers.openai.com/codex/changelog)。
+
+**Cursor：** 综合 Release Notes 最近列出的新版本是 11 月 24 日 SDK 1.5.0；产品 Changelog 本次未发现更晚的重要记录。不重复上一期已报告内容。[官方 Release Notes](https://prod.cursor.com/docs/release-notes) · [产品 Changelog](https://cursor.com/changelog)。
+
+**Gemini CLI：** GitHub 和 npm `latest` 均为 0.71.1。个人用户还应关注作为新主要 Coding Agent 的 Antigravity CLI（`agy`），不能只追踪传统 `gemini` 命令。[GitHub Releases](https://github.com/google-gemini/gemini-cli/releases) · [npm](https://www.npmjs.com/package/@google/gemini-cli?activeTab=versions)。
+
+**Grok Build：** 官方 Changelog 仍标示 11 月 19 日发布的 1.0.92；API Release Notes 本次访问受限，未获得独立二进制版本信号，不能作出绝对无更新判断。[Build Changelog](https://x.ai/changelog/build) · [API Release Notes](https://docs.x.ai/developers/release-notes)。
+
+本次也未发现可以可靠确认的跨工具 AGENTS.md、CLAUDE.md、Cursor Rules 优先级统一变更。上述状态均为本次可读取公开来源的核验结果，不是对所有分发渠道的保证。
+
+## 八、Windows + PowerShell 升级建议
+
+结合原生 Windows 开发环境，近期升级优先级为：
+
+- Pi 1.7.0：终端恢复、模型默认值、Provider、缓存
+- Antigravity CLI 1.5.20：权限修复、跨盘插件、Headless 假成功
+- OpenCode 2.4.3：MCP Skills、Code Mode、自动化、OAuth
+- Claude Code：检查弃用模型与 Marketplace 配置
+- Codex / Cursor / Grok：没有新增的正式版升级依据
+
+定性优先级示意，并非性能测试或官方风险评分。
+
+先检查本地安装来源和 npm 发行标签：
+
+~~~powershell
+Get-Command pi,claude,codex,opencode,gemini,agy,grok,agent `
+  -All -ErrorAction SilentlyContinue
+
+npm view @earendil-works/pi-coding-agent dist-tags --json
+npm view @opencode/cli dist-tags --json
+npm view @anthropic-ai/claude-code dist-tags --json
+npm view @openai/codex dist-tags --json
+npm view @google/gemini-cli dist-tags --json
+
+pi --version
+opencode --version
+agy --version
+claude --version
+~~~
+
+确认原有安装渠道后，npm 全局安装用户可以选择固定版本升级：
+
+~~~powershell
+npm install -g @earendil-works/pi-coding-agent@1.7.0
+npm install -g @opencode/cli@2.4.3
+~~~
+
+Antigravity CLI 可以通过 `agy update` 使用其官方升级渠道；无需为了追求版本号而混用安装器。升级前备份配置及会话，禁止将认证文件提交到公开仓库。
+
+## 九、近期技术趋势
+
+这几天的核心变化集中在四个工程方向：
+
+| 方向 | 典型变化 |
+|---|---|
+| Agent Skills 分发与治理 | MCP Skills、版本审批、共享 Skills 目录 |
+| Agent Harness | 代码化 Agent 编排、嵌套工具调用、生命周期恢复 |
+| 成本与上下文管理 | Prompt Cache 保留、推理等级变化、历史存储压缩 |
+| 安全与可靠性 | URI 权限检查、旧授权失效、OAuth 刷新、真实退出状态 |
+
+对于 AI 应用开发而言，最值得深入学习的是：**如何在 Agent 编排、动态 Skills 加载和工具嵌套调用中保持权限一致性，并使任务可以安全恢复。**
+
+这比单纯比较各模型写代码的能力更接近企业级 Agent 工程的核心问题。
+
+核验边界：本次未实际安装软件或执行 Windows、PowerShell、MCP、Gateway、CI 回归；Antigravity CLI 新版本已确认 GitHub Release，但官网版本列表尚未同步，Grok API 与 Codex npm 直读受限。严重度及 Breaking-risk 属于工程影响评估，不是官方 CVE 评分。</pre></details></main></div></body></html>
