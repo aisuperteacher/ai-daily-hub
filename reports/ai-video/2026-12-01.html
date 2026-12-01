@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 短剧技术雷达｜2026.12.01（手动版公开整理）</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f8f4e9;color:#221f1b;font:1rem/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(94vw,920px);margin:1.5rem auto 4rem}header{background:#ffdc67;padding:1rem 1.3rem;border:2px solid #332c21;box-shadow:4px 4px #332c21;border-radius:.8rem}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.2}h2{border-bottom:2px solid #a57d30;padding-bottom:.35rem}h3{line-height:1.32}article{border:1px solid #a89f83;border-radius:.7rem;background:#fffdf8;padding:1rem;margin:.8rem 0}article p{margin:.45rem 0}.tag{display:inline-block;background:#e4efcd;color:#34520e;padding:.2rem .55rem;border-radius:.5rem}a{color:#174f72}a:focus-visible{outline:3px solid #9c4311}nav{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.3rem 0}li{margin:.45rem 0}@media print{header{background:#fff;box-shadow:none}nav{display:none}article{break-inside:avoid}}</style></head><body><main>
+<header><h1>AI 短剧技术雷达｜2026.12.01（手动版公开整理）</h1><p><strong>轻量数字人、长短镜头对照、Agent 工作流</strong></p><p>北京时间 12 月 1 日・手动版公开整理。根据已送达文字版的 8 个主题重排，补齐可核验来源及必要更正。原始 HTML 未生成；原互动图表的状态不可恢复，本版以明确标注的示例代替。较早功能属于回顾，不冒充当日发布。</p><p>这期值得保留三件事：先用你已有的设备测口型；把说话人和镜头主体分开安排；用“每个合格镜头的成本”衡量试片，而不是只看模型一次调用的价格。</p></header>
+<nav aria-label="报告目录"><a href="#s1">重大技术进展</a><a href="#s2">值得测试的新技术</a><a href="#s3">开源与前沿论文</a><a href="#s4">生产实践与质量评估</a><a href="#top">三个测试方向</a><a href="#impact">生产流程</a><a href="#practice">小练习</a></nav>
+<section id="s1"><h2>重大技术进展</h2>
+<article><span class="tag">Adobe MAX 11 月 10 日发布，技术回顾</span><h3>01｜Adobe Firefly Creative Agent 与 Firefly Graph</h3>
+<p><strong>发生了什么：</strong>Adobe 扩展 Firefly 创意 Agent 能力，并宣布可重复使用的 Graph 工作流。</p>
+<p><strong>核心技术：</strong>自然语言可用于编排任务；Graph 将常用制作步骤放到节点图，执行前仍应确认计划和会调用的服务。</p>
+<p><strong>相比以前的提升：</strong>相比只生成单个素材，节点流程更适合重复修改、比较和交接。</p>
+<p><strong>短剧价值：</strong>可在一个项目规格中组织角色设定、分镜、候选镜头与后期；不承诺不同镜头自动一致。</p>
+<p><strong>可用性及限制：</strong>官方将 Graph 标为 Beta；不同工具、订阅、商用许可与额度分开核对。</p>
+<p><strong>是否立即测试：</strong>已有 Adobe 工作流者值得用两个镜头试一次；重点验收改一个节点是否影响已有素材。</p>
+<p><a href="https://news.adobe.com/news/2026/11/adobe-powers-new-era-of-creativity">来源 1</a> · <a href="https://news.adobe.com/news/downloads/pdfs/2026/11/firefly-release-max-2026.pdf">来源 2</a></p></article>
+<article><span class="tag">快手称 10 月 15 日正式上线，技术回顾</span><h3>02｜Kling 4.0：从单镜头扩展到连续叙事</h3>
+<p><strong>发生了什么：</strong>快手公布 Kling 4.0 可一次原生生成最长 30 秒视频。</p>
+<p><strong>核心技术：</strong>结合全能参考、关键帧以及复杂运镜控制，厂商披露最多 15 项组合参考或最多 10 张关键帧的能力；具体模式以入口为准。</p>
+<p><strong>相比以前的提升：</strong>长动作和连贯运镜可少做一些拼接，但产品上限不是每次都能保持动作与人物一致。</p>
+<p><strong>短剧价值：</strong>适合角色走动、转身、接触道具及情绪变化的段落。与三条 10 秒剪辑版比较更有意义。</p>
+<p><strong>可用性及限制：</strong>已发布。可用的时长、分辨率、积分消耗随模式和平台变化；测结果整体，不只取最成功镜头。</p>
+<p><strong>是否立即测试：</strong>值得做同剧情的 30 秒长镜头与三段 10 秒方案对照，记录可剪入比例、动作错误和重试。</p>
+<p><a href="https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/kelingaixinyidaimoxingklin1g-40zhengshishangxian/">来源 1</a></p></article>
+</section>
+<section id="s2"><h2>值得测试的新技术</h2>
+<article><span class="tag">11 月 26 日社区报道；已核对开发者项目与第三方 ComfyUI 节点</span><h3>03｜talkinghead：约 170 MB 的轻量单图说话人</h3>
+<p><strong>发生了什么：</strong>以一张肖像与一段语音生成说话人动画，据项目说明源自 Ditto 蒸馏，另有社区 ComfyUI 节点。</p>
+<p><strong>核心技术：</strong>缩减音频与运动等组件，用音频驱动头部及嘴部运动；下载体积随平台构建不同。</p>
+<p><strong>相比以前的提升：</strong>开发者宣传页以 169 MB 为量级；仓库列 Apple 实时套件下载 172.9 MB，项目在 RTX 3050 Ti 笔记本的特定路径测得 40.3 ms/帧，约 25 fps。</p>
+<p><strong>短剧价值：</strong>适合本地测试字幕对位、虚构角色轮流开口与主持人近景，尤其适合衡量能否节省上传与排队。</p>
+<p><strong>可用性及限制：</strong>官方注明支持及测试英语和尼泊尔语；中文能力未获确认，不能承诺。模型体积不等于全链路显存，首次编译及实时速度也不同。素材须经授权，代码、权重和示例素材许可分别核对。</p>
+<p><strong>是否立即测试：</strong>先用支持语言校准设备；中文作为探索性样本，与现成工具并排验收，失败就保留已知可用替代。</p>
+<p><a href="https://ampixa.com/talkinghead/">来源 1</a> · <a href="https://github.com/Ampixa/talkinghead">来源 2</a> · <a href="https://github.com/voidash/ComfyUI-talkinghead">来源 3</a> · <a href="https://comfyui-wiki.com/en/news/2026-11-26-talkinghead">来源 4</a></p></article>
+<article><span class="tag">Runway 11 月 5 日产品日志，制作回顾</span><h3>04｜Runway Seedance 2.5 Draft Mode：先筛镜头再增强</h3>
+<p><strong>发生了什么：</strong>Runway Workflows 加入快速草稿及后续高清增强。</p>
+<p><strong>核心技术：</strong>把低分辨率试片和最终成片处理拆开，版本分组便于比较。</p>
+<p><strong>相比以前的提升：</strong>官方日志列 480p 草稿及 1080p／4K 增强；相比对每个候选都生成终版，可先淘汰构图或动作错误。</p>
+<p><strong>短剧价值：</strong>逐镜先审脸、手和节奏，再为通过样片选高分辨率，方便批量分镜。</p>
+<p><strong>可用性及限制：</strong>Runway 日志列付费档；增强不保证能纠正身份漂移或动作错误，也不承诺草稿与终版像素不变。</p>
+<p><strong>是否立即测试：</strong>建立实测表，分别记录试片费、终版费、人工返工和通过数。先验证通过者能复用，不先买额度做整集。</p>
+<p><a href="https://runway.com/changelog">来源 1</a></p></article>
+</section>
+<section id="s3"><h2>开源与前沿论文</h2>
+<article><span class="tag">arXiv 11 月 25 日 UTC 提交，预印本</span><h3>05｜LuxAvatar：给头像动画重新打光</h3>
+<p><strong>发生了什么：</strong>作者发布基于单肖像的头像重打光研究及项目演示。</p>
+<p><strong>核心技术：</strong>以三维内在属性代理为条件，由因果神经着色模型推断随时间变化的表现；研究采用两步因果自回归着色。</p>
+<p><strong>相比以前的提升：</strong>角色外观不必永远锁在原始光线中，作者报告了外观、运动、光照方面结果；并非团队独立实测。</p>
+<p><strong>短剧价值：</strong>可给同一个虚构人物做办公室、室内逆光和夜景反打，但要验收双边灯光的连贯性。</p>
+<p><strong>可用性及限制：</strong>预印本，而非量产可用性承诺。公开论文、演示已确认；本版未核实可部署权重、实际费用与商用条件。</p>
+<p><strong>是否立即测试：</strong>暂不换生产方案；先看同角色在多种光照下的效果、暗部和边缘。</p>
+<p><a href="https://arxiv.org/abs/2611.34940">来源 1</a></p></article>
+<article><span class="tag">arXiv 11 月 13 日 UTC 提交，预印本</span><h3>06｜Découpage：让切镜与说话不必同时发生</h3>
+<p><strong>发生了什么：</strong>论文提出面向剧本、多角色、多镜头的长视频音画联合生成框架。</p>
+<p><strong>核心技术：</strong>为画面与对白安排独立时间边界和持续的角色身份；嘴型控制会考虑当时说话人是否在画面可见。</p>
+<p><strong>相比以前的提升：</strong>作者报告覆盖 15–60 秒剧本，目标是支持反应镜头、画外音和有意的静默，而非声音一变就切画面。</p>
+<p><strong>短剧价值：</strong>A 的话可延续到 B 的反应镜头，静默的 B 不应跟着 A 动嘴。复用到实际分镜时先定时间码。</p>
+<p><strong>可用性及限制：</strong>作者报告的实验并非通用质量或商用保证；本版未确认可公开部署权重、许可或计费。</p>
+<p><strong>是否立即测试：</strong>不急着部署；先在现有剪辑器用两条轨做一个跨切对白，确认人物嘴型归属。</p>
+<p><a href="https://arxiv.org/abs/2611.18866">来源 1</a></p></article>
+</section>
+<section id="s4"><h2>生产实践与质量评估</h2>
+<article><span class="tag">arXiv 11 月 21 日 UTC 提交；作者仓库公开基准实现</span><h3>07｜StudioBench：按能交付的成片测评创作 Agent</h3>
+<p><strong>发生了什么：</strong>研究用 160 个任务覆盖 8 种视频类型与 5 类任务，借 33 种原子工具比较多个多模态模型。</p>
+<p><strong>核心技术：</strong>从实际作品反查制作路径，区分模型是否满足显式需求、是否有检查返修、以及是否交付合格视频。</p>
+<p><strong>相比以前的提升：</strong>相比只按一条生成结果打分，能观察画质、构图、结构、口型以及多步骤协调的问题。更多工具调用不等于更高值。</p>
+<p><strong>短剧价值：</strong>一个模拟任务可以要求选素材、按时间码剪辑、检查口型并给出成片；成功表要对照每阶段输出。</p>
+<p><strong>可用性及限制：</strong>作者公开提供工具框架及评测/榜单生成器；公开 mock 不等于所有生成后端免费。预印本，不简单声明谁普遍领先。</p>
+<p><strong>是否立即测试：</strong>先用固定场景和同一素材建立本地短剧小测试集，记录是否返修正确，不急着部署基准。</p>
+<p><a href="https://arxiv.org/abs/2611.28902">来源 1</a> · <a href="https://github.com/openraiser/StudioBench">来源 2</a> · <a href="https://openraiser.github.io/StudioBench/">来源 3</a></p></article>
+<article><span class="tag">动态榜单，12 月 1 日核对；未确认原文所述 11 月 29 日独立更新</span><h3>08｜Genativity：口型测试还要看尝试次数</h3>
+<p><strong>发生了什么：</strong>第三方口型榜展示得分、Attempts、生成时长和样本数；部分模型的尝试次数未列出。</p>
+<p><strong>核心技术：</strong>Attempts 统计拿到可用结果前的平均生成次数，把失败与重试纳入选型；对小样本要关注置信区间。</p>
+<p><strong>相比以前的提升：</strong>比只看一条最强样片更能提醒预算风险，但某些轮次每模型只有 4 条评分，不能外推排名。</p>
+<p><strong>短剧价值：</strong>中文短剧可另测长短句、否定词、快慢语速和双人反应镜头，记实际失败类型。</p>
+<p><strong>可用性及限制：</strong>属评测方数据，覆盖有限且持续变化；榜单中的模型活跃状态和本地语言表现不能从名次推定。</p>
+<p><strong>是否立即测试：</strong>借用评测方式而不是当前榜单排序。实测本项目语言，至少分别记录生成次数及通过次数。</p>
+<p><a href="https://genativity.com/leaderboard/lipsync?round=v1-2026-09">来源 1</a></p></article>
+</section>
+<section id="top"><h2>今天最值得测试的三个方向</h2><ul><li>talkinghead：先用产品明确支持的语言测本地速度，再把中文当作待验假设。</li><li>Seedance 2.5 Draft Mode：验证草稿到终版是否确实降低每个合格镜头的费用。</li><li>Kling 4.0：A/B 比较同一段长镜头与短镜头拼接后的质量、连续性、重试和成本。</li></ul></section>
+<section id="impact"><h2>对 AI 短剧生产流程的影响</h2><ul><li>双角色短剧按剧本、源音轨、镜头、口型、字幕和发布文件分开。让 Agent 辅助编排，不让它自行对授权和成片负责。</li><li>典型时间轴示意（不是论文实验）：画面 0–5 秒 A 近景，5–8 秒 B 反应，8–15 秒 B 开口；音轨 A 的话持续到第 7 秒，第 7–8 秒停顿，B 从第 8 秒发声；画面里的 B 在听 A 时不应动嘴。</li><li>制作成本静态示例（不是报价）：若单次 2 元、合格率 40%、每次成本相同且独立，则每个合格镜头的期望生成成本为 2÷0.4=5 元，20 个约 100 元。真实结算应将试片和终版总支出除以通过数，另外记录人工和容量；零通过不作可用单价估算。原互动图表参数没有恢复。</li></ul></section>
+<section id="practice"><h2>今日小练习｜25 分钟｜双角色对话视频测试</h2><ul><li>目标：在已经具备视频或数字人工具时制作约 15 秒虚构辩论样片，验证音画分离。</li><li>材料：两张自有或已授权角色图、两段中文对白、一个已可用口型工具和常用剪辑器；没有现成工具可先做纸面或自录版，不把安装时间计入练习。</li><li>0–5 分钟：选题“AI 会让普通人失业，还是创造新机会？”，写两条相反立场的短台词，标谁说话、谁出现在镜头。</li><li>5–10 分钟：保存 A、B 原音频，确认停顿与总时长。先排独立声音轨，不让两个人物共用一个说话人。</li><li>10–17 分钟：做三段区间：A 近景、B 听者反应、B 回答。第一句跨一个切点；若已经用口型工具，在中间区间明确不要驱动 B 嘴。</li><li>17–22 分钟：检查预览中的身份、字幕、反应镜头和说话人。记录失败点与应保留的画面；无生成工具则清楚标纸面模拟。</li><li>22–25 分钟：导出成片或验收表，登记尝试数、通过数、耗时和实际花费。不为讲清流程而冒称已经完成生成。</li><li>验收：两个角色稳定；说话人不串；字幕与实听对白一致；静默反应镜头没有错误口型；每次生成和费用有记录。</li><li>思考题：每天做十段时，哪些步骤能交给 Agent，哪些步骤还必须由人验收？</li><li>扩展：固定角色资料、TTS、可读剧本结构和镜头模板；先跑通一条合格生产链再扩大批量。</li></ul></section>
+</main></body></html>

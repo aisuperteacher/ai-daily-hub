@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 155
+    "verified_full_reports": 158
   },
   "categories": [
     {
@@ -486,6 +486,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-01",
+          "title": "GitHub 热榜日报｜2026 年 12 月 1 日",
+          "label": "2026-12-01",
+          "path": "reports/github-trending/2026-12-01.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-11-30",
           "title": "GitHub 热榜日报｜2026-11-30（补刊）",
           "label": "2026-11-30",
@@ -658,6 +665,13 @@
       "description": "视频生成/编辑、角色一致性、语音、口型驱动、人脸、3D、制作工作流与实战练习。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-01",
+          "title": "AI 短剧技术雷达｜2026.12.01（手动版公开整理）",
+          "label": "2026-12-01",
+          "path": "reports/ai-video/2026-12-01.html",
+          "kind": "full"
+        },
         {
           "date": "2026-11-30",
           "title": "AI 短剧技术雷达｜2026-11-30（历史补报）",
@@ -938,6 +952,13 @@
       "description": "每日精选有业务与工程价值的 AI、云计算、GitHub、数字银行和全球科技新闻。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-01",
+          "title": "每日科技工作简报｜2026-12-01",
+          "label": "2026-12-01",
+          "path": "reports/tech-brief/2026-12-01.html",
+          "kind": "full"
+        },
         {
           "date": "2026-11-30",
           "title": "每日科技工作简报｜2026-11-30（历史补编）",
