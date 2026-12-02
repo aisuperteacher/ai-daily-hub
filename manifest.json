@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 162
+    "verified_full_reports": 166
   },
   "categories": [
     {
@@ -514,6 +514,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-02",
+          "title": "GitHub 热榜日报｜2026 年 12 月 2 日",
+          "label": "2026-12-02",
+          "path": "reports/github-trending/2026-12-02.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-01",
           "title": "GitHub 热榜日报｜2026 年 12 月 1 日",
           "label": "2026-12-01",
@@ -693,6 +700,13 @@
       "description": "视频生成/编辑、角色一致性、语音、口型驱动、人脸、3D、制作工作流与实战练习。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-02",
+          "title": "AI 短剧技术雷达｜2026.12.02",
+          "label": "2026-12-02",
+          "path": "reports/ai-video/2026-12-02.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-01",
           "title": "AI 短剧技术雷达｜2026.12.01（手动版公开整理）",
@@ -981,6 +995,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-02",
+          "title": "每日科技工作简报｜2026-12-02",
+          "label": "2026-12-02",
+          "path": "reports/tech-brief/2026-12-02.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-01",
           "title": "每日科技工作简报｜2026-12-01",
           "label": "2026-12-01",
@@ -1097,6 +1118,13 @@
       "description": "跟踪官方 AI、开发工具、云服务、GitHub 学生权益和其他公开优惠活动的资格、期限与风险。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-02",
+          "title": "AI/Cloud 活动奖励巡检｜2026-12-02｜完整报告",
+          "label": "2026-12-02",
+          "path": "reports/offers/2026-12-02.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-01",
           "title": "AI/Cloud 活动奖励巡检｜2026-12-01｜全球活动与GitHub学生政策完整报告",
