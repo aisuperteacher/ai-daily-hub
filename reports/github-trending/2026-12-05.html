@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub 热榜日报｜2026-12-05</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#242822;font:16px/1.85 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:24px 20px 64px}h1{font-size:clamp(28px,5vw,48px);line-height:1.3;border-top:8px solid #242822;padding-top:16px}h2{border-bottom:2px solid #242822;margin-top:36px}a{color:#075e50;overflow-wrap:anywhere}nav,.tools{display:flex;gap:8px;flex-wrap:wrap}nav a,button,input{padding:6px 10px;border:1px solid #ccc8bc;background:#fffdf7;font:inherit}nav a{text-decoration:none;font-size:14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:#fffdf7}th,td{padding:9px;border-bottom:1px solid #ccc8bc;text-align:left}th{background:#dfe8dd}details{padding:14px 18px;border:1px solid #ccc8bc;background:#fffdf7;margin:12px 0}summary{font-size:19px;font-weight:700;cursor:pointer}.risk{border-left:3px solid #a54630;padding-left:12px}input{min-width:160px;flex:1}button{cursor:pointer}@media(max-width:600px){main{padding:15px 12px 40px}details{padding:10px}}</style></head><body><main><h1>GitHub 热榜日报｜2026 年 12 月 5 日</h1><nav><a href="#s1">一、今日热榜总览</a><a href="#s2">二、逐仓库完整分析</a><a href="#s3">三、今日最值得关注的 Top 3</a><a href="#s4">四、今日架构趋势与行动计划</a><a href="#s5">五、来源与核验说明</a></nav>
+<p><strong>本期核心判断：AI Agent 正在从聊天式交互向可操作的业务界面、跨会话经验积累和独立凭据治理发展。传统 Java 应用集成框架也正在逐步接入 Agent 生态。</strong></p>
+<p>本期精选 8 个仓库，重点关注 Generative UI、Agent Harness、长期记忆、安全基础设施、企业知识库及 Java 分布式应用，并保留一个知识管理领域的热门项目。</p>
+<h2 id="s1">一、今日热榜总览</h2>
+<div class="scroll"><table>
+<tr><th>官方 GitHub 仓库</th><th>累计 Star</th><th>热度信号</th><th>关注度</th></tr>
+<tr><td><a href="https://github.com/andrewyng/openworker">andrewyng/openworker</a></td><td>20,343</td><td>+291</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/thesysdev/openui">thesysdev/openui</a></td><td>17,056</td><td>+222</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/Infisical/infisical">Infisical/infisical</a></td><td>31,264</td><td>+102</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/Asymptote-Labs/agent-beacon">Asymptote-Labs/agent-beacon</a></td><td>3,968</td><td>+107</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/Tencent/WeKnora">Tencent/WeKnora</a></td><td>38,858</td><td>+99</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/apache/camel">apache/camel</a></td><td>6,433</td><td>+1</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/spring-projects/spring-kafka">spring-projects/spring-kafka</a></td><td>2,524</td><td>+1</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/toeverything/AFFiNE">toeverything/AFFiNE</a></td><td>82,108</td><td>+448（12 月 4 日存档）</td><td>★★★★☆</td></tr>
+</table></div>
+<p><strong>数据口径：</strong> 前七个项目取自本次读取的 GitHub 全站、Java 和 Go Trending 页面；AFFiNE 取自 12 月 4 日 Ageshio 存档。官方动态页面的精确采集时间未能独立确认，不将 stars today 当作北京时间 12 月 5 日自然日净增，也不将历史存档与当前快照直接混合排名。</p>
+<h2 id="s2">二、逐仓库完整分析</h2>
+<div class="tools"><input id="q" type="search" placeholder="搜索仓库、用途、风险" aria-label="搜索"><button id="ex">展开全部</button><button id="co">折叠全部</button></div>
+<details open><summary>01. OpenWorker —— 从 AI 对话到可治理的办公 Agent</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/andrewyng/openworker">andrewyng/openworker</a></p>
+<p><strong>用途与技术栈：</strong> Python、Rust 引擎、TypeScript Harness SDK、桌面应用、MCP。既提供处理文档、研究和日常工作的 AI 助手，也提供构建自有 Agent 应用的 SDK，包含执行循环、流式输出、审批与持久会话。</p>
+<p><strong>热度与维护：</strong> 全站 Trending 显示 20,343 Star、+291。官方 Latest 为 10 月 5 日发布的 v0.3.1，发布页显示此后主分支已有 670 次提交。不能将主分支新功能全部视为稳定版已经提供的能力。</p>
+<p><strong>核心优点：</strong> 支持自选云端或本地模型，将 Agent 执行与审批机制结合；官方描述的治理设计涵盖不可自动批准的高风险操作、可撤销授权规则、工具审计以及可选 Sandbox。SDK 使开发者可以复用 Harness 而专注产品功能。</p>
+<p class="risk"><strong>主要缺点：</strong> 桌面应用仍处公开 Beta，Windows 安装包尚未完成代码签名。审批模型可能误判，Sandbox 也只覆盖其实际隔离的资源；连接器及外部 API 权限仍须独立控制。</p>
+<p><strong>成熟度与维护活跃度：</strong> 早中期，主分支活跃，稳定发布与开发版本存在差距。</p>
+<p><strong>适合人群与场景：</strong> AI 应用开发者、办公自动化、研究助手、垂直行业 Agent 产品。</p>
+<p><strong>关注判断：★★★★★。</strong> 特别值得研究如何把审批、工具执行和会话持久化做成可复用产品基础设施。</p>
+<p><strong>行动建议：</strong> 使用三份公开会议记录，让 Agent 生成一份摘要文件；要求写入前审批，再检查审计轨迹、拒绝操作后的行为和重启后的会话恢复。Windows 上优先检查安装来源与签名状态。</p>
+<p>来源：<a href="https://github.com/andrewyng/openworker#readme">README</a> · <a href="https://github.com/andrewyng/openworker/releases/tag/v0.3.1">v0.3.1</a>。</p>
+</details>
+<details open><summary>02. OpenUI —— 让模型输出真正可交互的界面</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/thesysdev/openui">thesysdev/openui</a></p>
+<p><strong>用途与技术栈：</strong> TypeScript、React、Zod、OpenUI Lang、流式解析器，另提供 Vue、Svelte、Angular 运行时及 A2UI 集成。模型生成结构化界面描述，由前端映射到预先注册的组件。</p>
+<p><strong>热度与维护：</strong> 全站 Trending 17,056 Star、+222。React Lang 1.2.1 于 12 月 4 日发布，更新了核心语言包依赖；发布页显示此后已有 3 次主分支提交。</p>
+<p><strong>核心优点：</strong> 可以将自然语言回答转化为表格、图表和表单；通过组件白名单及类型契约控制渲染。项目方七种场景的基准合计使用 4,800 Token，而对照 JSON 格式之一使用 10,180 Token，约减少 52.8%。</p>
+<p class="risk"><strong>主要缺点：</strong> 上述 Token 数据只对应项目自测的界面描述，不代表整体 Agent 成本减少一半。模型输出仍可能违反组件契约；用户操作必须经服务端权限验证，不能将组件渲染等同于业务授权。</p>
+<p><strong>成熟度与维护活跃度：</strong> 中高，已有 1.x 包版本与多框架适配，近期发布活跃；协议演进需要回归测试。</p>
+<p><strong>适合人群与场景：</strong> AI SaaS、交互式教学、数据分析助手、企业 Agent 工作台。</p>
+<p><strong>关注判断：★★★★★。</strong> 值得作为区别普通聊天机器人与完整 AI 应用的关键知识点。</p>
+<p><strong>行动建议：</strong> 做一个订单查询助手，使用固定组件展示订单表格和筛选表单；比较 JSON 输出与 OpenUI Lang 的 Token、首屏延迟和渲染成功率，并验证非法参数不能绕过后台权限。</p>
+<p>来源：<a href="https://github.com/thesysdev/openui#readme">README</a> · <a href="https://github.com/thesysdev/openui/releases">Releases</a>。</p>
+</details>
+<details open><summary>03. Infisical —— Agent 凭据治理与动态授权</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/Infisical/infisical">Infisical/infisical</a></p>
+<p><strong>用途与技术栈：</strong> TypeScript、密钥管理、PKI、PAM、Kubernetes 集成和 Agent Vault。通过代理和受限会话管理应用及 Agent 的外部服务访问。</p>
+<p><strong>热度与维护：</strong> 全站 Trending 31,264 Star、+102。12 月 4 日发布 v0.167.22，发布页显示此后 55 次主分支提交。更新涉及 MCP 环境与 Secret 导入工具、过期 Secret 检查，以及 Agent Vault 会话用量和预估成本展示。</p>
+<p><strong>核心优点：</strong> 支持密钥轮换、动态凭据、访问审计及按时间限制的授权会话。Agent Vault 的代理设计可以在网络边界注入真实凭据，避免把长期 API Key 直接放进 Agent 上下文。</p>
+<p class="risk"><strong>主要缺点：</strong> 不持有真实密钥不代表 Agent 无法滥用已授权接口。仍需限制 API 操作、目标资源、金额或数量，以及请求频率。中心化凭据服务需要高可用、备份和严格的管理员权限；开源与商业功能边界应逐项核验。</p>
+<p><strong>成熟度与维护活跃度：</strong> 密钥管理核心较成熟，Agent Vault 属快速演进方向；近期发布活跃。</p>
+<p><strong>适合人群与场景：</strong> 企业 Tool Gateway、CI/CD、模型 API 管理、多租户 Agent 平台。</p>
+<p><strong>关注判断：★★★★★。</strong> 凭据治理是企业 Agent 从演示走向生产的重要基础。</p>
+<p><strong>行动建议：</strong> 创建一个只读测试 API，通过短期授权让 Agent 调用；验证凭据不出现在日志中、访问越界被拒绝、授权到期及撤销后请求失败。</p>
+<p>来源：<a href="https://github.com/Infisical/infisical#readme">README</a> · <a href="https://github.com/Infisical/infisical/releases/tag/v0.167.22">v0.167.22</a>。</p>
+</details>
+<details open><summary>04. Agent Beacon —— 跨 Coding Agent 的经验记忆</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/Asymptote-Labs/agent-beacon">Asymptote-Labs/agent-beacon</a></p>
+<p><strong>用途与技术栈：</strong> Go、CLI、Hooks、MCP、会话事件记录及 OpenTelemetry 相关组件。收集不同 Agent 的执行历史，提炼可复用知识并供后续会话检索。</p>
+<p><strong>热度与维护：</strong> Go Trending 3,968 Star、+107。官方 v1.3.68 于 11 月 28 日发布，发布页显示此后已有 109 次主分支提交。</p>
+<p><strong>核心优点：</strong> 将会话轨迹、失败经验、项目约定和人工纠正转化为跨 Harness 知识。提供本地历史查看与 MCP 查询路径，也支持经人工确认的知识复用流程。</p>
+<p class="risk"><strong>主要缺点：</strong> 原始会话可能包含源码、凭据或业务数据；选择 Beacon Cloud 会启用数据转发，不能把默认推荐选项当作纯本地模式。提炼的经验可能过时或错误，必须支持审核、删除和项目隔离。</p>
+<p><strong>成熟度与维护活跃度：</strong> 中等至中高，已有 1.x 版本，近期开发活跃，跨客户端兼容性仍需实测。</p>
+<p><strong>适合人群与场景：</strong> Codex、Claude Code、Cursor 等多 Agent 开发环境，长期项目记忆及重复问题分析。</p>
+<p><strong>关注判断：★★★★★。</strong> 值得研究经验记忆与任务状态、上下文压缩之间的职责差异。</p>
+<p><strong>行动建议：</strong> 在脱敏测试仓库选择 Local 模式，让两个 Agent 分别解决同一构建问题，比较共享经验前后的正确率、耗时、Token 与错误知识命中次数；确认无外部数据转发。</p>
+<p>来源：<a href="https://github.com/Asymptote-Labs/agent-beacon#readme">README</a> · <a href="https://github.com/Asymptote-Labs/agent-beacon/releases/tag/v1.3.68">v1.3.68</a>。</p>
+</details>
+<details open><summary>05. WeKnora —— 企业 RAG 与可维护知识库</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/Tencent/WeKnora">Tencent/WeKnora</a></p>
+<p><strong>用途与技术栈：</strong> Go、文档解析、RAG、模型适配、MCP、Docker Compose、Kubernetes，支持 SQLite 轻量部署和可替换存储后端。</p>
+<p><strong>热度与维护：</strong> Go Trending 38,858 Star、+99。v0.9.1 于 11 月 24 日发布，发布页显示此后已有 300 次主分支提交。该版本扩展了图片检索、隔离桌面与浏览器登录衔接、文档和 Wiki 进度管理等能力。</p>
+<p><strong>核心优点：</strong> 将文档摄取、搜索、引用、知识整理和 Agent 查询集成到同一平台；支持多工作区、权限、多个模型供应商和自托管，适合快速建立领域知识库。</p>
+<p class="risk"><strong>主要缺点：</strong> 自动生成 Wiki 可能积累错误；检索和引用质量依赖文档解析及评测集。官方建议生产环境采用私有网络部署，而不是直接暴露公网。自托管不代表外部模型调用时数据不会外发。</p>
+<p><strong>成熟度与维护活跃度：</strong> 中高，功能较完整，仍处 0.x 快速迭代阶段。</p>
+<p><strong>适合人群与场景：</strong> 企业知识库、技术培训、文档问答、垂直行业 RAG 产品。</p>
+<p><strong>关注判断：★★★★★。</strong> 可以作为验证知识库产品需求的现成基线，而不是从头开发全部功能。</p>
+<p><strong>行动建议：</strong> 导入 20 份公开技术文档，构造 20 个问题和 5 个无答案问题，记录引用准确率、拒答表现、P95 延迟和单次查询费用。</p>
+<p>来源：<a href="https://github.com/Tencent/WeKnora#readme">README</a> · <a href="https://github.com/Tencent/WeKnora/releases/tag/v0.9.1">v0.9.1</a>。</p>
+</details>
+<details open><summary>06. Apache Camel —— 传统企业集成与 Agent 工具接入</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/apache/camel">apache/camel</a></p>
+<p><strong>用途与技术栈：</strong> Java、Spring Boot、Quarkus、Java/YAML/XML DSL、企业集成模式（EIP）。提供超过 350 种连接器，连接消息中间件、数据库、API 和云服务，并包含 AI 模型及 MCP 相关集成。</p>
+<p><strong>热度与维护：</strong> Java Trending 6,433 Star、+1。官方发布目录列出 2026 年 12 月的 4.24.0，支持 Java 21 和 25；11 月的 4.22.3 LTS 仍支持 Java 17、21、25。未单独确认 4.24.0 的具体发布日期。</p>
+<p><strong>核心优点：</strong> 将协议适配、消息路由、转换和错误处理集中到明确的集成层。可以复用现有企业系统接口，而不是为每个 Agent 重写大量业务连接代码。</p>
+<p class="risk"><strong>主要缺点：</strong> 连接器多不代表所有组合都经过生产验证；复杂路由可能形成难维护的集成层。Camel 不是自动提供分布式事务的系统，也不能代替服务授权或 Agent 持久化运行时。</p>
+<p><strong>成熟度与维护活跃度：</strong> 高，长期 Apache 项目，多条正式版本线持续维护。</p>
+<p><strong>适合人群与场景：</strong> Java 企业应用、跨域接口、消息驱动架构、Agent Tool Adapter。</p>
+<p><strong>关注判断：★★★★★。</strong> 虽然日增量仅 +1，但架构参考价值高。</p>
+<p><strong>行动建议：</strong> 使用 Camel 实现 HTTP 请求到消息队列再到数据库的路由，加入失败重试及幂等控制；评估与手写 Spring Boot 集成代码的差异。</p>
+<p>来源：<a href="https://github.com/apache/camel#readme">README</a> · <a href="https://camel.apache.org/download/">官方下载与版本支持</a>。</p>
+</details>
+<details open><summary>07. Spring Kafka —— 消息可靠性与反序列化安全</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/spring-projects/spring-kafka">spring-projects/spring-kafka</a></p>
+<p><strong>用途与技术栈：</strong> Java、Spring、Apache Kafka Client、Gradle，提供消息发送、监听、确认、重试和事务相关抽象。</p>
+<p><strong>热度与维护：</strong> Java Trending 2,524 Star、+1。可取得的官方 Latest 快照为 11 月 19 日发布的 v4.1.3；该版本页面抓取时间较本次报告早约两天。</p>
+<p><strong>核心优点：</strong> v4.1.3 包含反序列化类型限制、确认处理、重试及生产者恢复相关修复。Spring 抽象便于统一消费者生命周期与错误处理策略。</p>
+<p class="risk"><strong>主要缺点：</strong> Kafka 的事务语义不等于跨数据库和外部 HTTP 操作的全局 Exactly-once。升级安全修复时要检查旧的消息类型映射和序列化兼容性，并与 Spring Boot BOM 对齐。</p>
+<p><strong>成熟度与维护活跃度：</strong> 高，正式版本长期维护；本期核实到近期修复，未确认当天提交情况。</p>
+<p><strong>适合人群与场景：</strong> Spring Boot 微服务、事件驱动业务、Agent 异步任务、消息重投及故障恢复。</p>
+<p><strong>关注判断：★★★★★。</strong> 对消息中间件用户，可靠性和安全修复比短期 Star 更重要。</p>
+<p><strong>行动建议：</strong> 在测试环境检查依赖版本，以正常消息和不受信任的类型头进行安全回归，再测试重复投递、异步确认及失败重试。使用幂等键保护业务副作用。</p>
+<p>来源：<a href="https://github.com/spring-projects/spring-kafka">官方仓库</a> · <a href="https://github.com/spring-projects/spring-kafka/releases/tag/v4.1.3">v4.1.3</a>。</p>
+</details>
+<details open><summary>08. AFFiNE —— Local-first 知识管理与可视化工作空间</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/toeverything/AFFiNE">toeverything/AFFiNE</a></p>
+<p><strong>用途与技术栈：</strong> TypeScript、Rust、BlockSuite、跨平台客户端，融合文档、白板、表格、知识管理和协作同步。</p>
+<p><strong>热度与维护：</strong> 12 月 4 日 Ageshio 存档显示 82,108 Star、+448。官方 Latest 为 8 月 18 日发布的 v0.27.4，发布页显示此后 Canary 分支已有 205 次提交。本期不能确认其 12 月 5 日增量。</p>
+<p><strong>核心优点：</strong> Local-first 与块编辑器设计适合将知识笔记、流程图和任务规划放进统一空间；支持自托管，可作为研究知识管理产品交互设计的参考。</p>
+<p class="risk"><strong>主要缺点：</strong> 自托管仍有同步、数据库和备份成本；AI 服务可能依赖外部模型。0.27 系列存在客户端与服务端同步版本限制，迁移前必须验证数据导入、导出和恢复。</p>
+<p><strong>成熟度与维护活跃度：</strong> 中高，已有较大社区和持续 Canary 开发，但正式版本间隔较长。</p>
+<p><strong>适合人群与场景：</strong> 独立开发者、知识工作者、课程创作者和知识管理产品团队。</p>
+<p><strong>关注判断：★★★★☆。</strong> 值得借鉴交互和数据所有权设计，不必立即迁移已有知识库。</p>
+<p><strong>行动建议：</strong> 使用一份公开课程材料建立文档、白板和任务表，测试断网编辑、恢复联网后的同步，以及导出备份是否足以迁移数据。</p>
+<p>来源：<a href="https://github.com/toeverything/AFFiNE#readme">README</a> · <a href="https://github.com/toeverything/AFFiNE/releases/tag/v0.27.4">v0.27.4</a>。</p>
+</details>
+<h2 id="s3">三、今日最值得关注的 Top 3</h2>
+<p><strong>第一名：<a href="https://github.com/andrewyng/openworker">OpenWorker</a>。</strong> 它同时提供实际桌面产品和 Harness SDK，适合研究从 Agent 底层能力到可交付应用的完整路径。优先验证审批与持久会话，不必直接依赖 Beta 产品处理敏感工作。</p>
+<p><strong>第二名：<a href="https://github.com/thesysdev/openui">OpenUI</a>。</strong> Generative UI 能使 AI 应用不再局限于文本聊天，适合交互式工具和商业 MVP。优先完成一个可真实操作的表单与结果页。</p>
+<p><strong>第三名：<a href="https://github.com/Infisical/infisical">Infisical</a>。</strong> 12 月 4 日的新版本具备明确维护信号，凭据代理、限时授权和审计解决实际企业 Agent 安全问题。优先验证最小权限及撤销。</p>
+<h2 id="s4">四、今日架构趋势与行动计划</h2>
+<p>本期项目形成一种参考职责划分：OpenUI 负责交互呈现，OpenWorker 负责 Agent 执行，Agent Beacon 负责经验复用，WeKnora 提供领域知识，Infisical 管理凭据，Camel 和 Spring Kafka 负责企业系统集成及消息通信。这不是已验证的官方集成方案，各层的权限、协议和状态一致性需要独立测试。</p>
+<div class="scroll"><table>
+<tr><th>优先级</th><th>实验</th><th>验收目标</th></tr>
+<tr><td>P0</td><td>OpenWorker 办公助手</td><td>审批拒绝、会话恢复、审计完整</td></tr>
+<tr><td>P0</td><td>OpenUI 交互原型</td><td>表单可用、渲染成功率、Token 与延迟</td></tr>
+<tr><td>P0</td><td>Infisical 凭据治理</td><td>最小权限、撤销生效、密钥不泄漏</td></tr>
+<tr><td>P1</td><td>Agent Beacon 经验复用</td><td>跨 Agent 正确率、时间、隐私边界</td></tr>
+<tr><td>P1</td><td>WeKnora 知识问答</td><td>引用准确率、拒答、查询费用</td></tr>
+<tr><td>P2</td><td>Camel 与 Spring Kafka</td><td>重试、幂等、消息恢复与版本兼容</td></tr>
+<tr><td>P2</td><td>AFFiNE</td><td>离线编辑、同步与备份恢复</td></tr>
+</table></div>
+<p><strong>建议今天选一个 P0 实验完成，产出可展示的 Demo 和测试记录，而不是同时安装八个项目。</strong></p>
+<h2 id="s5">五、来源与核验说明</h2>
+<p>榜单来源：<a href="https://github.com/trending">GitHub Trending 全站</a> · <a href="https://github.com/trending/java">Java</a> · <a href="https://github.com/trending/go">Go</a> · <a href="https://ageshio.dev/archive/2026-12-04/">Ageshio 2026-12-04 存档</a> · <a href="https://githubtrending.today/archive/2026-12-04/">GitHub Trending Today 历史快照</a>。</p>
+<p>12 月 4 日历史榜单显示 Firecrawl +969、Superpowers +906，说明此前热门方向仍有持续关注；本期没有再次详细纳入它们，以增加新项目的研究覆盖。历史榜单与动态官方页面存在时间差，不拼接为同一天的精确排名。</p>
+<p>所有入选项目的官方地址及版本依据已核实；未实际运行项目，成熟度、优缺点、关注评级及组合架构属于工程分析。官方动态榜单的精确采集时间、部分版本发布具体日期和当天提交活动尚不能全部确认。</p>
+<p><strong>今日总结：AI 产品的竞争力不仅来自模型能力，还来自交互体验、经验积累、授权治理与企业系统集成。</strong></p></main><script>const ds=[...document.querySelectorAll('details')];document.getElementById('q').oninput=e=>{const q=e.target.value.toLowerCase().trim();ds.forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);if(q&&!d.hidden)d.open=true})};document.getElementById('ex').onclick=()=>ds.forEach(d=>d.open=true);document.getElementById('co').onclick=()=>ds.forEach(d=>d.open=false);</script></body></html>
