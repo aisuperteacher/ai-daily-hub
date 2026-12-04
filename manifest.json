@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 177
+    "verified_full_reports": 179
   },
   "categories": [
     {
@@ -411,6 +411,13 @@
       "description": "跟踪 AI 编码工具官方版本、模型配置、CLI、Windows/PowerShell、MCP、Skills、Hooks 与 Breaking Changes。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-04",
+          "title": "AI Dev Tools Daily Brief｜2026 年 12 月 4 日",
+          "label": "2026-12-04",
+          "path": "reports/ai-coding/2026-12-04.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-03",
           "title": "AI Coding 工具日报｜2026-12-03",
@@ -1051,6 +1058,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-04",
+          "title": "每日科技工作简报｜2026 年 12 月 4 日",
+          "label": "2026-12-04",
+          "path": "reports/tech-brief/2026-12-04.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-03",
           "title": "每日科技工作简报｜2026-12-03",
           "label": "2026-12-03",
@@ -1170,7 +1184,7 @@
           "kind": "full"
         }
       ],
-      "last_run": "2026-12-03"
+      "last_run": "2026-12-04"
     },
     {
       "id": "offers",
