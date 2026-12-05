@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 188
+    "verified_full_reports": 189
   },
   "categories": [
     {
@@ -577,6 +577,13 @@
       "description": "结合 GitHub Trending、Star 增长与仓库更新，分析开源项目用途、成熟度、优劣、风险和场景。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-06",
+          "title": "GitHub 热榜日报｜2026 年 12 月 6 日",
+          "label": "2026-12-06",
+          "path": "reports/github-trending/2026-12-06.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-05",
           "title": "GitHub 热榜日报｜2026-12-05",
