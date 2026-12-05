@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 184
+    "verified_full_reports": 186
   },
   "categories": [
     {
@@ -426,6 +426,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-05",
+          "title": "AI Dev Tools Daily Brief｜2026 年 12 月 5 日",
+          "label": "2026-12-05",
+          "path": "reports/ai-coding/2026-12-05.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-04",
           "title": "AI Dev Tools Daily Brief｜2026 年 12 月 4 日",
           "label": "2026-12-04",
@@ -551,7 +558,8 @@
           "path": "reports/ai-coding/2026-11-06.html",
           "kind": "full"
         }
-      ]
+      ],
+      "last_run": "2026-12-05"
     },
     {
       "id": "github-trending",
@@ -1086,6 +1094,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-05",
+          "title": "每日科技工作简报｜2026 年 12 月 5 日",
+          "label": "2026-12-05",
+          "path": "reports/tech-brief/2026-12-05.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-04",
           "title": "每日科技工作简报｜2026 年 12 月 4 日",
           "label": "2026-12-04",
@@ -1212,7 +1227,7 @@
           "kind": "full"
         }
       ],
-      "last_run": "2026-12-04"
+      "last_run": "2026-12-05"
     },
     {
       "id": "offers",
