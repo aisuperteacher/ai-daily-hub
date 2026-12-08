@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 短剧技术雷达｜2026.12.09</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f0e6;color:#232620;font:16px/1.8 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:28px}h1{font-size:clamp(28px,5vw,49px);line-height:1.25;border-top:8px solid #b6512b;padding-top:20px}h2{font-size:23px;margin-top:36px;border-bottom:2px solid #b6512b;padding-bottom:8px}h3{font-size:21px;line-height:1.45;margin-top:0}article{background:#fffdf8;border:1px solid #d8d2c2;border-radius:10px;padding:22px;margin:14px 0}p{margin:.65em 0}a{color:#145d72;overflow-wrap:anywhere}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{background:#fffdf8;border:1px solid #d8d2c2;padding:5px 9px;border-radius:4px;font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.stats div{background:#fffdf8;border-top:3px solid #b6512b;padding:10px}.stats b{display:block;font-size:24px}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fffdf8}td,th{text-align:left;padding:8px;border-bottom:1px solid #d8d2c2;vertical-align:top}th{background:#e8e1d0}.tasks label{display:block;background:#fffdf8;padding:10px;margin:5px 0;border-radius:5px}footer{color:#666;border-top:1px solid #d8d2c2;font-size:13px;margin-top:28px;padding:10px 0}@media(max-width:600px){main{padding:14px}article{padding:14px}h2{font-size:20px}h3{font-size:18px}td,th{font-size:13px;padding:6px}}</style></head><body><main><h1>AI 短剧技术雷达｜2026.12.09</h1>
+<p>北京时间 12 月 9 日 · 周三。重点覆盖 12 月 7—8 日的最新发布，以及 12 月 3—5 日尚值得补充关注的技术。本期精选 8 项，核心是 <strong>45 秒多镜头生成、开放权重的音视频模型、本地创作 Agent，以及可控的三维运动。</strong></p>
+<div class="stats"><div><b>8</b>技术条目</div><div><b>48</b>分析字段</div><div><b>25 分钟</b>实战</div></div><nav aria-label="目录"><a href="#s1">一、重大更新</a><a href="#s2">二、值得测试的新技术</a><a href="#s3">三、开源与前沿论文</a><a href="#s4">四、生产实践与工作流</a><a href="#s5">五、今天最值得测试的 3 个技术/工具</a><a href="#s6">六、对 AI 短剧生产流程的影响判断</a><a href="#s7">七、今日小练习：25 分钟设计双角色长镜头验证实验</a></nav><h2 id="s1">一、重大更新</h2>
+<article><h3>01｜阿里 HappyWan：单次生成最长 45 秒的有声视频</h3>
+<p><strong>日期：</strong> 12 月 7 日模型发布记录，12 月 8 日官方公告及 API 文档更新。</p>
+<p><strong>发生了什么：</strong> 阿里推出 HappyWan 标准版与加速版 Prime，将生成、参考素材驱动、视频编辑及延伸纳入统一模型。</p>
+<p><strong>核心技术变化：</strong> 支持文字、首尾帧及多模态参考，最多输入 50 张图片、10 段视频、10 段音频，默认 24 fps；可生成 2—45 秒视频，并支持原生对白、音乐和音效。</p>
+<p><strong>相比之前提升：</strong> 相比 Wan 3 的 30 秒生成能力，最长时长增加 50%。官方强调跨镜头人物、道具及剧情连续性，但尚未独立验证实际合格率。</p>
+<p><strong>短剧制作价值：</strong> 可以尝试一次生成完整的双角色对话场景，而非手动拼接多个短镜头；还可以用人物定妆照、声音和场景草图共同约束生成。</p>
+<p><strong>可用性、成本与限制：</strong> 阿里云 API 已公布，采用异步任务机制，输入参考视频和输出视频均按秒收费。新加坡区标准版公开单价如下：</p>
+<div class="table"><table><thead><tr><th>分辨率</th><th>每秒价格</th><th>10 秒输出</th><th>45 秒输出</th></tr></thead><tbody><tr><td>480P</td><td>$0.05</td><td>$0.50</td><td>$2.25</td></tr><tr><td>720P</td><td>$0.10</td><td>$1.00</td><td>$4.50</td></tr><tr><td>1080P</td><td>$0.20</td><td>$2.00</td><td>$9.00</td></tr></tbody></table></div>
+<p>上述为不输入视频时的标价估算，不含税费或优惠。输入视频、音频各自的总时长不得超过 45 秒；70 个参考槽位并不意味着能够上传 70 段长素材。API 需要工作空间专属域名；任务结果链接有效期为 24 小时。</p>
+<p>fal 也宣布上线，并提供首周五折活动，具体资格及端点价格以其页面为准。尚未核实本地开放权重。</p>
+<p><strong>是否立即测试：</strong> 强烈推荐先做 5—10 秒测试，检查人物身份、口型和说话人归属，再增加时长，不要直接从 45 秒开始。</p>
+<p>来源：<a href="https://www.alibabacloud.com/blog/alibabas-new-video-model-can-generate-up-to-50%25-longer-outputs_603855">阿里官方公告</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference">API 文档</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/happywan">官方价格</a> · <a href="https://fal.ai/learn/devs/happywan">fal 发布指南</a></p>
+</article>
+<article><h3>02｜SANA-Video 2.5：从论文进展进入开放权重阶段</h3>
+<p><strong>日期：</strong> 12 月 7 日开放消息，NVIDIA 官方仓库已确认 12 月版本发布。</p>
+<p><strong>发生了什么：</strong> 此前报道过的 SANA-Video 2.5 现已提供基础模型、4/8 步蒸馏模型及训练、推理代码。</p>
+<p><strong>核心技术变化：</strong> 160 亿参数的音视频联合生成模型，使用混合线性注意力及少步蒸馏实现同步立体声音频与视频生成。</p>
+<p><strong>相比之前提升：</strong> 官方仓库报告，单张 GB200 生成 5 秒视频时，4 步版本耗时 2.9 秒，8 步版本耗时 5 秒；对比表中 LTX-2.5 蒸馏版为 5.3 秒。这些属于特定硬件和实验设置的数据。</p>
+<p><strong>短剧制作价值：</strong> 为自建有声分镜生成服务提供新的候选方案，尤其适合批量生成后人工筛选。</p>
+<p><strong>可用性、成本与限制：</strong> 代码及模型入口已确认公开；仍需核查具体权重许可、显存、依赖、消费级显卡表现及部署费用。本次未确认成熟的 ComfyUI 节点。</p>
+<p><strong>是否立即测试：</strong> 有合适 GPU 的研发团队优先尝试；其他创作者先阅读部署文档，不建议仅为论文指标采购硬件。</p>
+<p>来源：<a href="https://github.com/NVlabs/Sana">NVIDIA 官方仓库</a> · <a href="https://arxiv.org/abs/2611.37711">原始论文</a></p>
+</article>
+<h2 id="s2">二、值得测试的新技术</h2>
+<article><h3>03｜Comfy Agent Desktop：本地工作流可以由 Agent 搭建</h3>
+<p><strong>日期：</strong> 12 月 4 日官方发布，本期补充。</p>
+<p><strong>发生了什么：</strong> Comfy Agent 从云端扩展到 ComfyUI Desktop，可以针对本地模型和节点构建工作流。</p>
+<p><strong>核心技术变化：</strong> Agent 感知 GPU、显存、已安装模型和节点，并支持编写自定义节点、修复工作流及复用 Skills。</p>
+<p><strong>相比之前提升：</strong> 原先需要手动寻找兼容节点并连接；现在可以由 Agent 按机器能力组织流程，最多同时处理 5 个工作流。</p>
+<p><strong>短剧制作价值：</strong> 可建立固定角色参考、视频生成、配音和后处理模板，降低工作流搭建门槛。</p>
+<p><strong>可用性、成本与限制：</strong> 本地工作流运行本身不收取 Comfy 服务费用，但 Agent 对话使用在线模型并消耗 Comfy Credits，合作伙伴节点也可能收费。自动生成和安装的节点需要审查代码与依赖。</p>
+<p><strong>是否立即测试：</strong> 推荐。先让 Agent 检查当前环境并设计流程，不允许自动安装或运行未经审核的节点。</p>
+<p>来源：<a href="https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop">Comfy 官方发布</a></p>
+</article>
+<article><h3>04｜Haru-122B-A10B-Preview：支持双向同时说话的语音模型</h3>
+<p><strong>日期：</strong> 12 月 3 日发布，本期补充。</p>
+<p><strong>发生了什么：</strong> Haru 项目发布 1220 亿总参数、100 亿激活参数的混合专家语音对话预览模型。</p>
+<p><strong>核心技术变化：</strong> 全双工语音交互，每约 133 毫秒处理一帧输入并输出自身音频和文本；角色卡控制人物设定，授权参考声音控制音色。</p>
+<p><strong>相比之前提升：</strong> 相比 11 月 13 日发布的 4B 模型，新增更大规模的预览档位及 NVFP4、GGUF 等部署选项。全双工区别于必须等对方说完再回答的串行流程；133 毫秒是内部处理粒度，并非端到端响应保证。</p>
+<p><strong>短剧制作价值：</strong> 可探索自然抢话、停顿、即时反驳及两名虚拟人物的对话预演。</p>
+<p><strong>可用性、成本与限制：</strong> 推理代码及权重入口公开，4B 版官方示例需要约 12GB NVIDIA GPU 显存；大模型资源要求更高，不能依据激活参数量直接推断显存。角色声音只能使用有权使用的素材。</p>
+<p><strong>是否立即测试：</strong> 优先查看 4B 演示及中文对话表现，再考虑大模型。正式短剧仍建议保留独立台词和音轨。</p>
+<p>来源：<a href="https://github.com/higurashi-ai/haru">Haru 官方 GitHub</a></p>
+</article>
+<h2 id="s3">三、开源与前沿论文</h2>
+<article><h3>05｜CODaC：分别控制摄像机与物体的三维轨迹</h3>
+<p><strong>日期：</strong> 12 月 5 日提交论文。</p>
+<p><strong>发生了什么：</strong> 研究提出通过显式三维路径控制视频生成与编辑的方法。</p>
+<p><strong>核心技术变化：</strong> 使用初始图像、相机轨迹和物体三维运动笔划作为条件，并可按指定路径插入参考物体；构建了 10 万段带三维轨迹标注的视频数据。</p>
+<p><strong>相比之前提升：</strong> 作者报告三维物体轨迹误差较对照方法下降 37%；参考物体插入的用户研究中，94% 的评分确认轨迹及参考保真度。结果限于论文实验。</p>
+<p><strong>短剧制作价值：</strong> 可让摄像机绕人物运动，同时独立约束人物、咖啡杯或车辆的运动路径，避免运镜和物体移动相互干扰。</p>
+<p><strong>可用性、成本与限制：</strong> 论文公开，本次未核实完整权重、部署成本及商用许可。</p>
+<p><strong>是否立即测试：</strong> 先借鉴其设计方法：在分镜中将相机路径与人物、道具路径分开记录。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.08504">CODaC 原始论文</a></p>
+</article>
+<article><h3>06｜MoPlan：先规划物体动作，再生成画面</h3>
+<p><strong>日期：</strong> 12 月 7 日提交论文。</p>
+<p><strong>发生了什么：</strong> 研究针对图生视频中的惯性错误、凭空出现物体及相机运动与物体运动耦合问题提出运动规划方案。</p>
+<p><strong>核心技术变化：</strong> 先预测首帧物体未来四秒的位移，再让视频模型根据运动计划生成像素，并通过轨迹奖励训练适配预测结果。</p>
+<p><strong>相比之前提升：</strong> 作者报告 Wan2.2-I2V-A14B 的半程落体时间由 1.60 秒降至 0.28 秒，真实参考值为 0.23 秒；Physics-IQ Verified 评分由 31.8 提升至 41.4。</p>
+<p><strong>短剧制作价值：</strong> 可用于物体掉落、角色推动道具等需要明确动作轨迹的剧情镜头，减少画面逼真但动作不合理的问题。</p>
+<p><strong>可用性、成本与限制：</strong> 当前为论文成果，未确认可直接使用的权重、商业许可及推理费用，不能将落体实验外推为所有人物动作均可靠。</p>
+<p><strong>是否立即测试：</strong> 用已有视频工具尝试同一张参考图的两种相反动作指令，检查物体轨迹与相机运动是否符合要求。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.10531">MoPlan 原始论文</a></p>
+</article>
+<h2 id="s4">四、生产实践与工作流</h2>
+<article><h3>07｜Google Pomelli：自动生成竖屏宣传片和精彩片段</h3>
+<p><strong>日期：</strong> 12 月 7 日官方发布。</p>
+<p><strong>发生了什么：</strong> Google Labs 为 Pomelli 增加照片宣传片、原始视频精彩片段剪辑和静态图循环动画三种形式。</p>
+<p><strong>核心技术变化：</strong> 将品牌资产、原始图片或视频与自动剪辑、字幕、音乐和版式结合。</p>
+<p><strong>相比之前提升：</strong> 在原有品牌内容生成能力上，新增从现有素材组织视频成片的流程。</p>
+<p><strong>短剧制作价值：</strong> 适合将正片素材二次加工成预告、角色介绍或社交平台宣传短片，不必每次重新生成全部素材。</p>
+<p><strong>可用性、成本与限制：</strong> 官方称功能仍处实验阶段，在支持 Pomelli 的地区向年满 18 岁的用户免费提供英文版本；中文支持和剪辑精度尚未实测。</p>
+<p><strong>是否立即测试：</strong> 推荐准备三个已完成的短剧镜头，检查自动剪辑能否形成有吸引力且不破坏剧情的预告片。</p>
+<p>来源：<a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli-features-update/">Google 官方公告</a></p>
+</article>
+<article><h3>08｜World Labs Marble：三维场景资产迁移进入关键阶段</h3>
+<p><strong>日期：</strong> 12 月 8 日停止套餐变更和积分购买；2027 年 1 月 8 日计划停用 Marble 及其 API。</p>
+<p><strong>发生了什么：</strong> World Labs 公布 Marble 的退出安排，并引导用户迁移至 Atlas。</p>
+<p><strong>核心技术变化：</strong> Atlas 使用共享空间上下文，支持从图像、视频和三维输入重建场景并控制相机路径。</p>
+<p><strong>相比之前提升：</strong> 从单一世界生成产品向更广泛的空间生成、重建和模拟能力演进。本期新增的是资产迁移期限，不是新模型性能发布。</p>
+<p><strong>短剧制作价值：</strong> 可以复用虚拟演播室及多机位场景，但必须将重要场景资产独立保存，避免平台停用导致整个系列无法继续制作。</p>
+<p><strong>可用性、成本与限制：</strong> Marble 公告称 2027 年 1 月 8 日后不再支持创建、打开或下载世界；直接文件链接保留至 2 月 28 日。Atlas 已提供产品和开发者 API，具体价格、格式兼容性及迁移保真度需要验证。</p>
+<p><strong>是否立即测试：</strong> 已使用 Marble 的团队应优先导出重要资产；其他团队可以建立通用场景资产备份规则。</p>
+<p>来源：<a href="https://marble.worldlabs.ai/">Marble 官方停用公告</a> · <a href="https://worldlabs.ai/blog/atlas">Atlas 官方技术介绍</a></p>
+</article>
+<h2 id="s5">五、今天最值得测试的 3 个技术/工具</h2>
+<div class="table"><table><thead><tr><th>优先级</th><th>技术</th><th>验证目标</th></tr></thead><tbody><tr><td>1</td><td>HappyWan</td><td>两个人物的身份、对白及多镜头连续性</td></tr><tr><td>2</td><td>Comfy Agent Desktop</td><td>根据已有硬件构建可复用工作流</td></tr><tr><td>3</td><td>CODaC / MoPlan 的工程思路</td><td>分别约束相机、人物和道具运动</td></tr></tbody></table></div>
+<h2 id="s6">六、对 AI 短剧生产流程的影响判断</h2>
+<p>HappyWan 的长镜头能力并不意味着应该淘汰分镜。更合理的方案是将长镜头生成与短镜头局部修复相结合，按剧情复杂度选择。</p>
+<p>建议采用：</p>
+<p>剧本与事件顺序 → 固定人物和场景资产 → 独立相机、动作及声音约束 → 短片段试生成 → 身份、口型、运动轨迹验收 → 长场景生成或局部修复 → 多轨剪辑 → 成片及原始资产归档。</p>
+<p><strong>成本控制实例：</strong> 按 HappyWan 新加坡区标准版 720P 标价，直接生成 45 秒需 4.50 美元。如果整段合格概率假设为 40%，期望生成费为 11.25 美元。若先用 5 秒测试筛选参考素材，再生成长片，实际是否节省费用取决于短片测试能否提高长片合格率。编辑 10 秒输入视频并输出约 10 秒，在相同标价下约需 2 美元，而不是 1 美元。以上为假设估算，不是实测账单。</p>
+<p>核心判断：长视频模型降低了拼接负担，却放大了整段失败的返工风险。生产系统仍然需要独立资产、异步任务状态、预算控制、人工验收和可替换的模型适配层。</p>
+<h2 id="s7">七、今日小练习：25 分钟设计双角色长镜头验证实验</h2>
+<p><strong>练习目标：</strong> 判断多参考输入是否真的能提高双角色对话场景的可控性。</p>
+<p><strong>准备材料：</strong> 两张原创或已获授权的人物参考图、一张场景图、两段独立对白、文本编辑器；已有 HappyWan 或其他视频工具权限可选。不要求购买 GPU 或开通付费服务。</p>
+<p><strong>具体步骤：</strong></p>
+<div class="tasks"><label><input type="checkbox"> 1. 4 分钟：定义两个角色及固定服饰，写出两句相反观点。</label><label><input type="checkbox"> 2. 5 分钟：将剧情划分成建立场景、A 发言、B 反应三个镜头，分别定义相机及人物运动。</label><label><input type="checkbox"> 3. 5 分钟：准备两组输入，第一组仅用文字，第二组增加人物及场景参考，并保持其他条件相同。</label><label><input type="checkbox"> 4. 6 分钟：有额度时提交两组 5 秒测试；没有权限时完成结构化分镜与参数对照表，明确标记为模拟，不冒充实际生成。</label><label><input type="checkbox"> 5. 5 分钟：检查人物身份、服饰、道具、口型、说话人及动作顺序，记录任务 ID、费用及验收结果。若生成仍在排队，记录状态，不把未完成任务算作通过。</label></div>
+<p><strong>验收标准：</strong> 两组任务参数可比较，形成一份六维验收表和成本记录；真实生成时保留原始输出；模拟时明确标识。没有通过短片验收的参考素材不直接用于 45 秒生产任务。</p>
+<p><strong>思考题：</strong> 参考素材越多是否一定越好？当两张参考图的衣服或光照互相矛盾时，怎样设定优先级？</p>
+<p><strong>扩展到真实短剧：</strong> 为每个镜头保存 shot_id、reference_ids、camera_path、object_motion、dialogue_id、task_id、cost 和 review_status，由编剧 Agent 输出约束，生成 Agent 执行任务，审核 Agent 提供缺陷定位，最终由人工决定接纳或返工。</p>
+<p>今天的行动重点是完成一轮有控制变量的短镜头验证，而不是仅体验最长 45 秒的生成能力。</p><footer>AI 短剧技术雷达 · 2026-12-09 · 公开技术资料与制作建议</footer></main></body></html>
