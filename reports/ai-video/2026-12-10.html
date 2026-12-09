@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 短剧技术雷达｜2026-12-10</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f0e4;color:#252626;font:16px/1.8 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:28px}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;border-top:8px solid #b34927;padding-top:20px}h2{border-bottom:2px solid #b34927;padding:10px 0;margin-top:32px}h3{font-size:20px;margin:0 0 10px;line-height:1.45}article{background:#fffdfa;border:1px solid #d9d0bd;border-radius:8px;padding:20px;margin:16px 0}p{margin:.65em 0}a{color:#176177;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:8px}nav a{padding:5px 9px;background:#fffdfa;border:1px solid #d9d0bd;border-radius:5px;font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stats div{padding:12px;border-top:3px solid #b34927;background:#fffdfa}.stats b{display:block;font-size:24px}.task{display:block;padding:9px;background:#fffdfa;margin:6px 0}footer{border-top:1px solid #d9d0bd;margin-top:25px;padding:10px;color:#666;font-size:13px}@media(max-width:600px){main{padding:14px}article{padding:14px}h2{font-size:21px}h3{font-size:18px}.stats b{font-size:20px}}</style></head><body><main><h1>AI 短剧技术雷达｜2026-12-10</h1>
+<p>北京时间 2026 年 12 月 10 日 · 周四。重点覆盖 12 月 7—9 日已公开的增量；未发现足够可靠的 12 月 10 日当天重大发布。共 8 项，已核对上一期归档标题，不重复报道 HappyWan 和 MoPlan。论文日期为 arXiv 首次提交日期（UTC），不等于商业上线日期。</p>
+<p>本期核心趋势：从生成单个镜头，转向精确控制角色资产、长视频事件时间轴、表情和口型，以及可审核的后期工作流。</p>
+<div class="stats"><div><b>8</b>精选技术</div><div><b>48</b>分析字段</div><div><b>25 分钟</b>实战</div></div><nav><a href="#s1">一、重大更新</a><a href="#s2">二、值得测试的新技术</a><a href="#s3">三、开源与前沿论文</a><a href="#s4">四、生产实践与工作流</a><a href="#s5">五、今天最值得测试的 3 个技术/工具</a><a href="#s6">六、对 AI 短剧生产流程的影响判断</a><a href="#s7">七、今日小练习：25 分钟建立双角色动作时间轴</a></nav><h2 id="s1">一、重大更新</h2>
+<article><h3>01｜Google Nano Banana 3：角色资产可分层、可局部修改（12 月 8 日）</h3>
+<p><strong>发生了什么：</strong> Google 发布新版图像模型，并接入 Gemini、Flow、付费 Gemini API；Runway 同日宣布接入。</p>
+<p><strong>核心技术变化：</strong> 对象级选区、遮罩编辑、分层提取、透明背景、可编辑文字 SVG、多轮参考图一致性。Flow 支持最多 14 张参考图，原生 1K/2K 输出并可放大至 8K。</p>
+<p><strong>相比之前提升：</strong> 相对整图重绘，可将角色、背景、道具分开修改；Google 声称角色在连续编辑中更稳定，尚无本次独立测试数据。</p>
+<p><strong>短剧价值：</strong> 固定两位主角的定妆照、服装与道具；只更换某个道具或背景，作为图生视频的首帧或参考图，降低素材返工。</p>
+<p><strong>可用性/成本/限制：</strong> Google Cloud 公布企业 API 1K 图像价格为每张 0.034 美元，与 Nano Banana 2.1 相同；Flow 高级工具受套餐限制，具体生成费用需看实际平台。8K 为放大输出，并非原生 8K；图像一致性不等于视频一致性。</p>
+<p><strong>是否立即测试：</strong> 是。对同一张角色参考图进行两次局部编辑，检查脸、衣服和未选中区域是否变化。</p>
+<p>来源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google 官方发布</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/">Google Flow</a> · <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3">Google Cloud</a> · <a href="https://runway.com/changelog">Runway 更新日志</a></p>
+</article><h2 id="s2">二、值得测试的新技术</h2>
+<article><h3>02｜Factor Forcing：流式数字人的口型与身份联合蒸馏（12 月 7 日论文）</h3>
+<p><strong>发生了什么：</strong> 研究提出针对低延迟说话人模型的蒸馏方法。</p>
+<p><strong>核心技术变化：</strong> 除模仿大型教师模型外，增加口型同步和身份保持监督。轻量视觉 Transformer 在视频潜空间近似 SyncNet、ArcFace 所需表示，训练时不必反复进行昂贵的像素解码。</p>
+<p><strong>相比之前提升：</strong> 作者报告 13 亿参数版本的任务保真指标优于同规模对照及 140 亿参数教师，与大型数字人模型相比每帧推理延迟不足其十分之一，同时保持有竞争力的任务保真度。</p>
+<p><strong>短剧价值：</strong> 有望缓解长对白中嘴型偏移、人物脸部逐渐变化的问题，适合实时辩论及交互数字人。</p>
+<p><strong>可用性/成本/限制：</strong> 预印本已公开，未确认可下载权重、运行显存、商用授权和中文口型效果；论文相对延迟不能直接换算成 API 价格。</p>
+<p><strong>是否立即测试：</strong> 先借鉴口型与身份分开验收的设计，待实现公开后再部署。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.10571">Factor Forcing 原始论文</a></p>
+</article><article><h3>03｜EVATalk：让嘴型准确与表情丰富不再互相牺牲（12 月 7 日论文）</h3>
+<p><strong>发生了什么：</strong> 研究提出语音驱动三维面部动画的方法及实时变体 EVATalk-RT。</p>
+<p><strong>核心技术变化：</strong> 自回归采样连续动作潜变量，并为嘴部、上半脸和头部姿态相关潜变量设置不同采样温度。</p>
+<p><strong>相比之前提升：</strong> 作者报告相对 DiffPoseTalk 嘴部顶点误差降低 20%；相对 ARTalk 降低 4%，表情多样性为 1.8 倍、头部姿态多样性为 2.7 倍。实时变体相对 ARTalk 延迟降低至约 1/12，但嘴部顶点误差增加 5%。</p>
+<p><strong>短剧价值：</strong> 两个角色说相同台词也能拥有不同表情和自然头部动作，更适合辩论反应镜头与三维角色动画。</p>
+<p><strong>可用性/成本/限制：</strong> 论文已公开，未确认完整权重、角色骨骼适配、GPU 成本及许可；顶点误差不是观众主观自然度评分。</p>
+<p><strong>是否立即测试：</strong> 借鉴分离嘴部、表情、头部控制的方式，为现有数字人准备三种表演版本。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.11716">EVATalk 原始论文</a></p>
+</article><h2 id="s3">三、开源与前沿论文</h2>
+<article><h3>04｜TimeWeave：用全局动作时间轴生成一分钟视频（12 月 7 日论文）</h3>
+<p><strong>发生了什么：</strong> 提出从显式事件计划生成长视频的方法，代码和视频样例入口已在论文中给出。</p>
+<p><strong>核心技术变化：</strong> 分块因果生成时保留每个动作在全局时间轴上的区间；角色身份与场景描述作为持续上下文，使跨块动作和并发事件保持关联。</p>
+<p><strong>相比之前提升：</strong> 在 128 个一分钟事件时间轴上，作者报告时间遵从得分由最强对照的 0.564 增至 0.610，时间定位 mIoU 由 0.200 增至 0.251。</p>
+<p><strong>短剧价值：</strong> 可将角色 A 发言、B 点头、A 放杯等动作分配到明确区间，避免长视频把动作提前、遗漏或分配给错误角色。</p>
+<p><strong>可用性/成本/限制：</strong> 论文提供项目与代码链接，未核实权重、硬件、商用许可及真实推理费用；一分钟实验不代表一分钟音画成片可直接使用。</p>
+<p><strong>是否立即测试：</strong> 优先复用时间轴设计；先用已有模型测试 10 秒镜头，再扩展至 30—60 秒。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.10133">TimeWeave 原始论文</a> · <a href="https://vibe-hust.github.io/timeweave_page/">项目主页</a></p>
+</article><article><h3>05｜TRCG：减少视频闪烁而不牺牲动作幅度（12 月 7 日论文）</h3>
+<p><strong>发生了什么：</strong> 研究提出无需重新训练的时序旋转对比引导方法。</p>
+<p><strong>核心技术变化：</strong> 在去噪中保留对比引导的方向信息，将强度重新缩放至原 CFG（无分类器引导）水平，减少过强或过弱引导引起的异常。</p>
+<p><strong>相比之前提升：</strong> 在 Wan 2.1、HunyuanVideo 1.5、CogVideoX 1.5 上，作者报告时间一致性和运动效果改善，额外生成耗时约 7%—9%。</p>
+<p><strong>短剧价值：</strong> 可为人物移动、衣服飘动、室内光线变化等镜头改善稳定性；重点检验闪烁是否减少而动作仍自然。</p>
+<p><strong>可用性/成本/限制：</strong> 预印本公开；未确认可直接安装的实现、显存及许可。无需训练不等于无需修改推理代码，也不保证所有模型有效。</p>
+<p><strong>是否立即测试：</strong> 有现成开源推理环境可做同种子 A/B 测试；商业 API 用户暂时跟踪集成。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.10182">TRCG 原始论文</a></p>
+</article><article><h3>06｜PALA：先筛选物理正确的候选，再优化美感（12 月 7 日论文）</h3>
+<p><strong>发生了什么：</strong> 研究提出在推理阶段分配视频生成算力的新框架。</p>
+<p><strong>核心技术变化：</strong> 去噪早期使用潜空间物理评分淘汰不合理候选，后期只对优胜候选实施美学引导，避免每个候选完整解码。</p>
+<p><strong>相比之前提升：</strong> 作者在 Wan2.2 和 Cosmos3-Nano 上报告物理合理性、画面质量同时改善且推理成本下降；本次未核实具体节省比例。</p>
+<p><strong>短剧价值：</strong> 先排除杯子穿模、物体异常运动等不合格镜头，再对通过的镜头优化画质，减少高成本渲染浪费。</p>
+<p><strong>可用性/成本/限制：</strong> 论文与项目页入口公开，未确认完整实现、权重、授权及硬件成本。潜空间评分可能误判导演有意设计的夸张动作。</p>
+<p><strong>是否立即测试：</strong> 先用已有工具模拟两阶段验收：动作与连续性通过后才做高质量渲染。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.11706">PALA 原始论文</a> · <a href="https://pala-video.github.io/">项目主页</a></p>
+</article><h2 id="s4">四、生产实践与工作流</h2>
+<article><h3>07｜ElevenLabs Studio / Dubbing：批量配音与字幕质检改善（12 月 7 日更新）</h3>
+<p><strong>发生了什么：</strong> Studio 支持多片段同时切换声音和模型；Dubbing v2 可保留最高 1080p 的 URL 视频源；Flows 转录节点加入时间戳及说话人选项。</p>
+<p><strong>核心技术变化：</strong> 多片段批处理、统一发音管理、重新生成后同步片段随时长移动、按说话轮次组织转录词语；视频节点可以提取当前帧。</p>
+<p><strong>相比之前提升：</strong> Dubbing 之前保留视频的 URL 下载上限为 480p，此次提高至最高 1080p；大文件仍会降至 720p/480p。此前需要更多手工定位、配音修改与校对。</p>
+<p><strong>短剧价值：</strong> 批量统一角色音色，检查双人对白归属、时间轴和专有词发音；把有问题的片段单独重做。</p>
+<p><strong>可用性/成本/限制：</strong> 官方更新日志已列出功能；套餐、额度和实际重生成价格需核实，配音块会显示成本提示。仅处理自有或获授权的素材；转录时间戳不能替代口型检查。</p>
+<p><strong>是否立即测试：</strong> 是。用同一段双人视频验证说话人标记、时间戳和局部配音后的同步。</p>
+<p>来源：<a href="https://elevenlabs.io/docs/changelog/2026/12/7">ElevenLabs 12 月 7 日官方更新日志</a></p>
+</article><article><h3>08｜Adobe × OpenAI：创作 Agent 向原生剪辑工程延伸（12 月 9 日公告）</h3>
+<p><strong>发生了什么：</strong> Adobe 宣布扩大战略合作，将 ChatGPT 支持与 Creative Cloud 的本地 MCP 集成衔接。</p>
+<p><strong>核心技术变化：</strong> 让 AI Agent 有机会直接修改原生桌面项目，而非仅输出成片；现有 Adobe 插件已提供若干图像、视频及设计能力。</p>
+<p><strong>相比之前提升：</strong> 相对于聊天中导出素材再手工导入桌面软件，目标是直接在既有工程中执行修改。Adobe 已预览本地 MCP，但 ChatGPT 对该集成的支持仍属合作计划，不是今日正式全面上线。</p>
+<p><strong>短剧价值：</strong> 未来可能让剪辑 Agent 直接修改 Premiere 工程中的字幕、片段与素材；保留人工精修和工程可回退能力。</p>
+<p><strong>可用性/成本/限制：</strong> 合作公告公开；本地 MCP 的 ChatGPT 具体上线日期、支持操作、授权及收费尚未确认。</p>
+<p><strong>是否立即测试：</strong> 先用当前可用插件或桌面软件验证工程修改和版本管理；不要把规划中的功能作为生产依赖。</p>
+<p>来源：<a href="https://blog.adobe.com/en/publish/2026/12/09/adobe-openai-advance-creativity-productivity-customer-experience-agentic-ai">Adobe 12 月 9 日官方公告</a></p>
+</article><h2 id="s5">五、今天最值得测试的 3 个技术/工具</h2>
+<p>1. Nano Banana 3：同一角色的局部道具修改及透明背景导出；比较改动前后身份与背景。<br>2. ElevenLabs Studio / Flows：双人对白的批量配音、说话人及时间戳检查。<br>3. TimeWeave 的时间轴机制：先用已有工具验证三段动作是否在指定区间发生，无须先部署论文模型。</p>
+<h2 id="s6">六、对 AI 短剧生产流程的影响判断</h2>
+<p>建议建立角色资产层、全局事件时间轴、独立对白轨、候选镜头生成、口型/身份/动作/物理验收、局部修复、可编辑工程七个环节。先筛动作与身份，再投入高画质渲染；对表情和嘴型分别验收，避免单一评分掩盖表演缺陷。</p>
+<p>成本示例：按 Google Cloud 公布的 1K 单价，生成 20 张参考图理论费用为 0.68 美元；若合格率假设为 50%，获得 20 张合格图的期望生成费用为 1.36 美元。假设每次独立、单价恒定，不含视频、订阅、重试之外的费用。正式生产应记录模型版本、参考图、镜头 ID、事件时间区间、单次费用、合格率与返工次数。</p>
+<h2 id="s7">七、今日小练习：25 分钟建立双角色动作时间轴</h2>
+<p><strong>目标：</strong> 验证固定人物、事件时间区间与对白归属能否同时满足。</p>
+<p><strong>材料/工具：</strong> 两张自有或授权角色参考图、现有视频生成或剪辑工具、文本编辑器；有 Nano Banana 3 权限时可进行局部参考图编辑，否则以现有素材模拟。</p>
+<p><strong>具体步骤：</strong></p><label class="task"><input type="checkbox"> 4 分钟：设定 A 蓝衣、B 灰衣，两人同桌，咖啡杯放在桌上。</label><label class="task"><input type="checkbox"> 5 分钟：写出 0—3 秒 A 拿杯、3—7 秒 A 发言且 B 点头、7—10 秒 A 放杯的事件计划。</label><label class="task"><input type="checkbox"> 5 分钟：准备首帧和参考图，固定角色身份与背景，只修改杯子颜色作为对照。</label><label class="task"><input type="checkbox"> 6 分钟：生成短镜头或用既有素材模拟三段时间轴，标出说话人、动作区间及重叠事件。</label><label class="task"><input type="checkbox"> 5 分钟：逐项验收身份、杯子状态、事件先后、口型和对白；记录真实或模拟费用及是否需要局部返工。</label>
+<p><strong>验收标准：</strong> 三个事件都有明确起止时间和参与者；人物身份稳定；杯子状态连续；正确标记失败区间，不将模拟结果当作实测。</p>
+<p><strong>思考题：</strong> 为什么模型能把单个动作生成得很自然，却仍可能颠倒事件顺序？动作时间轴与角色身份参考图各解决什么问题？</p>
+<p><strong>扩展到真实短剧流程：</strong> 每个镜头维护 shot_id、character_id、event_start_ms、event_end_ms、dialogue_id、reference_assets、review_status、cost；导演 Agent 负责计划，生成 Agent 执行，审核 Agent 定位错误，人确认后提交最终工程。先完成 10 秒可重复的双人对话，再逐步扩展至更长片段。</p>
+<p>本期基于公开资料与论文分析，未调用付费生成模型进行实测。</p><footer>AI 短剧技术雷达 · 2026-12-10 · 公开技术资料与生产建议</footer></main></body></html>
