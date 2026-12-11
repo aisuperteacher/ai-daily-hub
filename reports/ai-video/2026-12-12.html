@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 短剧技术雷达｜2026-12-12</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f0e6;color:#24231f;font:16px/1.85 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:28px}h1{font-size:clamp(28px,5vw,48px);line-height:1.2;border-top:9px solid #a3482a;padding-top:18px}h2{font-size:24px;border-bottom:2px solid #a3482a;padding:8px 0;margin-top:30px}h3{font-size:20px;line-height:1.45;margin:0 0 12px}article{background:#fffdf7;border:1px solid #d7d0c1;border-radius:8px;margin:14px 0;padding:20px}p{margin:.65em 0}a{color:#19596a;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:8px}nav a{padding:5px 10px;border:1px solid #d7d0c1;background:#fffdf7;border-radius:5px;font-size:14px}.task{display:block;background:#fffdf7;padding:8px;margin:6px 0}strong{color:#753b24}@media(max-width:600px){main{padding:14px}article{padding:14px}h2{font-size:21px}h3{font-size:18px}}</style></head><body><main><h1>AI 短剧技术雷达｜2026-12-12</h1>
+<p>北京时间 2026 年 12 月 12 日，周六。本期重点覆盖 12 月 8—11 日（含 12 月 10 日 UTC 提交的论文），补充 12 月 4 日上线的两项后期技术。尚未核实 12 日当天重大模型发布。本期主题：音画同步生成、精确动作修复和自动声音质检。共 9 项、54 个分析字段；所有性能数据均为来源报告，未独立实测。</p>
+<nav><a href="#s1">一、重大更新</a><a href="#s2">二、值得测试的新技术</a><a href="#s3">三、开源与前沿论文</a><a href="#s4">四、生产实践与工作流</a><a href="#s5">五、今天最值得测试的 3 个技术/工具</a><a href="#s6">六、对 AI 短剧生产流程的影响判断</a><a href="#s7">七、今日小练习：25 分钟建立双角色音画事件验收</a></nav><h2 id="s1">一、重大更新</h2>
+<article><h3>01. NVIDIA SANA-Video 2.5：秒级音画联合生成（12 月 9 日在线演示文档更新；论文 11 月 27 日 UTC 首次提交）</h3>
+<p><strong>发生了什么：</strong> 官方仓库已公开训练、推理代码、基础和少步模型，12 月 9 日加入在线演示入口。</p>
+<p><strong>核心技术变化：</strong> 混合线性注意力骨干配合并行音频流和时间对齐交叉注意力；从 MiniMax H3 蒸馏得到 4/8 步版本。</p>
+<p><strong>相比之前提升：</strong> 2.0 不生成音频；2.5 支持 5—15 秒、1344×768、24 FPS、32 kHz 立体声。官方单张 GB200 的 5 秒实验：4 步 2.9 秒、8 步 5.0 秒、基础 40 步 42.2 秒；不能外推到普通显卡。</p>
+<p><strong>短剧制作价值：</strong> 快速试验对白、动作、环境声和镜头节奏，再选合格片段精修；适合自建候选生成后端。</p>
+<p><strong>可用性、成本与限制：</strong> 官方文档提供权重和运行方案；实际显存、云 GPU 费用和权重商业条款需核对。当前公开基础文生视频能力不等于所有多参考能力已开放，也不保证中文口型。</p>
+<p><strong>是否立即测试：</strong> 推荐先看在线演示，用 5 秒对白检查口型、声音归属及动作；有 GPU 再测真实端到端时延。</p>
+<p>来源：<a href="https://nvlabs.github.io/Sana/docs/sana_video25/">官方文档</a> · <a href="https://github.com/NVlabs/Sana">官方仓库与基准</a> · <a href="https://github.com/NVlabs/Sana/actions">12 月 9 日文档更新记录</a> · <a href="https://arxiv.org/abs/2611.37711">论文</a></p>
+</article>
+<article><h3>02. Qwen Audio 3.1 TTS：中文角色的情绪、语速与方言（12 月 8 日 fal 接入；12 月 9 日官方新增法兰克福部署）</h3>
+<p><strong>发生了什么：</strong> Flash 和 Plus 两档进入 fal；QwenCloud 公告 Flash 新增德国法兰克福部署范围。</p>
+<p><strong>核心技术变化：</strong> 可指定语言、方言及角色音色，Plus API 通过自然语言 instruction 控制情绪、语速和角色表演。官方 Flash 介绍还涉及流式合成与声音克隆质量改善。</p>
+<p><strong>相比之前提升：</strong> 相比原有 3.0 Flash 接口，3.1 提供新音色体系与更细的表演控制；厂商称克隆对噪声及混响更稳健，但无本次同条件实测。</p>
+<p><strong>短剧制作价值：</strong> 固定角色 A 理性、B 激动的声线，生成不同情绪版本，适用于中文辩论和方言剧情。</p>
+<p><strong>可用性、成本与限制：</strong> fal Flash 每百万输入/输出 token 分别 0.23/1.87 美元，Plus 每千输入字符 0.03 美元。Plus 接口列出四个系统音色；官方克隆能力不等于 fal 该接口提供克隆入口。两种计费单位不能直接比较，声音克隆须获授权。</p>
+<p><strong>是否立即测试：</strong> 推荐用同一段 100 字剧本测试两档的语速、情绪、专有词与实际账单。</p>
+<p>来源：<a href="https://docs.qwencloud.com/changelog/models?model=qwen3.7-plus">官方更新日志</a> · <a href="https://fal.ai/models/alibaba/qwen-audio-3.1-tts/flash">Flash 价格</a> · <a href="https://fal.ai/models/alibaba/qwen-audio-3.1-tts/plus">Plus 价格</a> · <a href="https://fal.ai/models/alibaba/qwen-audio-3.1-tts/plus/api">Plus API</a></p>
+</article>
+<h2 id="s2">二、值得测试的新技术</h2>
+<article><h3>03. Qwen Audio 3.1 Understanding：对白与环境声联合理解（12 月 8 日官方区域开放更新）</h3>
+<p><strong>发生了什么：</strong> 官方公布新加坡和华北 2（北京）的部署范围。</p>
+<p><strong>核心技术变化：</strong> 在一个音频理解模型中处理语音识别、说话人归属、音乐及环境音理解。</p>
+<p><strong>相比之前提升：</strong> 相对仅输出字幕的 ASR 工作流，多了声音内容理解与说话人关联；官方未提供本次区域更新对应的性能提升数字。</p>
+<p><strong>短剧制作价值：</strong> 核对角色 A、B 的对白归属，发现背景音乐或环境音与剧本不符的问题；并与视觉验收模块协作。</p>
+<p><strong>可用性、成本与限制：</strong> 官方已列明部署范围，具体账户权限、费用、最长输入及时间戳精度未核实；音频理解不能独立确认画面口型。</p>
+<p><strong>是否立即测试：</strong> 推荐用 20 秒授权双人音频，要求输出角色、台词、背景声，再人工比对。</p>
+<p>来源：<a href="https://docs.qwencloud.com/changelog/models?model=qwen3.7-max">QwenCloud 更新日志</a> · <a href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models">阿里云新模型清单</a></p>
+</article>
+<article><h3>04. LTX 2.5 Shot Edit：关键帧编辑传播（12 月 4 日 fal 上线，本期补充）</h3>
+<p><strong>发生了什么：</strong> Lightricks 的关键帧驱动视频编辑接口已可通过 fal 调用。</p>
+<p><strong>核心技术变化：</strong> 提供源视频、修改后的静态帧及时间位置，以文字和 effect_strength 控制改动传播。</p>
+<p><strong>相比之前提升：</strong> 相对纯文字编辑，导演能给出具体视觉目标；支持最多 10 张不同时间位置的修改帧，非画质提升保证。</p>
+<p><strong>短剧制作价值：</strong> 已验收的表演中只需改变衣服颜色、道具外观或环境时，可以先修一帧，再检查传播效果。</p>
+<p><strong>可用性、成本与限制：</strong> 源视频最多 241 帧、200 MB、恒定 20—30 FPS，最高 1080p；720p 及以下 0.12 美元/输入秒，超过 720p 至 1080p 为 0.17 美元/秒。5 秒分别 0.60/0.85 美元。需核查面部、边缘、动作、音轨是否受影响；这是整段传播，不保证只修改某个时间区间。</p>
+<p><strong>是否立即测试：</strong> 是。用 5 秒镜头只修改杯子颜色，与原版逐帧比对。</p>
+<p>来源：<a href="https://fal.ai/models/lightricks/ltx-2.5/shot-edit">接口与报价</a> · <a href="https://fal.ai/models/lightricks/ltx-2.5/shot-edit/api">API 参数</a></p>
+</article>
+<h2 id="s3">三、开源与前沿论文</h2>
+<article><h3>05. Agentic Video Motion Editing：让 Agent 用轨迹控制动作（12 月 10 日 UTC／北京时间 12 月 11 日）</h3>
+<p><strong>发生了什么：</strong> 研究提出由编码 Agent 修改视频中动作与交互结果的框架。</p>
+<p><strong>核心技术变化：</strong> 视觉工具提取源视频点轨迹，Agent 编写代码将其变成目标轨迹；轨迹条件视频模型负责渲染，独立 Agent 复核并在用户批准后迭代。</p>
+<p><strong>相比之前提升：</strong> 作者报告动作修改准确性与未修改内容保持优于其对照的开源及商业编辑模型；本期未核对具体量化幅度。</p>
+<p><strong>短剧制作价值：</strong> 例如修正角色伸手拿杯的路径，而非仅改杯子外观；保留其他人物、镜头与背景的目标更明确。</p>
+<p><strong>可用性、成本与限制：</strong> 论文及项目页公开，完整代码、权重、许可和部署成本未核实；轨迹遮挡、三维深度和人物接触可能造成失败。</p>
+<p><strong>是否立即测试：</strong> 推荐借鉴轨迹规格：在分镜上记录起点、终点、关键时间及不变区域，不必先部署论文。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.17336">原始论文</a> · <a href="https://agentic-video-motion-editing.github.io/">项目主页</a></p>
+</article>
+<article><h3>06. SoundingBoxes：音效发生在何时、何处、由谁产生（12 月 10 日 UTC／北京时间 12 月 11 日）</h3>
+<p><strong>发生了什么：</strong> 研究将声音事件描述、时间定位、转录和空间声源定位统一到一个模型。</p>
+<p><strong>核心技术变化：</strong> 通过多级专用及推理模型构建密集音画标注，以统一模型预测每个声音事件的内容、时间、位置。</p>
+<p><strong>相比之前提升：</strong> 作者报告新联合基准准确率接近 Gemini 3.1 Pro 的两倍，在声源定位和说话人归属上达到其评测中的领先结果；不能外推为中文对白准确率翻倍。</p>
+<p><strong>短剧制作价值：</strong> 自动检查角色 B 未说话却出现 B 音色、杯子尚未放下便出现碰撞声等音画错误，辅助多轨剪辑。</p>
+<p><strong>可用性、成本与限制：</strong> 预印本及项目页公开；未确认可直接运行权重、中文效果、收费及许可；画外音与不可见声源需要人工判断。</p>
+<p><strong>是否立即测试：</strong> 推荐立即复用标注结构，为现有镜头建立声音事件表。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.17343">原始论文</a> · <a href="https://soundingboxes.github.io/">项目主页</a></p>
+</article>
+<article><h3>07. SoPhy：从关键帧插值学习物理合理性（12 月 10 日 UTC／北京时间 12 月 11 日）</h3>
+<p><strong>发生了什么：</strong> 论文提出基于自蒸馏的视频物理一致性改进方法。</p>
+<p><strong>核心技术变化：</strong> 将模型适配为关键帧插值教师，学生不获得额外关键帧，通过中间特征之间的关系对齐学习；教师以学生的指数移动平均更新。</p>
+<p><strong>相比之前提升：</strong> 作者报告相较使用大型预训练模型的表示对齐基线，物理合理性改善；未核实绝对提升幅度。</p>
+<p><strong>短剧制作价值：</strong> 有望减少杯子悬浮、手与物体错位、不合理碰撞等连续动作缺陷。</p>
+<p><strong>可用性、成本与限制：</strong> 研究需要训练或微调，不是商业视频 API 的即插即用功能；代码、权重、算力预算及许可未确认。</p>
+<p><strong>是否立即测试：</strong> 暂缓部署；先为拿杯、放杯、开门三个常见动作设计首尾帧和物理验收标准。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.17344">原始论文</a></p>
+</article>
+<h2 id="s4">四、生产实践与工作流</h2>
+<article><h3>08. Kandinsky Video SR 2.0：低分辨率试片后再超分（12 月 4 日 fal 上线，本期补充）</h3>
+<p><strong>发生了什么：</strong> 基于 Kandinsky 6.0 的视频超分接口上线。</p>
+<p><strong>核心技术变化：</strong> 对现有视频重建空间细节，支持 2、2.25、4 倍放大，文档称保留音频。</p>
+<p><strong>相比之前提升：</strong> 与简单像素插值不同，生成式超分可重建细节；但未取得同条件对旧版的画质基准。</p>
+<p><strong>短剧制作价值：</strong> 先低分辨率筛选镜头，通过身份、动作及口型验收后再投入高分辨率成本。</p>
+<p><strong>可用性、成本与限制：</strong> 按输出像素计价，每百万像素帧 0.00030 美元；1920×1080、121 帧约 0.075 美元。输入重采样至 24 FPS，最多 361 帧，并按 1+8k 帧规则裁切；需检查时长和音画同步，生成细节也可能改变人脸或字幕。</p>
+<p><strong>是否立即测试：</strong> 推荐用 5 秒低清已验收镜头做 2 倍超分，与普通缩放比较。</p>
+<p>来源：<a href="https://fal.ai/models/kandinsky/video-sr/v2">接口报价</a> · <a href="https://fal.ai/models/kandinsky/video-sr/v2/api">API 限制</a></p>
+</article>
+<article><h3>09. Arrow of Time：自动质检模型可能利用压缩痕迹作弊（12 月 10 日 UTC／北京时间 12 月 11 日）</h3>
+<p><strong>发生了什么：</strong> 研究发现视频正放/倒放识别基准可能受编解码器的非对称痕迹影响。</p>
+<p><strong>核心技术变化：</strong> 提出 COCOCHAOS 测试模型对编码信息的敏感性，并用 AoT Codec-Free 在去除相应编码线索时检验时间理解。</p>
+<p><strong>相比之前提升：</strong> 相比直接测正倒放准确率，可以区分部分编码捷径与真正的时序理解；论文没有声称所有模型都依赖捷径。</p>
+<p><strong>短剧制作价值：</strong> 审核 Agent 判断事件先后时，不应只相信单一模型评分；需用同编码条件、人工标注及反例验证。</p>
+<p><strong>可用性、成本与限制：</strong> 论文提供代码链接，尚未复现；研究针对特定时序基准，不等同于全面视频质检结论。</p>
+<p><strong>是否立即测试：</strong> 是。对同一动作的正常和倒序版本统一编码，再让现有视觉模型描述事件顺序，与人工结果比较。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.17284">原始论文及代码入口</a></p>
+</article>
+<h2 id="s5">五、今天最值得测试的 3 个技术/工具</h2>
+<p>TOP 1：Qwen Audio 3.1 TTS，固定两种声线并改变情绪与语速，记录费用和专有词错误。TOP 2：LTX 2.5 Shot Edit，用一个修改帧控制道具外观，检查非目标区域。TOP 3：SoundingBoxes 的声音事件质检机制，先人工验证声音发生的时间、来源和内容，无需等待权重。</p>
+<h2 id="s6">六、对 AI 短剧生产流程的影响判断</h2>
+<p>建议建立双重验收：先验收剧情、动作和人物身份，再验收声音事件、说话人、口型与时间轴；只对合格的低清镜头进行超分。</p>
+<p>流程：结构化剧本与角色资产 → 独立对白及音色 → 低分辨率候选生成 → 动作轨迹与音画事件验收 → 针对性编辑或重生成 → 超分与多轨剪辑 → 人工确认与归档。</p>
+<p>例如，假设 5 秒低清候选每次 0.20 美元，合格率 40%，则合格低清镜头期望生成费 0.50 美元；通过后按 Kandinsky 的 121 帧 1080p 示例超分 0.075 美元，合计 0.575 美元。若每个候选都先超分再验收，期望成本为 0.6875 美元，差额 0.1125 美元，约 16.4%。这里低清费用和合格率为假设，超分价格为公开报价；假定超分不改变合格率、尝试独立，实际还需考虑二次验收与后期。</p>
+<h2 id="s7">七、今日小练习：25 分钟建立双角色音画事件验收</h2>
+<p><strong>目标：</strong> 制作一份可定位、可复核、可局部返工的双人对白质量记录。</p>
+<p><strong>材料与工具：</strong> 一段 10—15 秒自有或授权视频、原剧本、已有剪辑器和文本编辑器。无需购买新 GPU；有现成 TTS 或视觉模型权限可选实测，否则人工标注并明确模拟。</p>
+<p><strong>步骤：</strong></p>
+<label class="task"><input type="checkbox"> 1. 4 分钟：设计 A 发言、B 回应、A 放下杯子的三段事件，记录预期时间和角色 ID。</label><label class="task"><input type="checkbox"> 2. 5 分钟：提取或保留独立音轨，记录每个对白和杯子碰撞声的起止时间、声源及预期内容。</label><label class="task"><input type="checkbox"> 3. 5 分钟：逐段回放画面及音频，记录说话人错配、口型错位或音效早到/晚到的证据。</label><label class="task"><input type="checkbox"> 4. 6 分钟：只修改错误音轨或标注目标动作轨迹；保留原版与候选，未调用生成模型时只做剪辑或文字模拟。</label><label class="task"><input type="checkbox"> 5. 5 分钟：回放修复边界，检查非目标内容、声音时序和人物身份，保存通过/失败结论与费用记录。</label>
+<p><strong>验收标准：</strong> 至少三条事件记录，包含镜头 ID、起止时间、角色或声源、预期与实际、证据、验收状态；至少一次局部修复或模拟返工记录，明确标注是否实际调用模型。</p>
+<p><strong>思考题：</strong> 如果字幕正确但声音来自另一人物，为什么普通语音识别不能完成验收？如果杯子放下前就出现碰撞声，应修改音轨还是视频动作？</p>
+<p><strong>真实流程扩展：</strong> 建立 shot_id、event_id、start_ms、end_ms、speaker_id、sound_source、expected_text、observed_evidence、review_status、candidate_version、cost 字段。导演 Agent 规划事件，音频和视觉审核 Agent 分别出证据，剪辑 Agent 只处理失败区间，最后由人审批。今天的关键是掌握可独立于模型的音画验收机制，而不只是更换生成工具。</p></main></body></html>
