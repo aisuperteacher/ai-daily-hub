@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球 AI 大模型与 Agent 技术官方日报｜2026-12-10 补刊</title>
+<style>html{color-scheme:light dark}body{margin:0;font:17px/1.7 system-ui,sans-serif;color:#18304b;background:#f2f6fa}main{box-sizing:border-box;max-width:950px;margin:auto;padding:clamp(16px,5vw,48px);overflow-wrap:anywhere}h1,h2,h3{line-height:1.24}h1{border-top:8px solid #15658e;padding-top:18px}h2{border-bottom:1px solid #6c889a;padding-bottom:8px;margin-top:2em}a{color:#005e92}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid #a3b1ba;text-align:left;padding:.45em;vertical-align:top}pre{white-space:pre-wrap;background:#e6edf4;padding:1em}li{margin-bottom:.45em}@media(prefers-color-scheme:dark){body{background:#142332;color:#e9f3fb}a{color:#8fd0ff}pre{background:#203549}}</style></head>
+<body><main>
+<h1 id="全球-ai-大模型与-agent-技术官方日报2026-12-10-补刊">全球 AI 大模型与 Agent 技术官方日报｜2026-12-10 补刊</h1>
+<p><strong>北京时间 2026 年 12 月 10 日｜补刊整理于 12 月 11 日。</strong> 以 12 月 9 日已归档日报去重，补查北京时间 12 月 9 日 08:00 至 12 月 10 日 08:20 的公开来源；仅标官方日期而没有时刻的条目单独注明。此稿为重新核验整理，不是定时任务原稿。未运行任何生产迁移或付费调用。</p>
+<h2 id="一今日必看摘要">一、今日必看摘要</h2>
+<ol type="1">
+<li><strong>Anthropic：慢工具不必阻塞整轮对话。</strong> Messages API 支持先报运行中，再提交结果；Managed Agents 的异步工具为 Beta。业务系统仍要自己管超时、重复回调和权限。</li>
+<li><strong>OpenAI：Java SDK 5.0.1 修复重打包 JAR 的版本保留。</strong> 对 Spring Boot 可执行包比 IDE 直接运行更值得做回归；Codex CLI 0.175.0 同期另有 Cloud 执行和插件 Hooks 变化。</li>
+<li><strong>阿里 Qwen Code 0.29.8：PR 轮询更克制，托管 Agent 可选分布式追踪。</strong> TypeScript SDK 0.1.49 内置这一 CLI；升级时不要只核对外层 SDK 版本。</li>
+</ol>
+<p>Google 企业 Gemini agent 全球扩展也值得跟进，但这是企业产品能力，不等于 Gemini API 或 Vertex AI 模型上新。</p>
+<h2 id="二重要更新七维分析与验证">二、重要更新：七维分析与验证</h2>
+<h3 id="01anthropic异步工具与自定义工具权限">01｜Anthropic：异步工具与自定义工具权限</h3>
+<ol type="1">
+<li><strong>发布事实。</strong> 官方更新日志标注当地 12 月 9 日，未披露时分。Messages API 发布异步工具；Managed Agents 的异步工具明确为 Beta。另新增自定义工具权限策略；组织 IP 允许列表的 Admin API 读写仍为 Beta。<a href="https://platform.claude.com/docs/en/release-notes/overview#december-9-2026">官方更新日志</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">Messages API 异步工具</a> · <a href="https://platform.claude.com/docs/en/managed-agents/async-tools">Managed Agents 异步工具</a> · <a href="https://platform.claude.com/docs/en/managed-agents/permission-policies">工具权限</a>。</li>
+<li><strong>机制。</strong> 应用收到慢工具调用后，以同一调用 ID 回送状态为 <strong>running</strong> 的 <strong>tool_result</strong>；声明等待工具后，模型无其他工作时可请求等待。最终结果稍后回送。Messages API 不替应用维持等待连接、保存待办队列或裁定超时。Managed Agents 则在建会话时配置 <strong>async_tools</strong>，不能假设两套协议的字段和事件可以互换。</li>
+<li><strong>价值与成本。</strong> 适合把等待构建、文档转换和人工审批的时间变成可见进度，而不是承诺计算更快。额外模型请求可能增加延迟和 Token；几秒钟的快速工具通常仍适合同步。没有可比的独立 P95 或成本数据。</li>
+<li><strong>业务场景。</strong> 报表生成时让用户继续询问字段含义；流水线执行时让 Agent 解释上一步结果。不要让临时状态触发确认付款、发布或其他不可逆操作。</li>
+<li><strong>工程落地。</strong> Spring Boot 保存 <strong>session_id / tool_use_id / operation_id / state</strong>，业务幂等键独立于重试次数。Gateway 按目标模型和渠道检查能力，不把 Claude Messages 的异步字段透传给所有 OpenAI 兼容端点。按工具区分自动检查和人工确认：新策略 <strong>auto / always_ask</strong> 不替代服务端 ACL；没有策略的工具在 API 响应里可能显示 <strong>always_allow</strong>。Admin 允许列表操作不与模型密钥混用。<a href="https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api">Admin API 说明</a>。</li>
+<li><strong>验证。</strong> 测试环境用一个 15 秒只读假任务和一个快任务：先收到运行中，等待期间仍能查看快任务结果；将同一最终回调发送两次，只接受一次；重启后仍能按 operation_id 对账；未支持异步时回退同步或应用自管。Claude API 用 Models API 的 <strong>capabilities.async_tools.supported</strong> 核对支持，不假设代理或 SDK 都能序列化字段；托管版单独验证事件和审批。</li>
+<li><strong>优先级：必看，先灰度。</strong> 不涉及新 Model ID、上下文窗口或 Thinking 默认值的发布；账号准入、具体渠道和数据保留以官方文档与环境验证为准。观察额外请求量、完整链路 P95、未决任务数和重复回调率。</li>
+</ol>
+<p>同窗口的 <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341">Claude Code 2.1.341</a> 为正式 CLI 版本（北京时间 12 月 10 日 04:25）。新增 <strong>customHeadersHelper</strong> 用于 Gateway 动态请求头；另有默认权限模式、并行 MCP 登录、压缩及后台任务恢复修复。CLI 的调度修复不代表 ChatGPT 定时任务自动恢复。先用测试端点验证短期凭据过期时失败行为，并确认日志不记录请求头；核对工作区重启不重复执行任务。</p>
+<h3 id="02openaijava-sdk-补丁与-codex-cli-01750">02｜OpenAI：Java SDK 补丁与 Codex CLI 0.175.0</h3>
+<ol type="1">
+<li><p><strong>发布事实。</strong> <a href="https://github.com/openai/openai-java/releases/tag/v5.0.1">Java SDK 5.0.1</a> 北京时间 12 月 9 日 23:55 发布；<a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0">Codex CLI 0.175.0</a> 同日 09:53 发布。均为正式版本，不把同日 alpha 并入稳定基线。</p></li>
+<li><p><strong>机制。</strong> Java 补丁的客户端修复是重打包 JAR 保留 SDK 版本；另有示例和文档修正。CLI 支持用 <strong>codex exec --cloud</strong> 执行 Cloud 任务并输出 JSON，插件可申明 Hooks 且沿用已有审核流程。客户端升级不等于换模型。</p></li>
+<li><p><strong>价值与成本。</strong> 前者帮助在构建产物和运行日志里追踪客户端版本；后者便于把 Cloud 执行与结果收集接到已有流水线。没有吞吐或降价承诺；Cloud 权限、额度及费用不能从 CLI 版本推算。</p></li>
+<li><p><strong>适用场景。</strong> Spring Boot repackage、企业兼容 Base URL、Windows PowerShell 下多工作区检查。没有经过组织授权和审阅的插件 Hook 时，不启用它。</p></li>
+<li><p><strong>工程落地。</strong> Maven 锁定 SDK 版本；分别回归直连和 Gateway 的请求/响应兼容，不把元数据的正确性当作业务结果正确。Codex 旧 <strong>codex cloud</strong>、<strong>codex apply</strong> 路径已撤下，先搜 CI 和脚本里的旧调用，再评估迁移；Cloud 任务范围按项目显式控制。</p></li>
+<li><p><strong>验证。</strong> 在测试库运行下列命令，分别在 IDE 和可执行包中执行同一条自有的无敏感数据 smoke test；比较 SDK 版本标识、业务输出、错误处理和日志脱敏。CLI 可先只看帮助；不自动提交 Cloud 任务。</p>
+<pre><code> mvn -q clean package
+ codex --version
+ codex exec --help</code></pre></li>
+<li><p><strong>优先级：Java 用户建议看；依赖旧 CLI 命令的团队优先回归。</strong> 不新增 API Model ID、上下文、Thinking 或费率基线。已用 5.0.0 的团队先测 5.0.1；更旧大版本的依赖迁移仍需单独评估，不能按同一补丁处理。</p></li>
+</ol>
+<h3 id="03阿里qwen-code-0298-与-typescript-sdk-0149">03｜阿里：Qwen Code 0.29.8 与 TypeScript SDK 0.1.49</h3>
+<ol type="1">
+<li><strong>发布事实。</strong> <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8">CLI 0.29.8</a> 北京时间 12 月 10 日 01:04；<a href="https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.49">TypeScript SDK 0.1.49</a> 同日 01:45，首段说明内置 CLI 0.29.8。与上期 0.29.7／0.1.48 分开。</li>
+<li><strong>机制。</strong> PR 轮询增加失败退避、限流熔断及跨工作区去重；Web Shell 增加 PR 审查状态；托管 Agent 可选择开启 OpenTelemetry 跨组件追踪，默认关闭；工作区可隔离同一扩展的不同版本。</li>
+<li><strong>价值与成本。</strong> 多工作区同时盯同一个 PR 时，减少重复请求、失败重试和排查成本。官方对不可达 PR 重复查询的降幅有测试结果，不能外推为所有团队的节省。开启追踪前评估采样、储存成本和敏感字段。</li>
+<li><strong>适用场景。</strong> 跨仓 PR 审查、共享托管 Worker、企业 Gateway 分析请求到底在哪一层超时。</li>
+<li><strong>工程落地。</strong> 设置 PR 查询去重键时至少区分 host、repo、PR 与授权主体，不能让有权限租户的缓存结果泄漏给另一个租户。不要把图标或 PR 徽章当作合并授权。验证命令运行确实绑到正确 Worker，再考虑给团队开放。</li>
+<li><strong>验证。</strong> 非生产两个工作区指向同一测试 PR；用模拟返回分别覆盖成功、限流、不可达，比较发出请求计数和恢复行为。确认默认不导出 trace；试开后用同一 trace ID 关联请求、Worker 和耗时，检查无源码、密钥或提示词进入非授权日志。</li>
+<li><strong>优先级：建议看。</strong> 官方说明无已知破坏性更改，仍需按自己的插件、授权及运行环境回归。该次只确认 CLI/SDK 版本，不将其当作 Qwen 模型、上下文、推理设置、许可或价格变化。</li>
+</ol>
+<h3 id="04google企业-gemini-agent-全球扩展">04｜Google：企业 Gemini agent 全球扩展</h3>
+<ol type="1">
+<li><strong>发布事实。</strong> <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google 官方公告</a> 标注北京时间 12 月 9 日 22:30；<a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud 细节</a>。部分能力（例如 minis、Databricks 与 Snowflake 自然语言查询）为预览，不是所有产品和连接器同步 GA。</li>
+<li><strong>机制。</strong> Agent 进入 Workspace 工作流；个人和团队 minis 有各自身份，团队 minis 有自己的 Workspace 账号。管理员可纳入 Claude Opus 5.5 和 Sonnet 5.5，OpenAI 模型被描述为后续预览，不算本窗口已开放。</li>
+<li><strong>价值与成本。</strong> 企业可把跨系统的重复协调工作由显式身份来承担。官方所报质量、时延与 Token 改善是特定产品场景结果，不当作独立 benchmark、通用折扣或席位报价。</li>
+<li><strong>适用场景。</strong> 只读周报草稿、跨团队准备检查、知识库问答；不默认开放对原始业务系统写入。</li>
+<li><strong>工程落地。</strong> 区分发起人、执行的 Agent 身份和连接器授权。跨模型回退应检查能力与数据边界，不能让预览能力成为关键任务的强依赖。</li>
+<li><strong>验证。</strong> 用两位测试人员和两份不同权限的虚构文档；用相同问题分别验证可读与不可读，再确认审计记录能区分发起者与 minis 账号，检查管理员撤权后的行为。</li>
+<li><strong>优先级：建议关注，不急于替换现有 API。</strong> 本项不是 Gemini API SDK、Model ID、Thinking、上下文或通用定价更新；具体地区、席位、连接器、许可与数据路径按组织控制台核对。</li>
+</ol>
+<h2 id="三13-家官方巡检状态">三、13 家官方巡检状态</h2>
+<table>
+<thead>
+<tr class="header">
+<th>厂商</th>
+<th>公开来源与结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OpenAI</td>
+<td>有更新：Java 5.0.1、Codex CLI 0.175.0；<a href="https://developers.openai.com/api/docs/changelog">API 日志</a>未作为新模型依据。</td>
+</tr>
+<tr class="even">
+<td>Anthropic</td>
+<td>有更新：异步工具、工具策略和 CLI 2.1.341；<a href="https://platform.claude.com/docs/en/release-notes/overview">官方日志</a>。</td>
+</tr>
+<tr class="odd">
+<td>Google</td>
+<td>有更新：企业 Gemini agent 扩展；<a href="https://aistudio.google.com/docs/changelog">Gemini API 日志</a>标 12 月 10 日的其他内容未确认在本期早间截止前，不并入。</td>
+</tr>
+<tr class="even">
+<td>xAI</td>
+<td><a href="https://docs.grok.com/developers/release-notes">Grok 开发者发布日志</a>所见无可确认的本窗口重要新增；消费产品变动未穷尽。</td>
+</tr>
+<tr class="odd">
+<td>智谱/Z.ai</td>
+<td><a href="https://docs.bigmodel.cn/cn/update/new-releases">模型日志</a>及 <a href="https://github.com/zai-org/ZCode">ZCode</a>未见可确认的本窗口重要新增；GLM-5.4 API、ZCode 4.2.0 已是先前条目。</td>
+</tr>
+<tr class="even">
+<td>DeepSeek</td>
+<td><a href="https://api-docs.deepseek.com/updates/">API 更新日志</a>未确认本窗口新增；历史工具与模型不重复计入。</td>
+</tr>
+<tr class="odd">
+<td>腾讯</td>
+<td><a href="https://cloud.tencent.com/document/product/1823/130675">TokenHub 产品动态</a>及<a href="https://cloud.tencent.com/document/product/1823/130758">公告</a>未确认本窗口重要新增。</td>
+</tr>
+<tr class="even">
+<td>阿里</td>
+<td>有更新：Qwen Code 0.29.8／TS SDK 0.1.49；<a href="https://www.alibabacloud.com/help/en/model-studio/model-depreciation">Model Studio 生命周期</a>未据此推断模型换代。</td>
+</tr>
+<tr class="odd">
+<td>Moonshot/Kimi</td>
+<td>小更新：<a href="https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.0-canary.20261209112601-d22f542">桌面端 canary</a> 12 月 9 日北京时间 19:44；正式 1.7.0 在窗口之后，不冒充早报新增。</td>
+</tr>
+<tr class="even">
+<td>字节/火山引擎</td>
+<td>待核： <a href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-list">方舟模型列表</a>标 12 月 9 日修订；未取得具体差异及上线时点，不将网页更新时间写成模型发布。</td>
+</tr>
+<tr class="odd">
+<td>TypeSafe AI</td>
+<td><a href="https://typesafe.ai/blog">官方博客</a>与<a href="https://docs.typesafe.ai/introduction">文档</a>未确认本窗口新版本或价格调整；Jev 1.14.0 为页面可见的既有发布，实验能力不当作生产承诺。</td>
+</tr>
+<tr class="even">
+<td>Meta</td>
+<td><a href="https://research.meta.ai/blog/muse-ember-1-1">Muse Ember 1.1</a>官方原文标 12 月 8 日，<a href="https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free">Vercel 接入公告</a>同标 12 月 8 日，作为窗口外识别项，不按 12 月 9 日媒体转述日期重计；本窗口未确认新的开放权重。</td>
+</tr>
+<tr class="odd">
+<td>百度</td>
+<td><a href="https://ai.baidu.com/ai-doc/WENXINWORKSHOP/">千帆文档</a>及 <a href="https://github.com/PaddlePaddle/PaddleOCR/releases">PaddleOCR 发布记录</a>未确认本窗口重要新增；未登录核查地域及实名权限。</td>
+</tr>
+</tbody>
+</table>
+<p>“未确认新增”限于所列公开来源，不保证覆盖未公开、灰度或登录可见变动。</p>
+<h2 id="四版本基线与迁移矩阵">四、版本基线与迁移矩阵</h2>
+<table>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>本期可核实基线</th>
+<th>不自动迁移什么</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OpenAI Java / CLI</td>
+<td>Java 5.0.1、Codex CLI 0.175.0</td>
+<td>模型 ID、价格、其他大版本 API</td>
+<td>重打包版本、相同业务请求、旧 CLI 调用点</td>
+</tr>
+<tr class="even">
+<td>Claude Messages / Managed Agents</td>
+<td>Messages 异步工具；托管异步 Beta；CLI 2.1.341</td>
+<td>模型支持、跨平台协议与工具授权</td>
+<td>实查能力标志、只提交一次终态、拒绝不允许的工具</td>
+</tr>
+<tr class="odd">
+<td>Qwen</td>
+<td>CLI 0.29.8、TS SDK 0.1.49；nightly 不计</td>
+<td>扩展授权、轮询预算、模型别名</td>
+<td>并发限流恢复、独立扩展版本、默认追踪关闭</td>
+</tr>
+<tr class="even">
+<td>Gemini 企业产品</td>
+<td>minis 为预览，支持组织管理员选择已公布模型</td>
+<td>Vertex/API model ID、席位资格、数据边界</td>
+<td>两账号验证读权限，复核审计与撤权</td>
+</tr>
+</tbody>
+</table>
+<h2 id="五行动清单与判断">五、行动清单与判断</h2>
+<ul>
+<li>先对 Spring Boot 的正式打包路径做 Java SDK smoke test，不只跑 IDE。</li>
+<li>给慢工具加可观测的 pending 状态和幂等终态，再试异步协议；将管理员权限、新连接器和外部写入独立审批。</li>
+<li>跨工作区使用 Qwen Code 的团队，先验收退避与追踪脱敏；Google Workspace 团队先做纯只读的小范围 minis 实验。</li>
+<li>不因一个客户端补丁批量改模型别名、价格配置、Nacos 生产配置或预览依赖。官方发布能证明功能出现，不能证明你的 Gateway、账户或工作负载已经满足生产要求。</li>
+</ul>
+
+</main></body>
+</html>
