@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 227
+    "verified_full_reports": 228
   },
   "categories": [
     {
@@ -1491,6 +1491,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-11",
+          "title": "AI/Cloud 活动奖励巡检｜2026-12-11",
+          "label": "2026-12-11",
+          "path": "reports/offers/2026-12-11.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-10",
           "title": "AI/Cloud 活动奖励巡检｜2026-12-10",
           "label": "2026-12-10",
@@ -1624,7 +1631,7 @@
           "kind": "full"
         }
       ],
-      "last_run": "2026-12-10"
+      "last_run": "2026-12-11"
     },
     {
       "id": "learning",
