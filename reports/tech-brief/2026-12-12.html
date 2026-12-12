@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>每日科技工作简报｜2026-12-12</title><style>:root{color-scheme:light dark;--edge:#64748b60;--accent:light-dark(#1d4ed8,#93c5fd)}*{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:24px 20px 64px}h1{line-height:1.25}h2{margin-top:2em;line-height:1.36}h3{margin-top:1.8em}a{color:var(--accent)}p{margin:.8em 0}header{border-bottom:1px solid var(--edge);padding-bottom:1em}small,.links{font-size:.88rem}.table,pre{overflow:auto}table{border-collapse:collapse;width:100%;min-width:420px}td,th{border:1px solid var(--edge);padding:.45em .65em;text-align:left;vertical-align:top}pre{border:1px solid var(--edge);padding:1em;border-radius:.4em}</style></head><body><main><header><h1>每日科技工作简报｜2026-12-12</h1><p><small>北京时间 · 归档补发</small></p><p>据当天已生成的文字重建归档，补回可核对的参考入口。非原始 HTML；不含聊天内交互。原巡检时点的渠道、资格、用量和价格不代表当前状态。 单任务成本为指定基准的实测结果，不是 API 单价差异。MiniMax 的发布范围沿用原报告的媒体转述和未核实说明。</p></header><p>星期六 · 北京时间。重点覆盖 12 月 11 日至 12 日早间，补录 12 月 10 日尚未收录的金融科技与语音模型进展。本期主题：长程 Agent、模型访问治理、云端数据迁移与可信金融数据。</p>
+<h2>01. OpenAI 发布 GPT-6.3 Astra，API 开始支持最长 24 小时的持续推理</h2>
+<p><strong>日期：12 月 11 日（美国当地公告）｜优先级：P0</strong> OpenAI 发布新旗舰模型 GPT-6.3 Astra，增强编程、视觉设计、音视频理解与专业任务能力。Responses API 新增持续推理 Beta，使模型可以围绕目标进行多轮工具执行、检查与修正；这意味着开发者可以把部分长程任务交给模型持续处理。</p>
+<div class="table"><table><thead><tr><th scope="col">指标</th><th scope="col">官方公布数据</th></tr></thead><tbody><tr><td>API 模型 ID</td><td><code>gpt-6.3-astra</code></td></tr><tr><td>输入／输出价格，每百万 Token</td><td>$8 / $40</td></tr><tr><td>上下文窗口</td><td>1,050,000 Token</td></tr><tr><td>最大输出</td><td>128,000 Token</td></tr><tr><td>持续推理单轮上限（Beta）</td><td>24 小时</td></tr><tr><td>API 服务速度</td><td>较上一代提升 25%</td></tr><tr><td>Plus、Pro、Business 使用量</td><td>较 GPT-6.2 Astra 增至 3 倍</td></tr></tbody></table></div>
+<p>官方公告引用的 Terminal-Bench 4.1 结果：Astra 67.3%、每任务 $4.40；Claude Fable 5.2 为 65.8%、$49.98；Gemini 4 Neon 为 61.2%、$5.82。</p>
+<p><strong>为什么值得关注：</strong> Agent 架构可以从固定短请求向长任务执行演进，但任务状态、预算、取消、幂等、审计和验收仍是应用层责任。</p>
+<p><strong>行动建议：</strong> 用十个固定代码任务对比上一代与新模型的成功率、总费用和耗时；将长任务设计为异步状态机。测试 Responses API 的音频输入及 <code>video_read</code>，不要假设所有 API 端点均支持这些能力。</p>
+<p><strong>风险：</strong> 评测是特定环境的结果，24 小时是能力上限而非完成保证；持续推理仍为 Beta，实际可用性取决于渠道。</p>
+<p class="links">参考来源：<a href="https://openai.com/index/introducing-gpt-6-3-astra/">[1] openai.com</a> · <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">[2] developers.openai.com</a></p>
+<h2>02. Hugging Face 开源 hf-s3ream，支持 PB 级云到云数据迁移</h2>
+<p><strong>日期：12 月 11 日｜优先级：P0</strong> Hugging Face 发布从 Amazon S3 向 HF Buckets 迁移数据的开源工具。任务由云端并行执行，不经过开发者本地网络，适合 AI 训练数据、模型检查点与大型档案迁移。 12 月 10 日项目方实测：1,017 TiB、1,170 万文件，耗时 5 小时 40 分钟，16 至 64 个并行复制任务，平均约 50 GiB/s、峰值 70 GiB/s。单个复制任务故障后被重新启动，最终完成文件和字节数量核验。</p>
+<p><strong>为什么值得关注：</strong> 大规模文件迁移本质是任务分片、并发调度、故障恢复和数据核验，而不是简单地提高线程数。小文件数量也可能成为吞吐瓶颈。</p>
+<p><strong>行动建议：</strong> 用非敏感测试对象模拟任务分片、失败重试及跳过已有对象；迁移前核算云端计算、S3 出站流量、请求和目标存储四类成本。</p>
+<p><strong>风险：</strong> 实测不能外推至任意桶；规划器基于初始列表，不适合持续覆盖写入的源桶。<code>--skip-existing</code> 依赖同大小文件判断，关键数据仍应独立校验内容。规划任务最长 48 小时，私网限定桶需要在合适网络内运行。</p>
+<p class="links">参考来源：<a href="https://huggingface.co/blog/hf-s3ream">[1] huggingface.co</a></p>
+<h2>03. MiniMax 内部模型 MIM 开始小范围测试，采用分级发布策略</h2>
+<p><strong>日期：12 月 11 日｜优先级：P1｜中国 AI</strong> 据国内媒体转述 MiniMax 公告，MIM 向经过筛选的机构、企业和研究人员开放受控测试。公开的 M4 与内部模型采用不同能力释放策略，内部版本保留部分前沿研究能力并持续完善防护。</p>
+<p><strong>关键事实：</strong> 此次是有限测试，并非公开权重发布或所有用户的 API 上线。价格、具体资格审核条件、模型完整规格尚未核实。</p>
+<p><strong>为什么值得关注：</strong> 模型供应商可能将能力、访问权限和部署方式分别管理。同一模型系列的公开版、研究版、企业版不一定具备相同能力。</p>
+<p><strong>行动建议：</strong> 在模型注册表中维护 provider、model ID、支持能力、授权范围、地区及发布阶段；用能力探测而不是模型名称决定业务路由。</p>
+<p><strong>风险：</strong> 尚未直接取得本次公众号公告全文，国内企业申请页也未能读取；以公开媒体交叉核验为主，不将有限测试解释为全面开放。</p>
+<p class="links">参考来源：<a href="https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model">[1] www.minimax.io</a></p>
+<h2>04. Google 发布两款 Gemini Transcribe 语音转写模型</h2>
+<p><strong>日期：12 月 10 日，近期补录｜优先级：P1</strong> Gemini Transcribe Live 1 面向实时语音 Agent 与低采样率电话音频，Gemini Transcribe 1 面向长录音批量转写。开发者可通过 Gemini API 和 AI Studio 接入。</p>
+<div class="table"><table><thead><tr><th scope="col">指标</th><th scope="col">Live 1</th><th scope="col">Transcribe 1</th></tr></thead><tbody><tr><td>支持语言</td><td>88 种</td><td>93 种</td></tr><tr><td>自定义词汇</td><td>最多 1,000 项</td><td>最多 1,000 项</td></tr><tr><td>Artificial Analysis WER</td><td>2.6%（流式）</td><td>2.2%（非流式）</td></tr><tr><td>重点场景</td><td>8 kHz 电话、实时交互</td><td>最长 8 小时录音、词级时间戳</td></tr></tbody></table></div>
+<p>批量版对不足 15 分钟的录音支持最多 8 位说话人区分，厂商称较 Gemini 3.5 Transcribe 的批处理速度提升约 30%。</p>
+<p><strong>为什么值得关注：</strong> 语音识别、业务推理和语音合成可以独立选型。对于客服、会议记录、字幕生成和 AI 内容生产，专用转写模型有助于降低返工。</p>
+<p><strong>行动建议：</strong> 录制十段含中英文、专有名词、数字及背景噪声的授权音频，比较字词错误率、首段延迟、最终字幕偏差与成本。</p>
+<p><strong>风险：</strong> 不同评测集的 WER 不可直接比较；8 位说话人支持有时长条件。本期未核实具体 API 定价。</p>
+<p class="links">参考来源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">[1] blog.google</a> · <a href="https://deepmind.google/models/model-cards/gemini-transcribe-1/">[2] deepmind.google</a></p>
+<h2>05. Databricks 发布 Genie for Financial Services，用业务语义约束金融 Agent</h2>
+<p><strong>日期：12 月 10 日，近期补录｜优先级：P0</strong> Databricks 将金融行业本体、业务指标定义、受治理的数据和评测问题组合成 Context Engine。机构可以将标准定义映射到自己的数据，再验证 Agent 回答是否符合内部口径，结果可追溯至 Unity Catalog 中的源数据。</p>
+<p><strong>关键事实：</strong> 首批五个 Context Engine 覆盖信用风险、财务与资金管理、KYC/AML、保险承保及投资研究；提供十家金融数据伙伴的授权数据接入能力。产品已在 Marketplace 提供，其他行业版本计划于 2027 年 1 月推出。</p>
+<p><strong>为什么值得关注：</strong> 两家银行即使使用同一个指标名称，也可能采用不同计算口径。金融 Agent 的关键不只是 RAG，还需要业务语义层、数据血缘、权限、可复现评测及审批。</p>
+<p><strong>行动建议：</strong> 用合成交易数据实现一个可审计的支付风控查询 Agent，定义交易成功率、退款率和风险告警口径，建立十个带标准答案的 SQL/业务问题，验证结果与原始数据一致。</p>
+<p><strong>风险：</strong> 行业模板不能替代机构自己的合规规则和领域专家审核；可追溯不等于所有生成结果正确。</p>
+<p><strong>今日优先实践（45 分钟）：</strong> 用 25 分钟设计长程 Agent 的任务状态机，再用 20 分钟建立金融指标定义与可验证答案的映射。重点积累可迁移的工程能力，而不是仅追逐模型版本。</p>
+<p class="links">参考来源：<a href="https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services">[1] www.databricks.com</a></p></main></body></html>

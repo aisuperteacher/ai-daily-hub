@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 235
+    "verified_full_reports": 238
   },
   "categories": [
     {
@@ -530,6 +530,13 @@
       "description": "跟踪 AI 编码工具官方版本、模型配置、CLI、Windows/PowerShell、MCP、Skills、Hooks 与 Breaking Changes。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-12",
+          "title": "AI Coding 工具日报｜2026-12-12",
+          "label": "2026-12-12 · Codex 0.177 / Claude Code / Grok Build",
+          "path": "reports/ai-coding/2026-12-12.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-11",
           "title": "AI Dev Tools Daily Brief｜2026 年 12 月 11 日",
@@ -1353,6 +1360,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-12",
+          "title": "每日科技工作简报｜2026-12-12",
+          "label": "2026-12-12 · GPT-6.3 Astra / 数据迁移 / 金融 Agent",
+          "path": "reports/tech-brief/2026-12-12.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-11",
           "title": "每日科技工作简报｜2026 年 12 月 11 日",
           "label": "2026-12-11",
@@ -1539,6 +1553,13 @@
       "description": "跟踪官方 AI、开发工具、云服务、GitHub 学生权益和其他公开优惠活动的资格、期限与风险。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-12",
+          "title": "AI/Cloud 活动奖励巡检｜2026-12-12",
+          "label": "2026-12-12 · 无重要当日新增 · 历史权益补录",
+          "path": "reports/offers/2026-12-12.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-11",
           "title": "AI/Cloud 活动奖励巡检｜2026-12-11",

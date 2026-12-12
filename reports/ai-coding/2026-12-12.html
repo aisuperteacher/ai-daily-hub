@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Coding 工具日报｜2026-12-12</title><style>:root{color-scheme:light dark;--edge:#64748b60;--accent:light-dark(#1d4ed8,#93c5fd)}*{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:24px 20px 64px}h1{line-height:1.25}h2{margin-top:2em;line-height:1.36}h3{margin-top:1.8em}a{color:var(--accent)}p{margin:.8em 0}header{border-bottom:1px solid var(--edge);padding-bottom:1em}small,.links{font-size:.88rem}.table,pre{overflow:auto}table{border-collapse:collapse;width:100%;min-width:420px}td,th{border:1px solid var(--edge);padding:.45em .65em;text-align:left;vertical-align:top}pre{border:1px solid var(--edge);padding:1em;border-radius:.4em}</style></head><body><main><header><h1>AI Coding 工具日报｜2026-12-12</h1><p><small>北京时间 · 归档补发</small></p><p>据当天已生成的文字重建归档，补回可核对的参考入口。非原始 HTML；不含聊天内交互。原巡检时点的渠道、资格、用量和价格不代表当前状态。</p></header><p>今日重点：Codex 0.177 系列、Claude Code 2.1.345/346、Grok Build Desktop 3.34，以及 Gemini CLI nightly 安全预警。</p>
+<h2>01. Codex 0.177.0–0.177.3：默认模型切换及 Hooks、沙箱修复</h2>
+<p><strong>High｜利好与兼容风险｜12 月 11 日 UTC，0.177.3 对应北京时间 12 月 12 日早间。</strong> 0.177.0 增加通过托管网关导出 OpenTelemetry、云端插件搜索，项目指令加载允许最多 5 分钟；修复自动压缩时用户引导消息丢失、Hook 控制的参数进入模型元数据以及恢复 worker 后工作区元数据沙箱保护问题。0.177.1 发布页未列单独变更摘要。0.177.3 将内置目录默认模型切换为 GPT-6.3 Astra，并支持 Bedrock、Vertex AI；在不支持的渠道隐藏 Persistent reasoning，Vertex AI 也隐藏 Fast 模式。</p>
+<p><strong>场景影响：</strong> 固定模型的 CI、第三方网关、长上下文、Hooks 及恢复 worker 需要回归。CLI 默认目录变化不意味着用户显式配置一定被覆盖。npm 页面本次仍显示 0.177.1，GitHub Latest 已显示 0.177.3，两渠道尚不一致。</p>
+<p><strong>行动：Test before upgrading / Change config。</strong> 检查安装渠道、显式模型及网关能力，验证 Hook、压缩后引导消息和沙箱边界。</p>
+<pre><code>Get-Command codex -All
+codex --version
+npm view @openai/codex dist-tags --json
+npm view @openai/codex@0.177.3 version</code></pre>
+<p><strong>Breaking-risk：中至高。</strong> 默认模型和 Provider 功能差异最值得检查。无升级需求、固定模型且不依赖上述集成的用户可暂缓。</p>
+<p class="links">参考来源：<a href="https://github.com/openai/codex/releases/tag/rust-v0.177.0">[1] github.com</a> · <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.3">[2] github.com</a> · <a href="https://www.npmjs.com/package/@openai/codex">[3] www.npmjs.com</a></p>
+<h2>02. Claude Code 2.1.345/346：工作流恢复、AGENTS.md、MCP 和 Windows 兼容</h2>
+<p><strong>High｜稳定性利好与治理风险｜12 月 10—11 日 UTC。</strong> 2.1.345 支持在 <code>/workflows</code> 中按 <code>p</code> 恢复失败或停止的工作流，已完成 Agent 不再重跑；Hooks 增加模型和上下文窗口字段，企业配置可限制沙箱排除命令；修复休眠唤醒后的本地 MCP 超时、网关会话恢复模型 ID 漂移等问题。 2.1.346 修复删除后台会话时误删另一会话正在使用且含未提交变更的 Worktree；修复 <code>/cd</code> 后 AGENTS.md 加载、子目录 InstructionsLoaded Hook 触发、同名 Skill 与内置命令冲突、MCP 工具列表刷新及网关模型名称导致的缓存丢失。Windows 修复 CRLF 搜索、PowerShell 5.1 管道首命令丢失、终端与 VS Code 的 MCP 配置可见性差异。另新增默认关闭的 <code>OTEL_LOG_SYSTEM_PROMPTS</code>，失败轮次的追踪状态改为 error。</p>
+<p><strong>场景影响：</strong> 多 Agent 与 Worktree 用户优先关注数据安全；第三方网关关注模型 ID 和缓存；Skills/Hooks 开发者验证事件和命令优先级；Windows 原生用户验证 MCP 与 CRLF，PowerShell 5.1 专属修复不应直接外推到 PowerShell 7。开启系统提示词遥测可能扩大敏感信息暴露范围。</p>
+<p><strong>行动：Test before upgrading。</strong> 备份工作区，使用测试仓库验证恢复工作流、嵌套指令加载、跨终端 MCP、遥测字段和告警。GitHub Latest 为 2.1.346，但 npm 主包与 Windows x64 快照仍显示 latest 2.1.341、next 2.1.345、stable 2.1.332；macOS 包 next 已出现 2.1.346。按实际安装渠道检查后再升级。</p>
+<pre><code>Get-Command claude -All
+claude --version
+npm view @anthropic-ai/claude-code dist-tags --json
+claude mcp list
+git worktree list</code></pre>
+<p><strong>Breaking-risk：中至高。</strong> 特别关注 Hooks 事件消费端、遥测告警和企业策略。不使用相关功能且当前稳定的用户可等待正式渠道同步。</p>
+<p class="links">参考来源：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">[1] github.com</a> · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">[2] github.com</a> · <a href="https://www.npmjs.com/package/@anthropic-ai/claude-code">[3] www.npmjs.com</a></p>
+<h2>03. Grok Build Desktop 3.34：Worktree 携带未提交文件、MCP 身份隔离与代理兼容</h2>
+<p><strong>High｜安全利好与行为变化｜12 月 10 日，近期补录。</strong> 新 Worktree Agent 在当前分支启动时会携带未提交及未跟踪文件。MCP Hooks 增加调用 ID 和服务器名称，本地 MCP 不再收到 Grok Build 登录身份；企业代理可复用应用代理设置并支持 Kerberos 或用户名密码认证。新版还改善远程 SSH 恢复及团队 Marketplace 插件授权。新应用默认启用 Auto-Publish，需检查发布策略。</p>
+<p><strong>场景影响：</strong> 并行开发时不能再默认新 Worktree 是纯净副本；自定义 MCP 应使用独立认证；企业网络需验证代理行为。Auto-Publish 与代码提交是不同的外部副作用。</p>
+<p><strong>行动：Test before upgrading / Change config。</strong> 在无敏感文件的测试仓库创建 Worktree，检查变更继承；检查 MCP 认证和 Hook 事件；需要人工发布审批时核查并关闭不适用的自动发布选项。</p>
+<pre><code>git status --short
+git worktree list
+Get-Command grok,cursor-agent -All -ErrorAction SilentlyContinue</code></pre>
+<p><strong>Breaking-risk：中至高。</strong> 主要涉及工作区隔离、MCP 身份及发布行为。仅使用终端 CLI 的用户可忽略 Desktop 专属变化。</p>
+<p class="links">参考来源：<a href="https://grok.com/product/build/changelog">[1] grok.com</a></p>
+<h2>04. Gemini CLI 12 月 11 日 nightly：Git 策略与错误报告隔离</h2>
+<p><strong>Medium｜安全利好，预发行风险｜12 月 11 日。</strong> 版本 <code>v0.75.0-nightly.20261211.g3b93d2ada</code> 将错误报告移出共享临时目录，修复 POSIX 路径中反斜杠被错误归一化，并强化包装 Git 命令的策略检查。官方稳定版文档仍指向 0.73.0，这不是稳定版升级公告。</p>
+<p><strong>场景影响：</strong> 依赖共享临时目录收集错误报告的自动化、Git 命令权限测试及 Linux/WSL 路径处理需要关注。不能据此断言 Windows 路径行为已经改变。</p>
+<p><strong>行动：Avoid nightly for production。</strong> 稳定发布后测试 Git 权限、错误报告路径与自动化采集。</p>
+<pre><code>gemini --version
+npm view @google/gemini-cli dist-tags --json</code></pre>
+<p><strong>Breaking-risk：中。</strong> 普通稳定版用户可暂时忽略预发行迁移。</p>
+<p class="links">参考来源：<a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261211.g3b93d2ada">[1] github.com</a> · <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0">[2] github.com</a></p>
+<h2>05. 其余工具巡检及发布渠道核验</h2>
+<div class="table"><table><thead><tr><th scope="col">工具</th><th scope="col">当前核验结果</th><th scope="col">建议</th></tr></thead><tbody><tr><td>Pi</td><td>GitHub 与 npm latest 均已确认 1.9.1，昨日版本已报道；仓库 PR 活动不代表新发布</td><td>No action</td></tr><tr><td>OpenCode</td><td>GitHub Latest 与官方 Changelog 均为 2.5.1，昨日已报道</td><td>No action</td></tr><tr><td>Cursor</td><td>独立 Changelog 最近重要项目仍为 12 月 7 日共享 Agent 更新；统一 Grok Build Desktop 更新见上文</td><td>No action（独立渠道）</td></tr><tr><td>Grok Build CLI</td><td>专项终端日志仍显示 2.0.13；Desktop 已到 3.34</td><td>No action（CLI）</td></tr></tbody></table></div>
+<p>本期未实际运行上述新版本，未完整核实 Grok API 独立渠道或全部预发行分支。未发现其他经核实、需要单独报告的 Skills Schema 变化。</p>
+<p><strong>今日优先实践（40 分钟）：</strong> 先用 20 分钟检查 Codex 模型与网关兼容，再用 20 分钟验证 Claude Code 的 Worktree、AGENTS.md 和 MCP。不要一次性升级全部工具。</p>
+<p class="links">参考来源：<a href="https://github.com/earendil-works/pi/releases">[1] github.com</a> · <a href="https://opencode.ai/changelog">[2] opencode.ai</a> · <a href="https://cursor.com/changelog">[3] cursor.com</a> · <a href="https://grok.com/product/build/changelog">[4] grok.com</a></p></main></body></html>
