@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球 AI 大模型与 Agent 技术官方日报｜2026-12-12</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f3e9;color:#14283a;font:16px/1.85 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(15px,4vw,40px)}h1{font-size:clamp(26px,5vw,40px);line-height:1.3;padding:20px;border:2px solid #14283a;background:#ffe58a;box-shadow:5px 5px #315775}h2{font-size:25px;border-bottom:3px solid #315775;padding-bottom:8px;margin-top:36px}h3{font-size:20px;background:#dce8f4;padding:12px;border-left:5px solid #315775;margin-top:30px}p{overflow-wrap:anywhere}a{color:#164e91;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:9px}nav a{padding:6px 9px;background:white;border:1px solid #b0c2d2}pre{background:#14283a;color:#fff;overflow:auto;padding:14px;font-size:13px}table{border-collapse:collapse;width:100%;min-width:520px;background:white;font-size:14px}th,td{border:1px solid #b4c5d5;padding:9px;vertical-align:top;text-align:left}th{background:#dce8f4}.scroll{overflow:auto}.check{list-style:none;padding-left:0}.check li{padding:6px 0}footer{border-top:1px solid #999;padding-top:15px;margin-top:30px;color:#52606d}</style></head><body><main><nav><a href="#s6">一、今日必看摘要</a><a href="#s16">二、入选更新七维分析</a><a href="#s270">三、13家厂商官方巡检状态</a><a href="#s290">四、正式版本及 Model ID 基线</a><a href="#s311">五、兼容性、迁移与成本矩阵</a><a href="#s327">六、工程行动 Checklist</a><a href="#s339">七、综合判断</a></nav><h1 id="s0">全球 AI 大模型与 Agent 技术官方日报</h1>
+<p>2026 年 12 月 12 日｜星期六｜北京时间</p>
+<p>覆盖 12 月 11 日早间至 12 月 12 日早间，并补录 12 月 10 日遗漏事项。已回读仓库：12 月 10 日补刊、11 日报告均存在，12 日尚未归档。厂商日期使用原始发布页面日期，不把不同网站的日期或时区强行等同。</p>
+<h2 id="s6">一、今日必看摘要</h2>
+<div class="scroll"><table><thead><tr><th>更新</th><th>工程价值</th></tr></thead><tbody><tr><td>OpenAI GPT-6.3 Astra</td><td>原生音频、视频工具、最长24小时的持续推理 Beta；Java/Python SDK 同步更新</td></tr><tr><td>Google Gemini 4 缓存计费改革</td><td>2027-01-12 起默认缓存写入收费，必须按工作负载调整缓存策略</td></tr><tr><td>Anthropic Claude Code 2.1.345/346</td><td>工作流恢复、组织 effort 上限、Windows CRLF、遥测及权限治理</td></tr></tbody></table></div>
+<p>另外，Google 新一代转写模型、Omni 自动重路由、Codex 0.177.1、Qwen Code 0.29.9、Kimi Code 2.10.0 和 DeepSeek Harness Alpha 均值得关注。</p>
+<h2 id="s16">二、入选更新七维分析</h2>
+<h3 id="s18">01 OpenAI｜GPT-6.3 Astra、Persistent Reasoning 与多模态</h3>
+<p><strong>① 官方事实。</strong> 12 月 11 日发布，API Model ID 为 gpt-6.3-astra，可用于 Responses 与 Chat Completions。原生音频和 video_read 工具属于 Responses 能力；Persistent Reasoning 为 Beta。ChatGPT/Codex 正在向符合条件的付费用户推出，API 与云渠道资格分别核验。官方新增医疗配置 gpt-6.3-astra-healthcare、gpt-6.1-terra-healthcare、gpt-6-luna-healthcare，仅面向符合条件的客户。<a href="https://openai.com/index/introducing-gpt-6-3-astra/">发布公告</a> · <a href="https://developers.openai.com/api/docs/changelog">API 日志</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">模型卡</a>。</p>
+<p><strong>② 机制。</strong> 固定 reasoning effort 支持 low、medium、high、xhigh、max；持续推理模式不同时设置 effort，借助 clock 工具反复验证方案，最长每轮24小时，排队也计入期限。video_read 可自主选择视频片段、帧率并复查声音；可以使用 Files API 托管文件，也可由应用实现客户端视频读取。音频原生输入不等于实时语音输出。</p>
+<div class="scroll"><table><thead><tr><th>规格</th><th>GPT-6.3 Astra</th></tr></thead><tbody><tr><td>Context</td><td>1,050,000 Token</td></tr><tr><td>最大输入 / 输出</td><td>922,000 / 128,000 Token</td></tr><tr><td>输入 / 输出模态</td><td>文本、图像、音频输入；文本输出</td></tr><tr><td>工具</td><td>Function calling、MCP、Skills、Hosted Shell、搜索、video_read 等</td></tr><tr><td>服务档位</td><td>Standard、Fast、Batch；不支持 Ultrafast</td></tr><tr><td>推理模式</td><td>固定 effort 或 Persistent Beta；不支持 Pro mode</td></tr></tbody></table></div>
+<p><strong>③ 价值。</strong> 对复杂编码、迁移、研究和视听资料理解有直接价值。官方宣称 Terminal-Bench 4.1 的成绩超过 Gemini 4 Neon、Claude Fable 5.2，且相对 Fable 单任务成本更低；这是厂商评测，不是独立复现或通用生产 P95。持续推理可能消耗更多 Token，24小时是上限而非成功保证。</p>
+<p><strong>④ 场景。</strong> 跨仓库重构、复杂测试、约束优化、长文档与视频分析。对即时客服不宜默认开启持续推理。</p>
+<p><strong>⑤ 工程落地。</strong> Gateway 区分业务 taskId、Response ID、截止时间、Token 预算、工具 ACL、Checkpoint 和业务回执。Java/Spring Boot 可做控制面，其他语言做 Worker。Nacos 管非敏感策略；长任务状态和费用账本独立持久化。客户素材需授权；后台模式涉及临时存储，不默认认定符合 ZDR，模型为托管 API，未核实开放权重许可。</p>
+<p><strong>⑥ 接入与迁移。</strong> 官方模型卡 Standard 文本费用如下，美元/百万 Token，阈值以上费率作用于整个请求。</p>
+<div class="scroll"><table><thead><tr><th>计费项</th><th>短上下文</th><th>输入超过272,000 Token</th></tr></thead><tbody><tr><td>输入</td><td>8</td><td>16</td></tr><tr><td>缓存命中输入</td><td>0.40</td><td>0.80</td></tr><tr><td>输出</td><td>40</td><td>60</td></tr><tr><td>缓存写入30分钟</td><td>10</td><td>20</td></tr><tr><td>缓存写入12小时</td><td>20</td><td>40</td></tr></tbody></table></div>
+<p>Batch 为同口径 Standard 的一半，Fast 为两倍。基础短上下文单价与6.2 Astra相同。音视频、工具与后台任务实际费用按相应计费规则另核，不将模型文本单价外推为媒体单价。<a href="https://developers.openai.com/api/docs/pricing">定价</a>。</p>
+<p>持续推理协议片段如下，可能产生费用；不要用生产凭据直接试跑24小时任务。</p>
+<pre><code>{
+  "model": "gpt-6.3-astra",
+  "background": true,
+  "input": "Review this synthetic test plan and verify its constraints.",
+  "tools": [{"type": "clock"}],
+  "reasoning": {
+    "experimental": {"persistent": {"deadline": "24h"}}
+  }
+}</code></pre>
+<p>使用 Bearer API Key 调用 POST /v1/responses，保存返回 ID，查询原任务而非盲目重发。先用固定 high 完成小型基线，再在有预算及取消机制的测试项目比较 Persistent。验收终态、取消、重复通知、实际费用和任务正确率。官方提供 Java/Python/JS/Go 等示例；<a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">持续推理指南</a> · <a href="https://developers.openai.com/api/docs/guides/tools-video-understanding">视频理解</a>。</p>
+<p>从6.2迁移时删除 reasoning.mode=pro；Responses 将 ultrafast 改为 fast 或省略；Agents 已保存 Agent 须同时更新 model 和 service_tier=fast/auto，现有 Session 须在 agent 内同时更新 model 与 service_tier=fast/null。保存 Agent 的变更只影响新 Session。第三方 Base URL 不能假定支持新增 Schema。<a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra">迁移指南</a>。</p>
+<p><strong>⑦ 优先级：必看。</strong> 先升级兼容层和评测，再开放长任务，不能把24小时推理设成所有请求的默认值。</p>
+<h3 id="s71">02 Google｜Gemini 4 Prompt Cache 计费变更</h3>
+<p><strong>① 官方事实。</strong> 12月11日公告，2027年1月12日生效，针对 Gemini API 全部 Gemini 4 模型；不是今天已开始收费。<a href="https://aistudio.google.com/docs/changelog">发布日志</a> · <a href="https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes">缓存指南</a>。</p>
+<p><strong>② 机制。</strong> 新缓存写入默认按服务档基础输入费率1.25倍计费，缓存读取仍为0.05倍，默认至少5分钟有效。Gemini 3及以前不变，Batch 暂不纳入。禁用新写入后仍可命中已有缓存。</p>
+<p><strong>③ 价值。</strong> 稳定前缀重复使用的 Agent 可以获得更可预测的缓存收益，但一次性长文档可能多付25%的可缓存输入费用。假设同样长度前缀写入一次、读取一次，费用为1.25+0.05=1.30个普通输入单位，对比两次普通输入2.00，节约35%；仅写不读则增加25%。这只是理论计费示例，不是实际账单保证。</p>
+<p><strong>④ 场景。</strong> RAG、Coding Agent、多轮会话、共享工具 Schema 与一次性批量文档处理。</p>
+<p><strong>⑤ 工程落地。</strong> 根据前缀复用率、请求间隔、租户、服务档位和数据敏感度选择缓存写入。分别记录普通输入、缓存写入、命中读取及输出；不要为提高命中率跨租户共享数据。Google 文档明确获批 ZDR 的项目仍使用内存缓存，store=false 不自动禁用缓存。</p>
+<p><strong>⑥ 实践。</strong> Interactions API 可提前发送以下配置，1月12日生效；该字段不会从 previous_interaction_id 自动继承，需逐轮传递。</p>
+<pre><code>{
+  "model": "gemini-4-neon",
+  "input": "Summarize a unique test document.",
+  "cache_control": {"mode": "off"}
+}</code></pre>
+<p>以固定前缀和唯一前缀各构造10个测试请求，检查 usage 中的缓存信息、实际账单、P95、ZDR 条款及不同服务档位。SDK 具体最低版本待核；本项不改变模型 Context 或 Thinking。REST 认证仍用 x-goog-api-key，第三方代理需验证是否透传 cache_control。</p>
+<p><strong>⑦ 优先级：必看。</strong> 1月12日前完成缓存策略与费用配置回归。</p>
+<h3 id="s97">03 Anthropic｜Claude Code 2.1.345/2.1.346 与 Agent SDK TS 0.3.346</h3>
+<p><strong>① 官方事实。</strong> 2.1.345 官方页面为12月10日，2.1.346 与 TS SDK 0.3.346 为12月11日相关发布，前者属于历史补录。<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">CLI 2.1.345</a> · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">CLI 2.1.346</a> · <a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.346">TS SDK</a>。</p>
+<p><strong>② 机制。</strong> /workflows 中按 p 可续跑停止或失败的工作流，已完成 Agent 不重跑；组织 effort 上限在 auto/未设置等情况得到修复；Windows CRLF 搜索、MCP 工具变更通知、Compaction 后交互及用户编辑保护得到改善。新增 OTEL_LOG_SYSTEM_PROMPTS（默认关闭），失败 Turn 的 Span 状态改为 error。TS SDK 的流输入拒绝控制消息并抛 TypeError，sandbox 配置、分叉 Skill 的失败状态及恢复行为有变化。</p>
+<p><strong>③ 价值。</strong> 减少工作流重复执行和权限失配，改善 Windows 与企业观测；没有独立可靠性或性能测试。已完成 Agent 不重跑不等于外部业务恰好执行一次。</p>
+<p><strong>④ 场景。</strong> 企业 Claude Code Gateway、长程 Coding Agent、Windows/PowerShell、MCP/Skills/Plugins 与嵌入式 SDK。</p>
+<p><strong>⑤ 工程落地。</strong> 独立保存工作流子任务状态及幂等回执；审计实际模型 effort。OTel Span 不能默认记录系统提示词或敏感工具参数；仪表盘需适应 error 状态语义。SDK 控制消息与普通用户输入使用不同通道。</p>
+<p><strong>⑥ 实践。</strong></p>
+<pre><code>claude --version
+npm install @anthropic-ai/claude-agent-sdk@0.3.346
+npm ls @anthropic-ai/claude-agent-sdk</code></pre>
+<p>使用原渠道升级 CLI。在隔离仓库测试两个子 Agent：完成A、停止B、恢复工作流，检查A不重跑。再测试 CRLF、MCP tools/list_changed、组织 effort 限制、压缩后恢复、流输入 TypeError 和遥测脱敏。macOS sandbox 新配置不外推为 Windows 能力。Fast 模式可能消耗订阅用量 Credits；具体账号额度、底层模型 Context、单价和许可不因 CLI 版本自动变化。</p>
+<p><strong>⑦ 优先级：必看。</strong> 企业工作流与 SDK 集成应先回归恢复和权限契约。</p>
+<h3 id="s121">04 Google｜Gemini Transcribe 1 / Transcribe Live 1</h3>
+<p><strong>① 官方事实。</strong> 12月10日发布，前刊漏报，本期补录。正式发布日志列出 gemini-transcribe-1 与 gemini-transcribe-live-1，分别建议替代 gemini-3.5-transcribe 与 gemini-3.5-transcribe-live。<a href="https://aistudio.google.com/docs/changelog">日志</a> · <a href="https://aistudio.google.com/docs/transcribe">离线转写指南</a> · <a href="https://aistudio.google.com/docs/live-api/live-transcribe">实时转写指南</a>。</p>
+<p><strong>② 机制。</strong> 离线模型支持最长8小时音频、93种语言、单词级时间戳、最多8人说话人分离（公告注明最多15分钟）、1000词自定义词表；实时模型使用 WebSocket 传输8/16kHz PCM、支持88种语言与最长10分钟会话内多轮语音编辑。Smart 模式的 source_text 是编辑基础，不能当作原始逐字稿。</p>
+<p><strong>③ 价值。</strong> 官方称离线新模型价格降低37%，实时在电话和噪声场景精度提高、轮次延迟下降。前者可用官方单价核对，后者没有独立 WER/P95 证据。</p>
+<p><strong>④ 场景。</strong> 会议纪要、客服质检、视频字幕、电话助手和音频 RAG。</p>
+<p><strong>⑤ 工程落地。</strong> 分开存储原始转写、说话人标签、编辑后的文本和授权记录。长录音使用异步任务，实时流区分 interim 与 final，避免重复持久化。说话人分离不等于真实身份验证。</p>
+<p><strong>⑥ 价格与实践。</strong> 官方付费层价格，美元/百万 Token：</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th>音频输入</th><th>文本输出</th><th>每分钟参考</th></tr></thead><tbody><tr><td>Transcribe 1</td><td>1.25</td><td>7.50</td><td>0.0032</td></tr><tr><td>Transcribe Live 1</td><td>2.50</td><td>15.00</td><td>0.0064</td></tr></tbody></table></div>
+<p>按官方参考，1小时约0.19美元或0.38美元，实际用量不同。两者价格页列有免费层，但免费层的数据使用规则与付费层不同。<a href="https://aistudio.google.com/docs/pricing#gemini-transcribe-1">价格</a>。完整模型卡访问失败，Context、Thinking、最低 SDK 版本、账户地区及许可待核。</p>
+<p>官方指南的 Python 接入方式（只使用已授权录音）：</p>
+<pre><code>from google import genai
+client = genai.Client(http_options={"api_version": "v1beta"})
+audio = client.files.upload(file="test.mp3")
+r = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[{"type": "audio", "uri": audio.uri,
+            "mime_type": audio.mime_type}]
+)
+print(r.output_text)</code></pre>
+<p>录制30秒包含数字、术语、停顿的测试语音；按指南测试逐字转写与 Smart 模式、说话人标签、实时中间与最终事件、断线及实际费用。长音频可用 background=True，保存 interaction ID 轮询。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 有字幕、音频内容或客服业务时优先测试。</p>
+<h3 id="s160">05 Google｜Gemini Omni 1.1 Flash 退役</h3>
+<p><strong>① 官方事实。</strong> 12月10日起 gemini-omni-1.1-flash 自动路由到 gemini-omni-1.2-flash，并按后者费率计费；前者不能再在 AI Studio 选择。历史补录。<a href="https://aistudio.google.com/docs/changelog">日志</a> · <a href="https://aistudio.google.com/docs/deprecations">退役表</a>。</p>
+<p><strong>② 机制。</strong> 原请求可能继续成功，但服务端实际执行模型发生变化。</p>
+<p><strong>③ 价值。</strong> 避免突然停服的同时引入输出、成本和行为静默变化风险。</p>
+<p><strong>④ 场景。</strong> 使用 Omni 多模态生成的 Gateway 和内容生产系统。</p>
+<p><strong>⑤ 工程落地。</strong> 模型注册表记录 requestedModel、实际模型/路由规则、计费版本及生效日期，避免旧别名被当作固定快照。</p>
+<p><strong>⑥ 实践。</strong></p>
+<pre><code>git grep -n "gemini-omni-1.1-flash"</code></pre>
+<p>同时检查 Nacos、数据库与第三方 Base URL；显式迁移，回归同一授权素材的输出格式、质量、工具契约、延迟和账单。新模型完整费率、Context、Thinking、许可和地区权限本轮未确认，不猜测价格。</p>
+<p><strong>⑦ 优先级：必看（旧型号使用者）。</strong> 已生效，应立即检查。</p>
+<h3 id="s182">06 OpenAI｜Java SDK 5.1.0、Python 3.67.0、Codex 0.177.1</h3>
+<p><strong>① 官方事实。</strong> Java 5.1.0 与 Python 3.67.0 于12月11日发布，增加6.3 Astra、视频读取、持续推理、clock、音频输入等类型。Codex 0.177.0 和0.177.1同日发布，后者为所查稳定版。<a href="https://github.com/openai/openai-java/releases/tag/v5.1.0">Java</a> · <a href="https://github.com/openai/openai-python/releases/tag/v3.67.0">Python</a> · <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.0">Codex 0.177.0</a> · <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.1">0.177.1</a>。</p>
+<p><strong>② 机制。</strong> Java 修复异步上传取消时 HTTP 请求未取消；Python 增加组织/项目文本水印配置。Codex 0.177.0 支持通过受管 Gateway 导出 OTel、云端插件搜索、压缩期间转向消息保留、恢复 Worker 时维持沙箱保护等；0.177.1 发布页未展开具体差异。</p>
+<p><strong>③ 价值。</strong> 让企业应用可用强类型接入新 API，并改善取消传播和追踪。客户端版本升级不等于模型效果提高。</p>
+<p><strong>④ 场景。</strong> Java/Spring Boot AI Gateway、异步文件上传、CI Coding Agent、第三方 Provider。</p>
+<p><strong>⑤ 工程落地。</strong> 隔离 SDK DTO、锁 BOM 和版本，区分 SDK 取消与业务取消，OTel 统一关联任务但避免泄露密钥及 Hook 参数。</p>
+<p><strong>⑥ 实践。</strong></p>
+<pre><code>mvn dependency:tree "-Dincludes=com.openai:*"
+mvn clean verify
+codex --version</code></pre>
+<p>已完成 v5 迁移的 Java 分支测试5.1.0；Python 锁3.67.0；CLI 使用原安装渠道升级0.177.1。回归新增 Schema、取消上传、流式事件、未知字段、压缩期间用户指令及沙箱恢复。旧 v4 仍需单独处理破坏性升级。Node 当前所查7.72.0为12月9日版，不声称与本轮新 API 完全对齐。模型价格及上下文见第01项。</p>
+<p><strong>⑦ 优先级：必看（相关开发团队）。</strong></p>
+<h3 id="s206">07 阿里巴巴｜Qwen Code 0.29.9 / TS SDK 0.1.50</h3>
+<p><strong>① 官方事实。</strong> CLI、Desktop、TS SDK 于12月10日发布，0.1.50捆绑 CLI 0.29.9；前刊漏报。<a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9">CLI</a> · <a href="https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.50">SDK</a>。</p>
+<p><strong>② 机制。</strong> 工作区可在 .qwen/extensions.json 声明精确扩展及启用状态；Command、HTTP、Prompt Hooks 支持 if 权限规则匹配工具调用；Web Shell 切换会话取消事件流并停止失效重连者；磁盘空间每30秒检查；Session 增加服务端 recencyAt 排序能力，不改变 updatedAt 语义。</p>
+<p><strong>③ 价值。</strong> 插件配置可以版本化、Hook 检查范围更精确、降低流连接泄漏风险。没有独立吞吐或 P95 数据。</p>
+<p><strong>④ 场景。</strong> 多项目 Agent、企业扩展治理、远程 Web Shell 和 Session 管理。</p>
+<p><strong>⑤ 工程落地。</strong> 扩展声明纳入 Git 与审批；Hook 匹配不替代服务端 ACL；关闭流不等于取消业务任务；recencyAt 与内容更新时间分开建模。</p>
+<p><strong>⑥ 实践。</strong> 用 qwen --version 确认版本，在两个测试 Workspace 中同步不同扩展配置，测试匹配与不匹配的 Hook、切换 Session 后连接数、低磁盘告警及排序。具体扩展 JSON 与 if Schema 按官方 Release/文档实现，不猜测字段；底层模型价格、Context、Thinking、许可和区域无已核实新变化。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 企业插件和分布式 Harness 团队优先回归。</p>
+<h3 id="s222">08 Anthropic｜企业成本标签、Batch 遥测与 Java SDK 3.21.0</h3>
+<p><strong>① 官方事实。</strong> 12月10日平台日志新增项目成本标签管理 Admin API Beta 与 Message Batch Span；同日 Java SDK 3.21.0 增加 MCP 名称错误码、自动提高支出限额的审批报告，并弃用3个遥测健康字段。<a href="https://platform.claude.com/docs/en/release-notes/overview">平台日志</a> · <a href="https://github.com/anthropics/anthropic-sdk-java/releases/tag/v3.21.0">Java SDK</a>。</p>
+<p><strong>② 机制。</strong> 项目标签可以归类 Claude Enterprise 用量及费用；批处理实际运行时产生 anthropic.messages.create Span，Full content 模式会包含请求及回复。创建 Batch 时 traceparent 的采样标志关闭可关闭该批 Span。</p>
+<p><strong>③ 价值。</strong> 便于 FinOps 分摊成本及追踪离线任务，代价是大量 Span 和潜在敏感数据暴露。</p>
+<p><strong>④ 场景。</strong> 企业多项目成本归集、Batch 评测、MCP 和统一告警。</p>
+<p><strong>⑤ 工程落地。</strong> 管理凭据与推理凭据隔离，标签应采用有限枚举；采样与脱敏策略按工作负载管理，避免把完整 Prompt 写入审计系统。</p>
+<p><strong>⑥ 实践。</strong> 在测试组织查询项目标签，验证权限和标签归集；对模拟 Batch 分别开启/关闭采样，检查 Span 数量、隐私及费用。Java 测试 mcp_server_name_invalid、支出审批字段和已弃用健康字段；具体 API 权限、Header、价格及保留期按官方指南核对，未确认模型参数变化。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 适合企业平台治理及成本观测。</p>
+<h3 id="s238">09 Kimi｜CLI 2.10.0 / Desktop 1.7.0</h3>
+<p><strong>① 官方事实。</strong> 12月10日稳定发布，12月11日 CLI 2.11.0 与 Desktop 1.7.1 为 Canary，非正式版。<a href="https://github.com/MoonshotAI/kimi-code/releases">官方 Releases</a>。</p>
+<p><strong>② 机制。</strong> CLI 移除全局全文搜索及 /api/v1/search 相关配置，Session 索引改用 node:sqlite，无法使用时回退读取会话文件。Tower 实验模式采用单一 TowerExec JavaScript 沙箱工具；Desktop 在开启文件监听时可热加载 Hooks，恢复会话可读取此前转存的媒体文件，MCP 重连继续退避。</p>
+<p><strong>③ 价值。</strong> 会话索引及工具编排更集中，但旧搜索客户端存在实际 Breaking Change；实验沙箱不代表业务安全保证。</p>
+<p><strong>④ 场景。</strong> Windows Coding Agent、会话管理、第三方工具与本地插件。</p>
+<p><strong>⑤ 工程落地。</strong> 将全文检索与 Session 管理解耦，热更新 Hook 要有版本与审计，沙箱与工具 ACL 分开。</p>
+<p><strong>⑥ 实践。</strong> 在独立环境查看 kimi --version 并升级稳定版，检查旧搜索调用、索引回退、媒体文件恢复、Hook 热更新、MCP 退避及 Canary 与稳定版隔离。使用 Tower 前查看实验文档，只做无副作用测试；Node 最低版本及底层模型价格、Context、Thinking、许可待核。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 使用旧全文搜索 API 的集成方应优先迁移。</p>
+<h3 id="s254">10 DeepSeek｜Harness 0.3.0-alpha.1</h3>
+<p><strong>① 官方事实。</strong> 12月11日发布 Alpha，标签 dsh-v0.3.0-alpha.1，不是新基础模型。<a href="https://github.com/deepseek-ai/deepseek-harness/releases">官方 Releases</a>。</p>
+<p><strong>② 机制。</strong> 支持导入已登录 DeepSeek 账号的历史会话、聊天模式及远程连接设备管理；用户接管终端后可以将输入权交还 Agent；优化代码审查、会话引用与子 Agent 日志读取，并修复 Worktree 差异及机器人半开连接重连。</p>
+<p><strong>③ 价值。</strong> 有助于会话迁移、人机协作和连接恢复，但 Alpha 没有稳定性或性能保证。</p>
+<p><strong>④ 场景。</strong> 本地/远程 Coding Agent、工作区审查、聊天到任务执行的转换。</p>
+<p><strong>⑤ 工程落地。</strong> 导入历史视为不可信上下文；终端输入归属、设备授权、网络重连和业务幂等分别管理。</p>
+<p><strong>⑥ 实践。</strong> 仅在隔离测试账号导入无敏感会话，检查授权范围、接管/交还、撤销设备权限、Worktree 差异及断线恢复。不要上传真实凭据或将 Alpha 直接投入生产。无新模型 ID、价格、Context、Thinking 或权重许可证据。</p>
+<p><strong>⑦ 优先级：建议看（研究 Harness）；普通用户可跳过 Alpha。</strong></p>
+<h2 id="s270">三、13家厂商官方巡检状态</h2>
+<div class="scroll"><table><thead><tr><th>厂商</th><th>状态</th><th>核验结论及入口</th></tr></thead><tbody><tr><td>OpenAI</td><td>重要更新</td><td>6.3 Astra、Persistent、医疗配置、SDK、Codex；<a href="https://developers.openai.com/api/docs/changelog">API</a> <a href="https://developers.openai.com/api/docs/models">模型</a> <a href="https://github.com/openai/codex/releases">Codex</a></td></tr><tr><td>Anthropic</td><td>重要更新</td><td>CLI/TS/Java、标签与 Batch 遥测；<a href="https://platform.claude.com/docs/en/release-notes/overview">平台</a> <a href="https://github.com/anthropics/claude-code/releases">CLI</a>；Python SDK 和全部账户资格待核</td></tr><tr><td>Google</td><td>重要更新</td><td>缓存调价、转写、Omni退役；<a href="https://aistudio.google.com/docs/changelog">Gemini</a> <a href="https://docs.cloud.google.com/vertex-ai/docs/release-notes">Vertex</a> <a href="https://github.com/google-gemini/gemini-cli/releases/latest">CLI</a>；所查 CLI 0.73.0，研究及其他云渠道待核</td></tr><tr><td>xAI</td><td>部分核验</td><td><a href="https://docs.grok.com/developers/release-notes">API 日志</a> 最新可见11/19旧模型退役；语音、Build及价格全量待核</td></tr><tr><td>智谱</td><td>部分核验</td><td><a href="https://zcode.z.ai/en/changelog">ZCode</a> 4.2.0已报道；<a href="https://docs.z.ai/release-notes/new-released">模型日志</a> 返回旧资料，API及Coding Plan待核</td></tr><tr><td>DeepSeek</td><td>小更新/Alpha</td><td><a href="https://github.com/deepseek-ai/deepseek-harness/releases">Harness</a> 0.3.0-alpha.1；<a href="https://api-docs.deepseek.com/updates/">API</a> 最新可见11/13</td></tr><tr><td>腾讯</td><td>部分核验</td><td><a href="https://github.com/Tencent-Hunyuan">混元</a> 与<a href="https://cloud.tencent.com/document/product/1823/132252">TokenHub</a> 可读，调用指南11/25；新模型/多模态/价格待核</td></tr><tr><td>阿里巴巴</td><td>重要补录</td><td>CLI/SDK/桌面0.29.9系列；<a href="https://docs.qwencloud.com/changelog/models">模型日志</a> 最新可见12/9 TTS EU，已报道</td></tr><tr><td>Kimi</td><td>重要补录及小更新</td><td><a href="https://github.com/MoonshotAI/kimi-code/releases">Releases</a> 稳定CLI 2.10.0、Desktop 1.7.0及Canary；新模型与价格待核</td></tr><tr><td>字节跳动</td><td>部分核验</td><td><a href="https://seed.bytedance.com/en/">Seed</a> 可读；<a href="https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh">方舟</a> 访问失败，<a href="https://www.trae.ai/changelog">Trae</a> 无可读正文，即梦待核</td></tr><tr><td>TypeSafe AI</td><td>部分核验</td><td><a href="https://typesafe.ai/blog">博客</a> Jev 1.14.0；<a href="https://docs.typesafe.ai/">Docs</a> 四种原语可读，<a href="https://api.typesafe.ai/redoc">ReDoc</a> 依赖JS；模型别名、RLCD及Danger Zone增量待核</td></tr><tr><td>Meta AI</td><td>部分核验</td><td><a href="https://ai.meta.com/blog/">博客</a> 返回旧资料，<a href="https://github.com/meta-llama">Llama</a> <a href="https://huggingface.co/meta-llama">HF</a> <a href="https://github.com/facebookresearch">FAIR</a> 可读；<a href="https://www.meta.ai/">消费端</a> 访问失败，新权重及许可待核</td></tr><tr><td>百度</td><td>部分核验</td><td><a href="https://cloud.baidu.com/doc/qianfan/index.html">千帆</a> <a href="https://github.com/PaddlePaddle/PaddleOCR/releases/latest">PaddleOCR</a> 3.8.0，<a href="https://github.com/PaddlePaddle/PaddleNLP/releases/latest">PaddleNLP</a> 返回旧Beta；新ERNIE、飞桨、Java、实名地域与价格待核</td></tr></tbody></table></div>
+<p>13家均有实际查询记录；未穷尽每家全部子产品、研究、SDK、开放权重、价格历史及账户权限。未将缓存滞后或访问失败标为全渠道经核验无新增。</p>
+<h2 id="s290">四、正式版本及 Model ID 基线</h2>
+<div class="scroll"><table><thead><tr><th>项目</th><th>版本/ID</th><th>状态</th></tr></thead><tbody><tr><td>GPT</td><td>gpt-6.3-astra</td><td>已发布；Persistent为Beta</td></tr><tr><td>GPT 医疗配置</td><td>gpt-6.3-astra-healthcare / gpt-6.1-terra-healthcare / gpt-6-luna-healthcare</td><td>资格限制</td></tr><tr><td>OpenAI Java / Python / Node</td><td>5.1.0 / 3.67.0 / 7.72.0</td><td>所查正式版本</td></tr><tr><td>Codex</td><td>0.177.1</td><td>所查稳定</td></tr><tr><td>Claude Code / Agent SDK TS / Java SDK</td><td>2.1.346 / 0.3.346 / 3.21.0</td><td>正式</td></tr><tr><td>Gemini CLI</td><td>0.73.0</td><td>既有正式</td></tr><tr><td>Gemini Transcribe</td><td>gemini-transcribe-1 / gemini-transcribe-live-1</td><td>已发布</td></tr><tr><td>Gemini Omni</td><td>gemini-omni-1.2-flash</td><td>1.1 Flash迁移目标</td></tr><tr><td>Qwen Code / Desktop / TS SDK</td><td>0.29.9 / 0.29.9 / 0.1.50</td><td>正式</td></tr><tr><td>Kimi CLI / Desktop</td><td>2.10.0 / 1.7.0</td><td>正式；后续Canary非正式</td></tr><tr><td>DeepSeek Harness</td><td>0.3.0-alpha.1</td><td>Alpha</td></tr><tr><td>ZCode</td><td>4.2.0</td><td>既有</td></tr><tr><td>TypeSafe Jev</td><td>1.14.0</td><td>博客版本，别名待核</td></tr><tr><td>PaddleOCR</td><td>3.8.0</td><td>既有正式</td></tr></tbody></table></div>
+<p>继续检查已报道的12月15日 Gemini Argon 自动迁移与 Lyria RealTime 退役，距计划日期3天。未获得其他厂商新生产 Model ID 的充分证据，不填推测值。</p>
+<h2 id="s311">五、兼容性、迁移与成本矩阵</h2>
+<div class="scroll"><table><thead><tr><th>领域</th><th>风险</th><th>行动</th></tr></thead><tbody><tr><td>Astra 6.3</td><td>Pro/Ultrafast不兼容</td><td>显式迁移 model、reasoning、service_tier</td></tr><tr><td>Persistent</td><td>超长执行与费用</td><td>预算、Response ID、取消、Checkpoint</td></tr><tr><td>音视频工具</td><td>Schema及隐私</td><td>独立 Media Adapter、素材授权</td></tr><tr><td>Gemini 缓存</td><td>2027-01-12默认写入收费</td><td>逐轮 cache_control、按复用率路由</td></tr><tr><td>Omni</td><td>已自动重路由</td><td>记录实际模型与新费率，回归</td></tr><tr><td>Claude 工作流</td><td>恢复时重复副作用</td><td>业务幂等与子任务回执</td></tr><tr><td>OTel</td><td>Prompt泄漏、错误语义变化</td><td>脱敏、采样、仪表盘回归</td></tr><tr><td>Qwen/Kimi</td><td>扩展、Hook与旧搜索不兼容</td><td>工作区锁定、契约测试</td></tr><tr><td>DeepSeek Alpha</td><td>导入、终端归属、设备权限</td><td>隔离测试、撤权、回执</td></tr></tbody></table></div>
+<p>当前公开价格基线：GPT-6.3 Astra 短上下文 Standard 8/40美元每百万输入/输出 Token；GPT-6.2 Sol 2/10美元（<a href="https://openai.com/api/">API 平台</a>）；TypeSafe Jev 0.042美元每百万输入 Token、输出免费（<a href="https://typesafe.ai/pricing">官方价格</a>），并非本日调价。Jev 的 Choice、Score、Noul、Box 用于选择、评分、命题判断及图像定位；置信度需要独立校准，不能以低 Token 单价直接比较通用模型性价比。企业比较应以相同任务的成功率、每成功任务总成本和 P95 为准。</p>
+<h2 id="s327">六、工程行动 Checklist</h2>
+<ul class="check"><li><label><input type="checkbox"> 建立 GPT-6.3 Astra 固定 high 与 Persistent 的隔离对照实验。</label></li><li><label><input type="checkbox"> 检查现有 Pro/Ultrafast、Java v5 与第三方 Base URL 配置。</label></li><li><label><input type="checkbox"> 1月12日前完成 Gemini 缓存复用率统计与写入策略。</label></li><li><label><input type="checkbox"> 检查 Omni 旧 ID，并在12月15日前处理 Argon/Lyria。</label></li><li><label><input type="checkbox"> 用授权录音比较转写准确率、延迟及实际账单。</label></li><li><label><input type="checkbox"> 回归 Claude 工作流恢复、Windows CRLF、MCP 和遥测。</label></li><li><label><input type="checkbox"> 测试 Qwen 扩展锁定、Hook 匹配、Session 流清理。</label></li><li><label><input type="checkbox"> 检查 Kimi 旧全文搜索接口与 DeepSeek Alpha 设备授权。</label></li><li><label><input type="checkbox"> 继续核验各厂商地区、许可、价格与待核动态文档。</label></li></ul>
+<h2 id="s339">七、综合判断</h2>
+<p>今天的关键变化是从“模型回答一次”转向“模型持续工作并验证结果”，以及缓存从隐式折扣转向需要主动治理的成本维度。企业 Agent 应独立管理任务期限、状态、权限、工具回执、成本和恢复，而不是只升级模型 ID。优先建议做一个固定 high 与 Persistent 的同任务对比，但先实现预算、取消和幂等，再发起可能收费的长任务。</p>
+<p>本轮未实际调用收费 API、运行 Windows/Java 示例或独立复现 Benchmark；所有实践均为待执行验证方案。部分动态文档、账户和地域范围未充分核实，未编造缺失值。</p><footer>AI Daily Hub · official-ai · 自包含离线报告；外部官方链接需联网。</footer></main></body></html>
