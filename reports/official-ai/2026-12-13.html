@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球 AI 大模型与 Agent 技术官方日报｜2026-12-13</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#17283a;font:16px/1.8 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:clamp(15px,4vw,40px)}h1{background:#ffe592;border:2px solid #17283a;padding:18px;box-shadow:5px 5px #405b80;font-size:clamp(24px,4.8vw,40px);line-height:1.3}h2{border-bottom:3px solid #405b80;padding-bottom:7px;margin-top:36px}h3{background:#dce7f3;border-left:5px solid #405b80;padding:10px}a{color:#164e91;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}nav a{padding:5px 8px;border:1px solid #9fb0c0;background:white}p{overflow-wrap:anywhere}pre{background:#18283b;color:#fff;padding:14px;overflow:auto;font-size:13px}code{font-family:ui-monospace,monospace}table{border-collapse:collapse;width:100%;min-width:470px;background:white;font-size:14px}td,th{border:1px solid #b9c6d5;padding:9px;text-align:left;vertical-align:top}th{background:#dce7f3}.table{overflow:auto}.check{list-style:none;padding-left:0}.check li{padding:5px}footer{border-top:1px solid #aaa;padding-top:12px;margin-top:30px}@media print{nav{display:none}body{background:#fff}.table{overflow:visible}table{min-width:0}h3{break-after:avoid}}</style></head><body><main><nav aria-label="目录"><a href="#s2">一、今日必看摘要</a><a href="#s3">二、重要官方更新七维分析</a><a href="#s9">三、13 家厂商官方巡检状态</a><a href="#s10">四、正式版本与 Model ID 基线</a><a href="#s11">五、跨厂商兼容性与迁移矩阵</a><a href="#s12">六、成本与生命周期提醒</a><a href="#s13">七、工程行动 Checklist</a><a href="#s14">八、综合技术判断</a></nav><h1 id="s1">全球 AI 大模型与 Agent 技术官方日报</h1>
+<p><strong>2026 年 12 月 13 日｜星期日｜北京时间</strong></p>
+<p>核查范围：12 月 12 日至 13 日早间，另补录前一期未覆盖的 12 月 11 日重要事项。已回读 GitHub 归档索引，12 月 10—12 日均已收录。昨日已报道的 GPT-6.3 Astra 首发、Gemini 缓存计费改革和 Claude Code 工作流恢复，不再作为今日新增重复报道。</p>
+<h2 id="s2">一、今日必看摘要</h2>
+<div class="table"><table><thead><tr><th>更新</th><th>工程价值</th><th>优先级</th></tr></thead><tbody><tr><td>OpenAI Java 5.2.0、Python 3.68.0、Node 7.74.0</td><td>Agent Session 空闲过期策略；Node SDK 增加重试观测能力</td><td>必看</td></tr><tr><td>Qwen Code 0.29.10、TypeScript SDK 0.1.51</td><td>Model ID 与 Base URL 一致性、Checkpoint 写入顺序、Session 指令快照、RocketMQ 链路追踪</td><td>必看</td></tr><tr><td>Codex 0.177.3</td><td>GPT-6.3 Astra 默认模型及 Bedrock、Vertex AI 渠道能力差异</td><td>必看（多 Provider 使用者）</td></tr></tbody></table></div>
+<p>另外，Anthropic Compliance API 扩大项目删除范围，DeepSeek Harness 发布首个 0.3.0 Release Candidate。本期重点是 <strong>Agent 会话生命周期、模型路由一致性和执行状态治理</strong>。</p>
+<h2 id="s3">二、重要官方更新七维分析</h2>
+<h3 id="s4">01. OpenAI｜多语言 SDK 新增 Agent Session 过期与重试观测</h3>
+<p><strong>① 官方事实。</strong> 2026 年 12 月 12 日，OpenAI 发布 Java SDK <code>5.2.0</code>、Python SDK <code>3.68.0</code>、Node SDK <code>7.74.0</code>。三者均增加 Session expiration 支持；Node 还增加重试等待与调用完成观测接口，并加强查询参数与请求选项混用的检查。</p>
+<p>官方来源：<a href="https://github.com/openai/openai-java/releases/tag/v5.2.0">Java 5.2.0</a> · <a href="https://github.com/openai/openai-python/releases/tag/v3.68.0">Python 3.68.0</a> · <a href="https://github.com/openai/openai-node/releases/tag/v7.74.0">Node 7.74.0</a>。</p>
+<p><strong>② 核心机制。</strong> Session 过期以最后活动时间 <code>last_active_at</code> 为基准，可配置 1—43,200 分钟（30 天）的空闲期限。提交消息、工具结果、Agent 或子 Agent 轮次状态变化、更新 Session 或添加文件等活动会重置计时。它不是从创建时刻开始的固定总执行期限。</p>
+<div class="table"><table><thead><tr><th>概念</th><th>控制对象</th></tr></thead><tbody><tr><td>Session expiration</td><td>会话空闲多久后过期</td></tr><tr><td>Task deadline</td><td>业务任务允许执行多久</td></tr><tr><td>Lease</td><td>Worker 当前执行权的有效期</td></tr><tr><td>Spend control</td><td>会话费用预算</td></tr><tr><td>Prompt cache TTL</td><td>缓存复用时间</td></tr></tbody></table></div>
+<p>Node SDK 的 <code>onRetry</code> 在等待重试前提供相关元数据；<code>onCallFinished</code> 汇总实际发送次数、等待时间和停止原因。计划重试不等于已经发出重试请求，流式调用的回调完成也不等于流消费完毕。</p>
+<p><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/manage">会话管理指南</a> · <a href="https://github.com/openai/openai-node/pull/3268">Node SDK 重试观察器 PR</a>。</p>
+<p><strong>③ 为什么有价值。</strong> 企业可以缩短敏感会话数据的保留时间，并识别被最终 HTTP 成功结果掩盖的限流、退避和重试延迟。但 SDK 观测不改变原重试策略；没有独立 P95、成本或安全测试证明。</p>
+<p><strong>④ 适用场景。</strong> 企业客服、临时 Coding Agent、长任务 Runtime、多租户 AI Gateway、隐私治理和成本监控。</p>
+<p><strong>⑤ 工程落地。</strong> Spring Boot 或其他语言的控制面应分别记录业务任务 ID、Session ID、最后活动时间、业务截止时间、费用与执行回执。Nacos 可以管理非敏感的默认过期策略。Session 过期不能替代业务事务回执、审批、独立存储删除及审计保留政策。</p>
+<p><strong>⑥ API、实践及验收。</strong> 对已具备相关 Beta 能力的测试 Session，向 <code>POST /v1/agents/sessions/{session_id}</code> 提交如下请求体：</p>
+<pre><code>{
+  &quot;expires_after&quot;: {
+    &quot;anchor&quot;: &quot;last_active_at&quot;,
+    &quot;minutes&quot;: 15
+  }
+}</code></pre>
+<p>设置为 <code>null</code> 可以关闭已有过期策略；对于不支持该功能的 Session，官方要求省略字段，而不是发送 <code>null</code>。需按 <a href="https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create">API Reference</a> 核实权限及请求 Schema。</p>
+<p>Windows PowerShell 依赖检查：</p>
+<pre><code>mvn dependency:tree &quot;-Dincludes=com.openai:*&quot;
+mvn clean verify</code></pre>
+<p>建议使用无敏感数据的测试会话，将空闲期限设为 1 分钟，验证无活动过期、再次活动重置期限、过期事件处理以及业务回执仍可查询。对 Node SDK 使用本地 Mock 服务模拟 429 → 503 → 200，并验证实际请求次数、取消发生在退避期间时的计数，以及流式交接与流结束的区别。不要记录密钥或完整请求正文。</p>
+<p>未确认所有账户、区域及第三方 Base URL 均支持新字段；模型 Context、Thinking、许可及 Token 单价没有因本次 SDK 更新自动变化。会话过期也不能直接等同于零数据保留（ZDR）。</p>
+<p><strong>⑦ 优先级：必看。</strong> 建议先建立过期状态和重试观测的契约测试，再升级生产 Gateway。</p>
+<h3 id="s5">02. 阿里巴巴｜Qwen Code 0.29.10、Desktop 0.29.10、TypeScript SDK 0.1.51</h3>
+<p><strong>① 官方事实。</strong> 2026 年 12 月 12 日发布 CLI、Desktop <code>0.29.10</code>，SDK <code>0.1.51</code> 捆绑该 CLI。官方发布说明未列出已知 Breaking Changes。</p>
+<p><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10">CLI Release</a> · <a href="https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.51">SDK Release</a>。</p>
+<p><strong>② 核心机制。</strong></p>
+<div class="table"><table><thead><tr><th>技术方向</th><th>变化</th></tr></thead><tbody><tr><td>模型路由</td><td>切换、回退、CLI 覆盖及配置刷新时，避免 Model ID 与 Base URL 错配</td></tr><tr><td>Checkpoint</td><td>串行化相关快照写入，防止旧快照覆盖新状态</td></tr><tr><td>Hosted Session</td><td>创建时固定项目和用户指令，首次请求即携带两层指令</td></tr><tr><td>Artifacts</td><td>增加 turnId、revision 和跨轮归属信息</td></tr><tr><td>RocketMQ / OpenTelemetry</td><td>修正发送操作 Span 类型及失败记录</td></tr><tr><td>ACP</td><td>对异常 HTTP Bridge Channel 实施有界清理并报告健康状态</td></tr><tr><td>扩展</td><td>支持可信工作区精确版本及非敏感默认配置，用户配置优先</td></tr><tr><td>流式执行</td><td>以内容进展判断停滞，上游单流等待上限提高至 30 分钟</td></tr></tbody></table></div>
+<p>30 分钟是特定流等待上限，不是模型 Context、整体任务 Deadline 或业务 SLA。</p>
+<p><strong>③ 为什么有价值。</strong> 模型路由错误可能把请求发送到不匹配的 Provider，造成认证失败、错误计费或数据处理边界偏离；旧快照覆盖新状态则可能破坏恢复。RocketMQ 发送失败的正确观测有助于定位跨服务故障。上述属于官方实现说明，未独立复现 P95、数据库吞吐或恢复成功率。</p>
+<p><strong>④ 适用场景。</strong> 企业多模型 Gateway、跨语言 Worker、分布式 Harness、RocketMQ 异步任务、Skills/插件治理、长会话恢复。</p>
+<p><strong>⑤ 工程落地。</strong> 建议将模型及其路由参数作为一份不可变、版本化的配置读取，而不是分别刷新。每次任务保存配置版本，故障切换时重新验证 Provider、Model ID、Base URL、凭据引用及能力集合。指令快照用于可重复执行，但动态撤权仍必须由服务端实时执行。</p>
+<p><strong>⑥ 实践与生产回归。</strong> 以下为应用侧 Java 设计示例，不是 Qwen 官方 SDK：</p>
+<pre><code>public record ModelRoute(
+    String provider,
+    String modelId,
+    String baseUrl,
+    String credentialRef,
+    long revision
+) {}</code></pre>
+<p>在测试分支将完整 ModelRoute 作为一个原子配置对象更新。模拟两个 Provider 配置交替刷新、模型回退和请求并发，验收不存在跨 Provider 错配。再让较旧的 Checkpoint 延迟提交，检查版本条件是否拒绝覆盖。对 RocketMQ 模拟发送失败，验证 Span 标记失败且进入正确的失败回调；不要将消息发送成功当成业务消费成功。</p>
+<pre><code>qwen --version
+npm ls --all</code></pre>
+<p>升级时还应验证可信工作区扩展版本、Session 指令快照、ACP 清理及长流取消。具体配置 Schema 按官方版本文档核验。未确认新模型价格、Thinking、Context 或权重许可变化。</p>
+<p><strong>⑦ 优先级：必看。</strong> 今天最推荐学习模型路由配置的原子一致性及 Checkpoint 并发写入。</p>
+<h3 id="s6">03. OpenAI｜Codex 0.177.3 与跨云渠道差异</h3>
+<p><strong>① 官方事实。</strong> GitHub 发布页记载 12 月 11 日晚发布 <code>0.177.3</code>，作为前刊 <code>0.177.1</code> 之后的补核。<code>0.177.2</code> 标签可见，但未提供充分功能说明。</p>
+<p><a href="https://github.com/openai/codex/releases/tag/rust-v0.177.3">Codex 0.177.3</a>。</p>
+<p><strong>② 核心机制。</strong> GPT-6.3 Astra 成为内置模型目录的默认模型。Codex 增加其 Amazon Bedrock、Google Vertex AI 渠道支持，同时隐藏这些渠道不支持的 Persistent Reasoning 选项，并隐藏 Vertex AI 的 Fast 选项。</p>
+<div class="table"><table><thead><tr><th>能力</th><th>OpenAI 直连</th><th>Bedrock</th><th>Vertex AI</th></tr></thead><tbody><tr><td>GPT-6.3 Astra</td><td>已发布</td><td>Codex 发布说明支持</td><td>Codex 发布说明支持</td></tr><tr><td>Persistent Reasoning</td><td>Beta，按资格</td><td>Codex 隐藏</td><td>Codex 隐藏</td></tr><tr><td>Fast</td><td>按资格</td><td>本次未明确确认</td><td>Codex 隐藏</td></tr></tbody></table></div>
+<p>表格仅描述已核实的 Codex 行为及直连能力，不能外推为所有云账户、所有 API 和 SDK 的能力保证。</p>
+<p><strong>③ 为什么有价值。</strong> 同一个模型名称经不同 Provider 调用时，运行参数、权限和计费可能不同。客户端主动隐藏不支持的选项，可以降低错误配置，但没有独立性能对比。</p>
+<p><strong>④ 适用场景。</strong> 企业 Codex、多云 AI Gateway、第三方 API Base URL、模型故障回退。</p>
+<p><strong>⑤ 工程落地。</strong> 能力注册表应以 Provider + Model ID + 部署区域及 API 版本为键，而不是只按模型名保存一份能力配置。</p>
+<p><strong>⑥ 实践。</strong> 使用原安装渠道升级测试机，npm 安装渠道可在隔离环境执行：</p>
+<pre><code>npm install -g @openai/codex@0.177.3
+codex --version</code></pre>
+<p>分别检查三个渠道的模型目录、实际可用参数、认证及费用。用 Mock 请求验证不支持的参数被拒绝或显式降级，而非静默丢失。真实云 Model ID、区域、IAM 权限、模型 Context 和渠道价格仍须按官方云服务文档及账户核验，不将 OpenAI 直连费率外推给 Bedrock 或 Vertex AI。</p>
+<p><strong>⑦ 优先级：必看（多云使用者）。</strong> 普通用户建议验证稳定版；不要将 Alpha 设为默认生产版本。</p>
+<h3 id="s7">04. Anthropic｜Compliance API 新项目删除能力</h3>
+<p><strong>① 官方事实。</strong> 12 月 11 日平台公告支持通过 Compliance API 删除新项目体验中的项目及附件。本项属于前期遗漏补录。</p>
+<p><a href="https://platform.claude.com/docs/en/release-notes/overview">平台发布日志</a> · <a href="https://platform.claude.com/docs/en/manage-claude/compliance-content-data">内容读取与删除指南</a>。</p>
+<p><strong>② 核心机制。</strong> 删除新项目会连带删除远程 Session、附件和项目记忆，正在运行的 Session 也会停止。成功删除不可恢复。新旧项目可以通过 <code>is_coordinated</code> 区分，不应仅依赖 ID 前缀。某些关联内容仍可能保留，不能将单次删除理解为组织内所有副本均已清除。</p>
+<p><strong>③ 为什么有价值。</strong> 企业可以将项目删除纳入合规及数据生命周期工作流，但级联删除扩大了误操作的影响范围。</p>
+<p><strong>④ 适用场景。</strong> 企业数据保留治理、项目注销、合规审计和远程 Agent 管理。</p>
+<p><strong>⑤ 工程落地。</strong> 读取权限和删除权限分开，建立删除影响分析、依法保留、独立审批和审计机制。业务审计凭据与普通模型调用凭据隔离。</p>
+<p><strong>⑥ 实践及回归。</strong> 删除需要独立 <code>delete:compliance_user_data</code> scope。仅在本地 Mock 中模拟删除，不对真实项目执行操作。先列举项目附件、会话及受影响聊天，再检查应保留内容是否已按政策导出。模拟 403、409、429、5xx 和超时；使用具有正确读取权限的凭据查询结果，不能把任意 404 当作成功证明。官方还指出项目会话列表可能不包含某些旧会话，但这些会话仍可能被删除。</p>
+<p>完整 SDK 最低版本、账户资格、额外价格与物理清理期限待核。本项不是基础模型或 Thinking 能力更新。</p>
+<p><strong>⑦ 优先级：必看（企业合规管理者）。</strong> 普通开发者关注设计原则即可。</p>
+<h3 id="s8">05. DeepSeek｜Harness 0.3.0-rc.1</h3>
+<p><strong>① 官方事实。</strong> 12 月 12 日发布 <code>dsh-v0.3.0-rc.1</code>，为首个 0.3.0 Release Candidate，仍是预发布。该发布说明汇总自 0.2.2-rc.5 以来的变化，不能把所有累积功能称为今日首次新增。</p>
+<p><a href="https://github.com/deepseek-ai/deepseek-harness/releases">DeepSeek Harness 官方 Release</a>。</p>
+<p><strong>② 核心机制。</strong> 候选版本重点展示集中式 PR 审查、MCP/CLI Connector 管理与按需加载、统一账号授权、远程设备配对、Git 仓库插件来源，以及实验性会话续跑与时间线。Office 技能统一至 <code>/office</code>，旧命令及自定义配置需要迁移。</p>
+<p><strong>③ 为什么有价值。</strong> 对研究 Harness 如何管理工具、用户身份、任务上下文和远程执行环境有参考价值。但 RC 不等同于生产稳定；性能改善为厂商描述，没有独立验证。</p>
+<p><strong>④ 适用场景。</strong> 企业 Coding Agent、跨应用协作、Worktree 开发、远程任务及插件平台。</p>
+<p><strong>⑤ 工程落地。</strong> Connector 注册、OAuth 授权、工具执行及插件来源信任应独立控制。历史会话导入不等于授权继承；第三方 Git 插件需审查代码和版本。</p>
+<p><strong>⑥ 实践及回归。</strong> 使用隔离账号和测试工作区导入一个无敏感信息的 MCP 配置，验证授权、按需加载和撤销。再检查远程设备解绑、实验性续跑、旧 <code>/office</code> 相关命令及自定义配置迁移。未确认完整工具 Schema、最低系统要求、新模型 ID、Thinking、Context、价格和权重许可，不猜测。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 适合跟踪 DeepSeek Harness 生态，暂不替换生产稳定版本。</p>
+<h2 id="s9">三、13 家厂商官方巡检状态</h2>
+<div class="table"><table><thead><tr><th>厂商</th><th>本期状态</th><th>核验结论与官方入口</th></tr></thead><tbody><tr><td>OpenAI</td><td>重要更新</td><td>SDK 5.2.0/3.68.0/7.74.0、Codex 0.177.3；API 日志最新可见 12/11。<a href="https://developers.openai.com/api/docs/changelog">API</a> · <a href="https://github.com/openai/codex/releases/latest">Codex</a></td></tr><tr><td>Anthropic</td><td>历史补录、小更新</td><td>Compliance 项目删除；Python Agent SDK 0.2.192 发布于 12/11，但详细变更说明不足；其他已报道 SDK 未确认新增。<a href="https://platform.claude.com/docs/en/release-notes/overview">平台</a> · <a href="https://github.com/anthropics/claude-agent-sdk-python/releases/latest">Python Agent SDK</a></td></tr><tr><td>Google</td><td>所查渠道无重要新增</td><td>Gemini API 日志最新 12/11 缓存变更，CLI 0.73.0，Vertex 通用日志最新 12/7；其他生成式 AI 子渠道和账户待核。<a href="https://aistudio.google.com/docs/changelog">Gemini</a> · <a href="https://docs.cloud.google.com/vertex-ai/docs/release-notes">Vertex</a> · <a href="https://deepmind.google/blog/">DeepMind</a></td></tr><tr><td>xAI</td><td>部分核验</td><td>API 日志最新可见 11/19，Build、语音及定价全渠道未核实。<a href="https://docs.grok.com/developers/release-notes">日志</a></td></tr><tr><td>智谱/Z.ai</td><td>部分核验</td><td>ZCode 4.2.0 已报道；模型日志较旧，Coding Plan、新模型待核。<a href="https://zcode.z.ai/en/changelog">ZCode</a> · <a href="https://docs.z.ai/release-notes/new-released">模型日志</a></td></tr><tr><td>DeepSeek</td><td>小更新/RC</td><td>Harness 0.3.0-rc.1；API 日志最新 11/13。<a href="https://github.com/deepseek-ai/deepseek-harness/releases">Harness</a> · <a href="https://api-docs.deepseek.com/updates/">API</a></td></tr><tr><td>腾讯</td><td>待核</td><td>混元组织可读，TokenHub 页面访问失败；未确认新模型及价格。<a href="https://github.com/Tencent-Hunyuan">混元</a> · <a href="https://cloud.tencent.com/document/product/1823/132252">TokenHub</a></td></tr><tr><td>阿里巴巴</td><td>重要更新</td><td>Qwen Code 0.29.10、SDK 0.1.51；模型日志最新可见 12/9。<a href="https://github.com/QwenLM/qwen-code/releases">CLI</a> · <a href="https://docs.qwencloud.com/changelog/models">模型</a></td></tr><tr><td>Kimi</td><td>小更新</td><td>12/12 Desktop <code>1.7.1-canary.20261212062741-2c23a7c</code>，CDN 需手动发布，功能说明不足；稳定 1.7.0/CLI 2.10.0 已报道。<a href="https://github.com/MoonshotAI/kimi-code/releases">Releases</a></td></tr><tr><td>字节跳动</td><td>部分核验</td><td>Seed 最新主要条目 11/30；方舟访问失败，Trae 未返回有效更新记录，即梦待核。<a href="https://seed.bytedance.com/en/">Seed</a> · <a href="https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh">方舟</a> · <a href="https://www.trae.ai/changelog">Trae</a></td></tr><tr><td>TypeSafe AI</td><td>部分核验</td><td>Jev 1.14.0 博客可见，官方价格仍为每百万输入 Token $0.042、输出免费；ReDoc 依赖 JS，Schema、别名、RLCD、Danger Zone 增量待核。<a href="https://typesafe.ai/blog">博客</a> · <a href="https://docs.typesafe.ai/">Docs</a> · <a href="https://typesafe.ai/pricing">价格</a> · <a href="https://api.typesafe.ai/redoc">API</a></td></tr><tr><td>Meta AI</td><td>部分核验</td><td>博客较旧，Llama、HF、FAIR 可访问，消费端访问失败，未确认新权重和许可证。<a href="https://ai.meta.com/blog/">博客</a> · <a href="https://github.com/meta-llama">Llama</a> · <a href="https://huggingface.co/meta-llama">HF</a> · <a href="https://github.com/facebookresearch">FAIR</a></td></tr><tr><td>百度</td><td>部分核验</td><td>千帆目录可读；PaddleOCR 所查 3.8.0，飞桨所查 3.4.0，PaddleNLP 所查 3.0.0-beta3，未证实为本期新发布；ERNIE、Java SDK、实名地域及价格待核。<a href="https://cloud.baidu.com/doc/qianfan/index.html">千帆</a> · <a href="https://github.com/PaddlePaddle/PaddleOCR/releases/latest">OCR</a> · <a href="https://github.com/PaddlePaddle/Paddle/releases/latest">Paddle</a> · <a href="https://github.com/PaddlePaddle/PaddleNLP/releases/latest">NLP</a></td></tr></tbody></table></div>
+<p>十三家均有实际查询记录，但不是所有产品、研究、SDK、价格历史、地区和账号资格都已穷尽核实。“所查渠道无重要新增”不等于全厂商没有更新。TypeSafe 的 Choice/Score/Noul/Box 类型化决策仍值得独立研究，但没有证据表明今日推出新能力或调整价格。</p>
+<h2 id="s10">四、正式版本与 Model ID 基线</h2>
+<div class="table"><table><thead><tr><th>项目</th><th>核实参考</th><th>状态</th></tr></thead><tbody><tr><td>GPT-6.3 Astra</td><td><code>gpt-6.3-astra</code></td><td>已发布，前刊报道</td></tr><tr><td>OpenAI Java/Python/Node</td><td><code>5.2.0</code> / <code>3.68.0</code> / <code>7.74.0</code></td><td>正式</td></tr><tr><td>Codex</td><td><code>0.177.3</code></td><td>正式</td></tr><tr><td>Claude Code</td><td><code>2.1.346</code></td><td>前刊正式基线，部分页面缓存较旧</td></tr><tr><td>Claude Agent SDK TS/Python</td><td><code>0.3.346</code> / <code>0.2.192</code></td><td>正式</td></tr><tr><td>Anthropic Java</td><td><code>3.21.0</code></td><td>正式</td></tr><tr><td>Gemini CLI</td><td><code>0.73.0</code></td><td>正式</td></tr><tr><td>Qwen Code/Desktop</td><td><code>0.29.10</code></td><td>正式</td></tr><tr><td>Qwen TypeScript SDK</td><td><code>0.1.51</code></td><td>正式</td></tr><tr><td>DeepSeek Harness</td><td><code>0.3.0-rc.1</code></td><td>RC</td></tr><tr><td>DeepSeek API</td><td><code>deepseek-flash</code></td><td>既有型号</td></tr><tr><td>Kimi Desktop</td><td><code>1.7.1-canary</code> 系列</td><td>预发布</td></tr><tr><td>ZCode</td><td><code>4.2.0</code></td><td>既有正式</td></tr><tr><td>TypeSafe Jev</td><td><code>1.14.0</code></td><td>博客版本；API 别名待核</td></tr><tr><td>PaddleOCR / Paddle</td><td><code>3.8.0</code> / <code>3.4.0</code></td><td>所查参考</td></tr><tr><td>PaddleNLP</td><td><code>3.0.0-beta3</code></td><td>Beta</td></tr></tbody></table></div>
+<p>未核实 xAI、腾讯、Meta、字节及百度本期新增生产 Model ID，不填推测值。</p>
+<h2 id="s11">五、跨厂商兼容性与迁移矩阵</h2>
+<div class="table"><table><thead><tr><th>领域</th><th>风险</th><th>回归方案</th></tr></thead><tbody><tr><td>Session expiration</td><td>空闲过期与总执行期限混淆</td><td>活动重置、过期事件、独立业务 Deadline</td></tr><tr><td>SDK Retry</td><td>最终成功隐藏重试</td><td>实际发送计数、退避时间及取消</td></tr><tr><td>模型路由</td><td>Model ID/Base URL 错配</td><td>原子配置、能力注册表、版本快照</td></tr><tr><td>Checkpoint</td><td>旧状态覆盖新状态</td><td>版本条件更新、Fencing、幂等</td></tr><tr><td>Hosted Session</td><td>固定指令不随配置更新</td><td>版本记录、服务端实时撤权</td></tr><tr><td>RocketMQ</td><td>发送与消费成功混淆</td><td>独立消息回执、Span 与业务状态</td></tr><tr><td>多云 Codex</td><td>渠道能力不一致</td><td>Provider 级能力与价格检查</td></tr><tr><td>Compliance</td><td>级联删除、不可恢复</td><td>影响分析、授权、保留及结果核验</td></tr><tr><td>Harness RC</td><td>Connector、插件权限扩大</td><td>隔离测试、版本审查、撤权</td></tr><tr><td>MCP/Skills/Hooks</td><td>工具能力与业务授权混淆</td><td>服务端 ACL、审批及审计</td></tr></tbody></table></div>
+<h2 id="s12">六、成本与生命周期提醒</h2>
+<p>本期未核实新的基础模型绝对单价变化，不增加价格排名。TypeSafe 的现有公开费率不属于今日降价；不同模型任务及 Token 定义也不能直接比较性价比。</p>
+<p>距离 12 月 15 日仅剩两天：请检查 Gemini 4 Argon 自动重路由及 Lyria RealTime 退役计划。Gemini 4 缓存写入新费率计划于 2027 年 1 月 12 日生效。这些均是前刊已报道的生命周期事项，而非今日新公告。</p>
+<p><a href="https://aistudio.google.com/docs/deprecations">Gemini 退役表</a> · <a href="https://aistudio.google.com/docs/caching">缓存指南</a>。</p>
+<h2 id="s13">七、工程行动 Checklist</h2>
+<ul class="check"><li><label><input type="checkbox"> 验证 OpenAI Session 空闲过期与业务 Deadline 的区别。</label></li><li><label><input type="checkbox"> 使用 Mock 回归 Node SDK 重试次数、等待及取消。</label></li><li><label><input type="checkbox"> 设计 ModelRoute 原子配置，测试并发刷新及模型回退。</label></li><li><label><input type="checkbox"> 验证 Checkpoint 版本及 RocketMQ 发送失败追踪。</label></li><li><label><input type="checkbox"> 检查 Codex 多云渠道实际支持的推理与服务档位。</label></li><li><label><input type="checkbox"> 用 Mock 验证 Compliance 项目删除影响与权限隔离。</label></li><li><label><input type="checkbox"> 隔离测试 DeepSeek Harness RC 的 Connector、插件及撤权。</label></li><li><label><input type="checkbox"> 检查 12 月 15 日 Gemini 模型生命周期及待核厂商渠道。</label></li></ul>
+<h2 id="s14">八、综合技术判断</h2>
+<p>今天最有学习价值的是 <strong>Agent 生命周期管理与模型路由配置的一致性</strong>。</p>
+<p>Session 可以自动过期，任务却可能仍需要恢复；Worker 可以失去租约，业务操作却可能已经完成；模型可以回退，Provider 和认证配置却必须同步切换。企业 AI Gateway 需要分别管理这些状态，不能依赖一个 Session ID 解决所有问题。</p>
+<p>建议今天完成一个不收费的本地实验：在两个模拟 Provider 之间不断切换完整路由对象，制造并发配置刷新，并断言每次请求的 Model ID、Base URL 和凭据引用均属于同一配置版本。随后增加 Checkpoint 旧版本写入测试。这样能直接将今日 Qwen 的工程改进与 Java/Spring Boot、Nacos、分布式一致性知识结合起来。</p>
+<p>本轮未实际调用收费 API、安装软件或复现厂商 Benchmark；示例为待执行实验，未知参数、价格及权限不作推测。</p><footer><a href="../../index.html">返回 AI Daily Hub</a> · 自包含离线报告，外部官方链接需联网。</footer></main></body></html>
