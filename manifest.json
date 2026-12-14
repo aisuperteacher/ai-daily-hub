@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 242
+    "verified_full_reports": 248
   },
   "categories": [
     {
@@ -295,6 +295,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-13",
+          "title": "全球 AI、科技与机器人政策趋势日报｜2026-12-13（历史补编）",
+          "label": "2026-12-13 · 补刊 · 人工智能+ / 欧盟修复挑战 / 责任 AI",
+          "path": "reports/ai-policy/2026-12-13.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-12",
           "title": "全球 AI、科技与机器人政策、法规、会议及政经趋势日报｜2026-12-12",
           "label": "2026-12-12",
@@ -545,6 +552,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-13",
+          "title": "AI Coding 工具更新简报｜2026-12-13（补刊）",
+          "label": "2026-12-13 · 补刊 · Copilot Decision Models / Codex / Qwen Code",
+          "path": "reports/ai-coding/2026-12-13.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-12",
           "title": "AI Coding 工具日报｜2026-12-12",
           "label": "2026-12-12 · Codex 0.177 / Claude Code / Grok Build",
@@ -738,6 +752,13 @@
       "description": "结合 GitHub Trending、Star 增长与仓库更新，分析开源项目用途、成熟度、优劣、风险和场景。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-13",
+          "title": "GitHub 热榜日报｜2026 年 12 月 13 日（补刊）",
+          "label": "2026-12-13 · 补刊 · 早间历史快照 · 7 个工程项目",
+          "path": "reports/github-trending/2026-12-13.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-12",
           "title": "GitHub 热榜日报｜2026 年 12 月 12 日",
@@ -995,6 +1016,13 @@
       "description": "视频生成/编辑、角色一致性、语音、口型驱动、人脸、3D、制作工作流与实战练习。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-13",
+          "title": "AI 短剧技术雷达｜2026-12-13（补刊）",
+          "label": "2026-12-13 · 补刊 · 镜头返工 / 双人互动验收 / 素材对话剪辑",
+          "path": "reports/ai-video/2026-12-13.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-12",
           "title": "AI 短剧技术雷达｜2026-12-12",
@@ -1388,6 +1416,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-13",
+          "title": "每日科技工作简报｜2026-12-13（补刊）",
+          "label": "2026-12-13 · 补刊 · ClickHouse / Cloudflare / 转数快",
+          "path": "reports/tech-brief/2026-12-13.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-12",
           "title": "每日科技工作简报｜2026-12-12",
           "label": "2026-12-12 · GPT-6.3 Astra / 数据迁移 / 金融 Agent",
@@ -1581,6 +1616,13 @@
       "description": "跟踪官方 AI、开发工具、云服务、GitHub 学生权益和其他公开优惠活动的资格、期限与风险。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-13",
+          "title": "AI 活动与奖励巡检｜2026-12-13（补刊）",
+          "label": "2026-12-13 · 补刊 · AI / Cloud 权益巡检",
+          "path": "reports/offers/2026-12-13.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-12",
           "title": "AI/Cloud 活动奖励巡检｜2026-12-12",

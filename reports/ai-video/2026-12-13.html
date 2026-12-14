@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 短剧技术雷达｜2026-12-13</title>
+<style>
+:root{color-scheme:dark;--bg:#101522;--surface:#192237;--line:#334461;--text:#edf3ff;--dim:#bac9dd;--mint:#83e2cf;font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg)}main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,44px)}header,section{margin:0 0 1.6rem}header,article,.panel{padding:clamp(16px,3vw,27px);border:1px solid var(--line);border-radius:16px;background:var(--surface)}header{border-top:4px solid var(--mint)}h1,h2,h3{line-height:1.25;margin:.25em 0 .6em}h1{font-size:clamp(1.7rem,5vw,2.8rem)}h3{font-size:1.2rem}.tag,dt{color:var(--mint);font-weight:650}.tag{margin:0 0 .25rem;font-size:.88rem}a{color:var(--mint);text-underline-offset:3px}a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:4px}.muted,footer{color:var(--dim)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:1rem}dt{margin-top:.6rem}dd{margin:0}dl{margin-bottom:0}ul,ol{padding-inline-start:1.45rem}li+li{margin-top:.4rem}.steps{display:flex;gap:.5rem;flex-wrap:wrap;padding:0;list-style:none}.steps li{margin:0;border:1px solid var(--line);padding:.35rem .65rem;border-radius:8px}.check{display:block;margin:.4rem 0}.check input{margin-right:.55rem;accent-color:var(--mint)}summary{cursor:pointer;color:var(--mint);font-weight:650}code{overflow-wrap:anywhere}
+</style></head><body><main>
+<header><p class="tag">2026 年 12 月 13 日 · 北京时间 · 历史补刊</p>
+<h1>AI 短剧技术雷达</h1><p>把“人物都在”与“故事真的发生”分开验收。</p>
+<p class="muted">资料截止：12 月 13 日 07:00（北京时间）。回看 12 月 8 日至截点前公开的一手资料；这是后补研究，不是原定时任务正文。未实测商业工具账户、费用或模型效果。</p>
+<nav aria-label="本期导航"><a href="#priorities">优先测试</a> · <a href="#stories">8 项进展</a> · <a href="#workflow">工作流</a> · <a href="#training">25 分钟练习</a></nav></header>
+<section id="priorities" class="panel"><h2>最值得动手的三件事</h2><ol>
+<li><strong>用 ANIMACT 的思路写动作验收。</strong>先验证交钥匙是否真的发生，而不是给画质打一个笼统分。</li>
+<li><strong>用 ShotFix 的思路限制重试。</strong>只改一个输入，用结果回答“哪一处值得修”，最多两次重试。</li>
+<li><strong>先冻结参考图，再做视频。</strong>已有 Flow 或 Runway 就测一次局部编辑；没有工具也可以拿现有素材试。</li>
+</ol></section>
+<section id="stories"><h2>产品与研究进展</h2><div class="grid"><article><p class="tag">研究预印本 · 12 月 10 日提交（UTC）</p><h3>01｜ShotFix：镜头失败后，分支修而不是整段重抽</h3><dl><dt>发生了什么</dt><dd>作者提出无需额外训练的多智能体树搜索；针对同一个失败镜头，分别尝试改提示、参考图或关键帧。</dd><dt>核心机制与变化</dt><dd>相对沿着一条路径反复改，它会保留不同候选，由筛选器决定验证哪条；后续镜头还会继承新道具、地点和持久状态。</dd><dt>对 AI 短剧的价值</dt><dd>如果镜头 2 没拍到交钥匙，先查关键帧是否出现交接，再决定哪一项值得重做。</dd><dt>可用性、成本与限制</dt><dd>作者在 30 份多镜头脚本上报告改善；并非通用成功率。候选会增加生成次数。</dd><dt>测试建议</dt><dd>必试工作法：拿现有镜头做两个单变量修复分支，至多各 1 次。</dd><dt>一手来源</dt><dd><a href="https://arxiv.org/abs/2612.16083v1">ShotFix 原文</a></dd></dl></article>
+<article><p class="tag">研究基准 · 12 月 9 日提交（北京时间；UTC 12 月 8 日）</p><h3>02｜ANIMACT：角色都出现，不等于互动真的发生</h3><dl><dt>发生了什么</dt><dd>作者用 317 个经人工验证的故事和 6 套参考生视频系统检验动作与互动。</dd><dt>核心机制与变化</dt><dd>在 1,902 段测试片中，40% 的剧本角色互动关系没发生；只有 6.4% 的样本通过全部适用维度。指标不能外推到自己的项目。</dd><dt>对 AI 短剧的价值</dt><dd>验收用“谁→做什么→对谁→结果”替代“画面看起来有没有问题”。转身不是接过钥匙，握着钥匙也不证明交接发生。</dd><dt>可用性、成本与限制</dt><dd>预印本、主要面向动画；模型排名与数字只对应作者的任务与设置。</dd><dt>测试建议</dt><dd>马上用在人工 QC，把交接是否可见设为硬门槛。</dd><dt>一手来源</dt><dd><a href="https://arxiv.org/abs/2612.13992v1">ANIMACT 原文</a></dd></dl></article>
+<article><p class="tag">研究预印本 · 12 月 9 日提交（UTC）</p><h3>03｜Reference Forcing：更新一个角色参考，不让另一位跟着变</h3><dl><dt>发生了什么</dt><dd>作者提出带可视参考的多轮流式视频框架：更新被编辑区域的参考缓存，保留未变对象的历史版本。</dd><dt>核心机制与变化</dt><dd>相对每次把新旧历史一并塞给模型，它明确标记哪份参考已失效。ReferenceStreaming320 覆盖 320 个脚本与 960 份独立参考。</dd><dt>对 AI 短剧的价值</dt><dd>适合思考怎样只替换甲的外套版本，并让乙的脸、位置和手里的东西不变。</dd><dt>可用性、成本与限制</dt><dd>作者实验不能代表现成平台的实时速度、商用可用性或中文效果。</dd><dt>测试建议</dt><dd>先复用版本管理思路，暂不为这个框架替换整套工具。</dd><dt>一手来源</dt><dd><a href="https://arxiv.org/abs/2612.15059v1">Reference Forcing 原文</a></dd></dl></article>
+<article><p class="tag">研究预印本 · 12 月 11 日提交（北京时间；UTC 12 月 10 日）</p><h3>04｜点轨迹动作编辑：只把杯子推到指定位置</h3><dl><dt>发生了什么</dt><dd>研究先追踪原片关键点，再由智能体改目标轨迹，最后用轨迹条件生成视频。</dd><dt>核心机制与变化</dt><dd>把“怎么移动”变成显式路径，而不是让编辑器只凭文字重猜；未改轨迹作为保留场景的约束。</dd><dt>对 AI 短剧的价值</dt><dd>可用来设计一个局部维修场景：杯子终点改到桌面标记，人物和机位都不动。</dd><dt>可用性、成本与限制</dt><dd>论文及项目页不代表成熟商品；遮挡、接触点或物理连锁反应仍需复核。</dd><dt>测试建议</dt><dd>技术预研。用三个时刻手绘路径即可先写出验收标准。</dd><dt>一手来源</dt><dd><a href="https://arxiv.org/abs/2612.17336v1">论文原文</a></dd></dl></article>
+<article><p class="tag">研究预印本 · 12 月 9 日提交（UTC）</p><h3>05｜DipMem：人物隔了多场再回来，按需捞回旧镜头</h3><dl><dt>发生了什么</dt><dd>每个镜头保留一帧空间参考和少量覆盖变化的特征，再按新镜头文本找相关历史。</dd><dt>核心机制与变化</dt><dd>存储随镜头数量增长，而不是一直保留全部历史特征；作者在 ST-Bench 对比了基础模型。</dd><dt>对 AI 短剧的价值</dt><dd>可先把方法翻译成轻量资产库：镜头结束保存参考帧、地点与道具状态，角色回归时只取相关记录。</dd><dt>可用性、成本与限制</dt><dd>“小时级”是研究范围，不是稳定一小时交付、连续生成或实时剪辑承诺。</dd><dt>测试建议</dt><dd>对多场景有用；做一条 30 秒视频只需用表格记录前后状态。</dd><dt>一手来源</dt><dd><a href="https://arxiv.org/abs/2612.14514v1">DipMem 原文</a></dd></dl></article>
+<article><p class="tag">逐步推出 / 图像 · 12 月 8 日（Google 公告日期）</p><h3>06｜Google Flow：让角色卡先稳定，再拿去做视频</h3><dl><dt>发生了什么</dt><dd>Nano Banana 3 加入 Flow；公告还介绍了网页图像编辑器及 Flow Tools。图像模型支持最多 14 张参考、分层提取和透明背景。</dd><dt>核心机制与变化</dt><dd>可以先对参考图做定点修订，再把核准的角色、道具和背景作为素材，而不是直接消耗视频生成次数。</dd><dt>对 AI 短剧的价值</dt><dd>先锁定人物正面和 45°、袖口颜色、钥匙造型；后续只引用审核通过的版本。</dd><dt>可用性、成本与限制</dt><dd>按 Flow 支持市场推出，编辑器与 Flow Tools 仅网页；高级能力受套餐影响。这是图片能力，不保证视频身份稳定。</dd><dt>测试建议</dt><dd>有入口可试一张角色图的单点改色；无入口用既有图即可。</dd><dt>一手来源</dt><dd><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/">Google Flow 公告</a></dd></dl></article>
+<article><p class="tag">付费产品 / 图像 · 12 月 8 日（Runway 更新日志）</p><h3>07｜Runway：Nano Banana 3 进入付费产品的图像工具</h3><dl><dt>发生了什么</dt><dd>Runway 更新日志列出蒙版编辑、放大、分层、透明背景与可编辑 SVG 等能力，最多 14 张参考。</dd><dt>核心机制与变化</dt><dd>和上一条是同一底层图片模型的不同入口；价值在资产就地编辑，不是 Runway 推出另一款视频模型。</dd><dt>对 AI 短剧的价值</dt><dd>使用 Runway 的团队可在同一工作区准备道具素材；先看蒙版外区域是否保持，不用追求最高分辨率。</dd><dt>可用性、成本与限制</dt><dd>日志标记 Paid Plans；具体额度、账户功能与导出表现未实测。</dd><dt>测试建议</dt><dd>使用现有订阅的团队可试；不必为了同一模型重复订阅。</dd><dt>一手来源</dt><dd><a href="https://runway.com/changelog">Runway 产品日志</a></dd></dl></article>
+<article><p class="tag">灰度实验 / 后期 · 12 月 9 日（TeamYouTube 公告日期）</p><h3>08｜YouTube Create / Shorts：用对话重排已有素材</h3><dl><dt>发生了什么</dt><dd>YouTube Create 的 Edit assist 与 Shorts 的 Help me edit 让部分创作者用英语协助整理已上传的片段、加标题或选配乐。</dd><dt>核心机制与变化</dt><dd>它不生成合成画面；可回编辑器裁剪、换片或调样式。</dd><dt>对 AI 短剧的价值</dt><dd>适合用自己的素材做初剪：把交接证据留在切点之前，再检查人物对白有没有被音乐盖过。</dd><dt>可用性、成本与限制</dt><dd>两个入口的设备、市场、测试分组并不相同；不是普遍开放，未核个人资格。</dd><dt>测试建议</dt><dd>看到入口可测初剪；没有就做手动 A/B，不必等功能。</dd><dt>一手来源</dt><dd><a href="https://support.google.com/youtube/thread/18138167?hl=en&amp;msgid=480808261">TeamYouTube 原帖</a></dd></dl></article></div></section>
+<section id="workflow" class="panel"><h2>把交接状态纳入短剧生产</h2>
+<ol class="steps" aria-label="短剧生产步骤"><li>剧情动作表</li><li>锁定参考版本</li><li>分别生成镜头</li><li>按事件验收</li><li>只替换失败镜头</li><li>复核前后状态</li></ol>
+<p>每个镜头至少记录 <code>shot_id / asset_version / actor / action / target / before / after / repair_target</code>。若上一镜头的「钥匙在甲手」没有明确变成「钥匙在乙手」，后续镜头出现钥匙不算前一镜头通过。</p>
+<ul><li><strong>动作通过率：</strong>可确认的关键动作项 ÷ 本轮检查的动作项。</li><li><strong>可用镜头率：</strong>通过硬门槛的镜头 ÷ 本轮生成或检查的镜头；同一口径才可对比。</li><li><strong>返工代价：</strong>每个失败镜头记录额外尝试次数、实际费用（如有）和人工分钟；免费离线练习不能代表实际生成成本。</li></ul>
+<p>脸和衣服对了但交接没发生，应补交接镜头；交接清楚但配乐盖住对白，应只改音轨。不要把前者误当成声音问题或重做整条。</p></section>
+<section id="training" class="panel"><h2>25 分钟小练习：一把钥匙，三镜交接</h2>
+<p>目标：做出一张能用于审片的证据表。准备纸笔或简单剪辑器，用手绘三格、自己拍的素材或已有授权片段。无需购买或发布。</p>
+<ol><li><strong>5 分钟：</strong>画三格：S1（0–4 秒）甲拿钥匙，S2（4–9 秒）甲递给乙，S3（9–13 秒）乙拿钥匙转身。画出甲、乙、钥匙三个编号。</li>
+<li><strong>7 分钟：</strong>做两个 S2 草稿。A 直接切到乙已经拿着钥匙；B 在近景里画出交接和甲松手。冻结 S1、S3 与角色/道具参考。</li>
+<li><strong>8 分钟：</strong>随机顺序审 A/B，逐项判断角色正确、交接可见、交接后归属正确、前后角色与道具一致。看不到标「无法确认」，不要补脑。</li>
+<li><strong>5 分钟：</strong>记录每版通过项、失败原因和最小修补点。若 B 仍不可读，只改一次 S2 构图或动作描述，再全片复核一次。</li></ol>
+<label class="check"><input type="checkbox">我能指出钥匙何时离开甲、何时到乙手上。</label>
+<label class="check"><input type="checkbox">S1、S3 未重做，角色和钥匙仍对得上。</label>
+<label class="check"><input type="checkbox">我区分了看不到的证据与实际失败。</label>
+<details><summary>展开离线练习的模拟结果</summary><p>若 A 其余三项都对，仍是 3/4，交接硬门槛失败。若 B 四项皆成立，则是 4/4；只替换 S2，复核 S3 的钥匙归属。数字只是这组刻意设计的样例，不是模型成绩。</p></details>
+</section>
+<footer>历史补刊 · 自包含 HTML；一手来源链接需要联网打开。勾选仅保留于页面当前会话。</footer>
+</main></body></html>
