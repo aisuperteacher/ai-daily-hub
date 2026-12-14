@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub 热榜日报｜2026-12-15</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f1e6;color:#202821;font:16px/1.8 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(16px,4vw,45px)}h1{font-size:clamp(28px,5vw,48px);border-top:9px solid #202821;line-height:1.2;padding:20px 0}h2{font-size:24px;border-bottom:2px solid #202821;padding:8px 0}a{color:#165b4d;overflow-wrap:anywhere}nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}nav a{background:white;padding:5px 10px;border:1px solid #bbb}table{border-collapse:collapse;width:100%;background:white;font-size:14px}th,td{padding:10px;border-bottom:1px solid #ccc;text-align:left}th{background:#202821;color:white}.scroll{overflow-x:auto}details{background:white;border:1px solid #c9c8bc;border-left:5px solid #165b4d;padding:18px;margin:12px 0}summary{font-size:19px;font-weight:700;cursor:pointer}input{font:inherit;padding:10px;width:100%;border:1px solid #bbb}button{font:inherit;padding:5px 12px;margin:7px 6px 7px 0}p{margin:10px 0}@media print{nav,input,button{display:none}body{background:white}}</style></head><body><main><nav><a href="#s1">一、今日精选总览</a><a href="#s2">二、逐仓库完整分析</a><a href="#s3">三、今日架构与商业启示</a><a href="#s4">四、今日最值得重点看的 Top 3</a><a href="#s5">五、来源与核验限制</a></nav><label for="q">搜索仓库、技术或风险</label><input id="q" placeholder="例如 Java、Agent"><button id="expand">全部展开</button><button id="collapse">全部折叠</button><h1>GitHub 热榜日报｜2026 年 12 月 15 日</h1>
+<p>星期二 · 北京时间早间版 · 8 个精选开源项目</p>
+<p><strong>今日核心判断：AI 应用的价值正从单纯的模型调用，延伸到可复用能力、长期 Agent、硬件资源规划和可重复的内容生产。</strong></p>
+<p>本期尤其值得注意的是：仍在全站热榜上的 OpenAI Skills 官方仓库已经标明弃用，并指向新的 Plugins 仓库。这正说明为什么不能只看 Star 增量，还必须核实项目的维护状态。</p>
+<h2 id="s1">一、今日精选总览</h2>
+<div class="scroll"><table><thead><tr><th>官方 GitHub 仓库</th><th>累计 Star</th><th>Trending 增量</th><th>榜单</th><th>关注度</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a></td><td>103,493</td><td>+2,731</td><td>全站</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/openai/skills">openai/skills</a></td><td>29,743</td><td>+99</td><td>全站</td><td>★★★★★（迁移观察）</td></tr>
+<tr><td><a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a></td><td>272,122</td><td>+676</td><td>全站</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/AlexsJones/llmfit">AlexsJones/llmfit</a></td><td>40,637</td><td>+553</td><td>全站</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/trinodb/trino">trinodb/trino</a></td><td>13,601</td><td>+7</td><td>Java</td><td>★★★★★</td></tr>
+<tr><td><a href="https://github.com/abhinavxd/libredesk">abhinavxd/libredesk</a></td><td>4,770</td><td>+773</td><td>全站</td><td>★★★★☆</td></tr>
+<tr><td><a href="https://github.com/go-gitea/gitea">go-gitea/gitea</a></td><td>59,634</td><td>+26</td><td>Go</td><td>★★★★☆</td></tr>
+<tr><td><a href="https://github.com/d2lang/d2">d2lang/d2</a></td><td>26,174</td><td>+40</td><td>Go</td><td>★★★★☆</td></tr>
+</tbody></table></div>
+<p>数据采用本次读取的 GitHub 全站、Java、Go Today 动态快照；Libredesk 采用全站快照。12 月 14 日 Ageshio 历史榜单用于辅助对照。不同快照的 Star 数及增量不相加，<code>stars today</code> 不等于北京时间自然日净增。</p>
+<h2 id="s2">二、逐仓库完整分析</h2>
+<details class="project" id="project1" open><summary>01. HyperFrames — AI 视频生产与编辑</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a></p>
+<p><strong>技术栈及用途：</strong> TypeScript、HTML、CSS、浏览器渲染、FFmpeg、CLI 和 Studio。将视频构图、字幕及动画转换成可修改的代码，再渲染成 MP4；可配合 Claude Code、Codex 等 Coding Agent。</p>
+<p><strong>热度与活动：</strong> 103,493 Star，Trending +2,731，位列全站首位。12 月 14 日发布 v0.10.43、v0.10.44，涉及中日韩字体映射、Windows 捕获重试、预览稳定性、渲染等待超时及按需安装社区 Skills。</p>
+<p><strong>优点：</strong> 模板可以重复利用、版本管理和批量修改；适合技术科普、课程视频、产品介绍及自动化内容生产。</p>
+<p><strong>局限：</strong> 浏览器、字体、编码器及音视频同步仍需实际验证；代码生成不保证视觉质量，0.x 高频更新可能引入兼容问题。开放源码不代表素材和云服务均免费。</p>
+<p><strong>成熟度与维护：</strong> 中高，连续发版活跃；生产流水线应固定版本。</p>
+<p><strong>适用场景与关注度：★★★★★。</strong> 对 AI 自媒体、独立开发及可编辑视频生产有直接价值。</p>
+<p><strong>行动建议：</strong> 制作一个 30 秒中文技术讲解模板，用同一模板替换两组文案和配音，检查字幕溢出、音画同步、渲染时间及返工成本。</p>
+<p>来源：<a href="https://github.com/heygen-com/hyperframes/releases">官方 Releases</a>。</p>
+</details>
+<details class="project" id="project2" open><summary>02. OpenAI Skills — 热榜背后的仓库迁移信号</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/openai/skills">openai/skills</a>；后继入口：<a href="https://github.com/openai/plugins">openai/plugins</a>。</p>
+<p><strong>技术栈及用途：</strong> Markdown 指令、Python 等脚本、资源目录与 Agent Skills 规范，用于将可重复任务封装为 Codex 能发现和执行的能力。</p>
+<p><strong>热度与活动：</strong> 29,743 Star，Trending +99。仓库有 114 次历史提交，但官方 README 明确标记弃用，并要求查看 Plugins 仓库中的当前示例；后者在 12 月 14 日 JavaScript 历史榜有 8,750 Star、+67。弃用的确切日期和最近提交日期未核实。</p>
+<p><strong>优点：</strong> Skills 让经验、脚本、约束和验证步骤可重复使用；迁移后的 Plugin 包装值得研究能力分发及组合方式。</p>
+<p><strong>局限：</strong> 旧仓库不再适合作为当前开发规范的唯一依据；Skill 指令不是系统级权限控制，脚本和第三方依赖仍需审核。</p>
+<p><strong>成熟度与维护：</strong> 旧目录已弃用；新项目是官方推荐入口，具体近期提交频率未核实。</p>
+<p><strong>适用场景与关注度：★★★★★（关注迁移，不建议新项目依赖旧目录）。</strong> 适用于 Coding Agent、团队工作流与技能分发。</p>
+<p><strong>行动建议：</strong> 对照新旧仓库实现同一个只读代码审查 Skill，核对 Plugin 清单、发现机制、脚本权限和安装后的验证步骤。</p>
+<p>来源：<a href="https://github.com/openai/skills#readme">旧仓库 README</a> · <a href="https://github.com/openai/plugins">官方 Plugins</a>。</p>
+</details>
+<details class="project" id="project3" open><summary>03. Hermes Agent — 持久化个人与工作 Agent</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a></p>
+<p><strong>技术栈及用途：</strong> Python、CLI、桌面客户端、Docker、多模型接入、工具及记忆机制，用于长期任务、日常助手和自动化执行。</p>
+<p><strong>热度与活动：</strong> 272,122 Star，Trending +676。v1.0.4 的发布说明标注 12 月 13 日，GitHub 发布页显示 12 月 14 日；项目方统计较 v1.0.3 合并 146 个 PR、480 次非合并提交。涉及配置写入的并发控制、桌面交互和模型上下文压缩设置。</p>
+<p><strong>优点：</strong> 将 Agent 的会话、记忆、工具和多种交互入口结合，适合研究长期任务与用户体验。</p>
+<p><strong>局限：</strong> 高速迭代意味着升级回归负担；远程执行、自动更新和长期记忆扩大权限及隐私风险。记忆内容可能错误或过期。</p>
+<p><strong>成熟度与维护：</strong> 中高，已有 1.x 正式版和 Canary 并行发布；不能仅凭版本号认定企业级稳定。</p>
+<p><strong>适用场景与关注度：★★★★★。</strong> 适合 Agent Harness、个人自动化与桌面助手研究。</p>
+<p><strong>行动建议：</strong> 创建只读公开资料整理任务，重启 Agent 后检查任务上下文是否正确恢复，同时验证工具权限、记忆删除和实际 Token 消耗。</p>
+<p>来源：<a href="https://github.com/NousResearch/hermes-agent/releases">官方 Releases</a>。</p>
+</details>
+<details class="project" id="project4" open><summary>04. llmfit — 本地大模型硬件适配与资源规划</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/AlexsJones/llmfit">AlexsJones/llmfit</a></p>
+<p><strong>技术栈及用途：</strong> Rust、CLI/TUI、硬件探测、模型目录、量化与资源估算。帮助判断模型是否能在现有硬件上运行，并规划模型部署。</p>
+<p><strong>热度与活动：</strong> 40,637 Star，Trending +553。12 月 14 日发布 v1.1.25 与 v1.1.26，增加集群多模型放置及张量并行、流水线并行和副本布局配置；同时修正部分模型量化估算和 TTFT 指标标注。</p>
+<p><strong>优点：</strong> 减少下载不适合本机的大模型的试错；帮助理解量化、显存、上下文长度及多节点资源分配之间的关系。</p>
+<p><strong>局限：</strong> 能装载模型不等于推理速度可接受。估算依赖运行时、KV Cache、上下文长度和硬件互联；集群规划并不自动提供真实集群部署或性能保证。</p>
+<p><strong>成熟度与维护：</strong> 中高，1.x 连续迭代；新集群规划能力需实测。</p>
+<p><strong>适用场景与关注度：★★★★★。</strong> 适合本地模型选型、低成本 AI 应用及推理基础设施。</p>
+<p><strong>行动建议：</strong> 对同一硬件比较三个不同大小或量化等级的模型，记录预计及实际内存、首 Token 延迟、生成吞吐和最长可用上下文。</p>
+<p>来源：<a href="https://github.com/AlexsJones/llmfit/releases">官方 Releases</a>。</p>
+</details>
+<details class="project" id="project5" open><summary>05. Trino — Java 分布式 SQL 查询引擎</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/trinodb/trino">trinodb/trino</a></p>
+<p><strong>技术栈及用途：</strong> Java、SQL、Coordinator/Worker、Connector SPI。面向异构数据库和湖仓数据执行分布式分析查询。</p>
+<p><strong>热度与活动：</strong> 13,601 Star，Java Trending +7。此次官方页面可核实版本为 484，发布说明日期为 10 月 15 日，GitHub Release 为 10 月 16 日 UTC。涉及 MySQL 元数据查询、Parquet 时间戳及多个连接器临时表清理等修复；未核实 12 月新版本。</p>
+<p><strong>优点：</strong> 统一跨数据源分析入口，可为数据型 Agent 提供受控 SQL 查询能力，减少业务应用分别连接大量数据源的复杂度。</p>
+<p><strong>局限：</strong> 不适合替代 OLTP 数据库；跨源 Join、网络传输和连接器下推能力影响性能。Agent 生成 SQL 仍需只读授权、扫描限额和结果验证。</p>
+<p><strong>成熟度与维护：</strong> 高，已有成熟版本及连接器生态；近期维护频率缺少 12 月证据。</p>
+<p><strong>适用场景与关注度：★★★★★。</strong> 适合 Java 分布式架构、企业数据平台和 Data Agent。</p>
+<p><strong>行动建议：</strong> 用两个公开测试数据源执行跨源 Join，比较 EXPLAIN、扫描量和执行时间，再测试查询超时和只读权限。</p>
+<p>来源：<a href="https://trino.io/docs/current/release/release-484.html">官方 484 发布说明</a>。</p>
+</details>
+<details class="project" id="project6" open><summary>06. Libredesk — 自托管客服与工单平台</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/abhinavxd/libredesk">abhinavxd/libredesk</a></p>
+<p><strong>技术栈及用途：</strong> Go、Vue、PostgreSQL、Webhooks 和 OIDC。用于客服对话、团队分配、邮件、帮助中心和自动化工作流。</p>
+<p><strong>热度与活动：</strong> 4,770 Star，Trending +773。12 月 14 日 Ageshio 快照为 4,550 Star、+134，两者不相加。12 月 2 日 v2.10.0 增加对话导出、Webhook 重试及分配策略，并强化 OIDC 邮箱验证和帮助中心自定义代码隔离。</p>
+<p><strong>优点：</strong> 可自托管，现有客服工作流降低从零开发的成本，适合把 AI 作为客服辅助能力而非重新实现完整业务系统。</p>
+<p><strong>局限：</strong> 单二进制不等于无数据库或运维成本；邮件投递、隐私、备份和 Webhook 幂等需要治理。升级前核对 SSO 和帮助中心域名配置。</p>
+<p><strong>成熟度与维护：</strong> 中高，2.x 正式版本及近期功能更新明确；最近提交日期未核实。</p>
+<p><strong>适用场景与关注度：★★★★☆。</strong> 适合独立 SaaS、AI 客服及售后支持。</p>
+<p><strong>行动建议：</strong> 使用虚拟客户创建十条工单，测试分配、Webhook 失败重试与人工接管；避免使用真实客户数据。</p>
+<p>来源：<a href="https://github.com/abhinavxd/libredesk/releases">官方 Releases</a>。</p>
+</details>
+<details class="project" id="project7" open><summary>07. Gitea — 自托管软件交付平台</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/go-gitea/gitea">go-gitea/gitea</a></p>
+<p><strong>技术栈及用途：</strong> Go、Git、数据库、代码评审、Actions 和制品仓库。提供自托管研发协作及 CI/CD。</p>
+<p><strong>热度与活动：</strong> 59,634 Star，Go Trending +26。官方 Releases 本次显示 v28.4.0 为 Latest，日期为 11 月 15 日，涉及 Actions 条件判断、权限检查、镜像依赖及仓库同步安全修复；12 月新版本未核实。</p>
+<p><strong>优点：</strong> 代码、审批与流水线可集中治理，便于给 Coding Agent 设置独立的仓库访问和受保护分支。</p>
+<p><strong>局限：</strong> 自托管需要承担升级、备份、Runner 隔离和凭据管理；Actions 与 GitHub Actions 的兼容性不能默认完全一致。</p>
+<p><strong>成熟度与维护：</strong> 高，有长期正式版本及安全维护记录；最新提交活动未核实。</p>
+<p><strong>适用场景与关注度：★★★★☆。</strong> 适合私有研发平台、CI/CD 与 Agent 代码交付治理。</p>
+<p><strong>行动建议：</strong> 创建测试仓库，限制 Agent 只能创建分支与 PR，由独立 Runner 完成测试，验证未经审批不能合并到主分支。</p>
+<p>来源：<a href="https://github.com/go-gitea/gitea/releases">官方 Releases</a>。</p>
+</details>
+<details class="project" id="project8" open><summary>08. D2 — 架构图即代码</summary>
+<p><strong>官方仓库：</strong> <a href="https://github.com/d2lang/d2">d2lang/d2</a></p>
+<p><strong>技术栈及用途：</strong> Go、声明式 DSL、布局引擎与 SVG 渲染。将文本定义转换成架构图、时序图和系统关系图。</p>
+<p><strong>热度与活动：</strong> 26,174 Star，Go Trending +40。12 月 9 日发布 v0.11.0，增加内置 HTTP 渲染服务、SVG 无障碍元数据、官方 Agent Skill，并调整默认布局与 Go API。</p>
+<p><strong>优点：</strong> 图形源文件可以随代码版本管理，方便 Agent 修改并由 CI 重新生成；适合技术文档与架构评审。</p>
+<p><strong>局限：</strong> 自动布局不保证图的业务语义准确；0.x API 存在变更风险，部分布局引擎需另核对许可。渲染服务不应未经访问控制直接暴露。</p>
+<p><strong>成熟度与维护：</strong> 中高，近期有正式版本更新，API 仍处 1.0 前阶段。</p>
+<p><strong>适用场景与关注度：★★★★☆。</strong> 适合企业架构、技术教学与文档自动化。</p>
+<p><strong>行动建议：</strong> 用 D2 描述一个公开示例微服务的网关、服务和数据库关系，修改一条依赖后重新生成，人工核对图和代码是否一致。</p>
+<p>来源：<a href="https://github.com/d2lang/d2/releases">官方 Releases</a>。</p>
+</details>
+<h2 id="s3">三、今日架构与商业启示</h2>
+<p>可以把本期技术分成四类独立能力：Skills/Plugins 封装可重复任务，Hermes 承担长期 Agent 执行，llmfit 辅助推理资源规划，Gitea 与 Trino 提供研发和数据基础设施。HyperFrames、Libredesk、D2 则展示了可直接面向用户交付的产品形态。</p>
+<p>这些项目并非必须集成的整套架构，也不代表已经验证相互兼容。</p>
+<p>对于 AI 产品开发，优先建立一个最小业务闭环：输入真实需求、执行任务、输出可编辑产物、接受人工验收，并记录成本。不要因为项目热度高就全部安装。</p>
+<h2 id="s4">四、今日最值得重点看的 Top 3</h2>
+<p><strong>TOP 1 — <a href="https://github.com/openai/plugins">OpenAI Skills / Plugins 迁移</a></strong>（<a href="https://github.com/openai/skills">旧 Skills 仓库</a>）。旧目录仍在热榜却已明确弃用，是今天最值得核实的开发规范变化。优先理解当前 Plugin 如何组织及分发 Skills。</p>
+<p><strong>TOP 2 — <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>。</strong> 全站首位，且近期修复直接涉及中文字体和 Windows 渲染环境，适合把技术知识转化为可批量制作的视频。</p>
+<p><strong>TOP 3 — <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>。</strong> 近期稳定版与 Canary 并行演进，具有研究长期会话、工具权限、记忆和上下文管理的价值。</p>
+<p>Top 3 按工程和应用价值排序，不是官方热度排名。今天建议只完成一个 30 分钟实验：优先核查 Skills/Plugins 迁移，或者制作一段可重复渲染的中文短视频。</p>
+<h2 id="s5">五、来源与核验限制</h2>
+<p>主要榜单来源：<a href="https://github.com/trending">GitHub 全站</a> · <a href="https://github.com/trending/java">Java 榜</a> · <a href="https://github.com/trending/go">Go 榜</a> · <a href="https://ageshio.dev/archive/2026-12-14/">12 月 14 日 Ageshio 历史榜</a>。</p>
+<p>各仓库的版本证据均附于对应分析。榜单页面的精确采集时间未统一获得，未确认每个项目最近 24 小时的提交量。成熟度、优缺点和关注度是工程判断，本期没有实际安装或运行项目。为控制阅读成本，本期选取八个仓库，未强行加入缺乏本次热度证据的 Spring 项目，也未将历史版本冒充今日发布。</p></main><script>const ds=[...document.querySelectorAll('.project')];document.getElementById('q').oninput=e=>{let q=e.target.value.toLowerCase();ds.forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);if(q&&!d.hidden)d.open=true})};document.getElementById('expand').onclick=()=>ds.forEach(d=>d.open=true);document.getElementById('collapse').onclick=()=>ds.forEach(d=>d.open=false);</script></body></html>
