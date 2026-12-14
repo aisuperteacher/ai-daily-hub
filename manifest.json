@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 248
+    "verified_full_reports": 258
   },
   "categories": [
     {
@@ -137,10 +137,80 @@
           "kind": "full"
         },
         {
+          "date": "2026-11-27",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-27（历史补刊）",
+          "label": "2026-11-27 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-27.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-26",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-26（历史补刊）",
+          "label": "2026-11-26 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-26.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-25",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-25（历史补刊）",
+          "label": "2026-11-25 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-25.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-11-24",
           "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-24（13 家厂商完整版）",
           "label": "2026-11-24 · GLM-5.4 / OpenAI Policy / Hy4 / Codex",
           "path": "reports/official-ai/2026-11-24.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-23",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-23（历史补刊）",
+          "label": "2026-11-23 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-23.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-22",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-22（历史补刊）",
+          "label": "2026-11-22 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-22.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-21",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-21（历史补刊）",
+          "label": "2026-11-21 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-21.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-20",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-20（历史补刊）",
+          "label": "2026-11-20 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-20.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-19",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-19（历史补刊）",
+          "label": "2026-11-19 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-19.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-18",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-18（历史补刊）",
+          "label": "2026-11-18 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-18.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-11-17",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-11-17（历史补刊）",
+          "label": "2026-11-17 · 官方版本与 Agent 工程变更补刊",
+          "path": "reports/official-ai/2026-11-17.html",
           "kind": "full"
         },
         {
