@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球 AI 大模型与 Agent 技术官方日报｜2026-12-15</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f3e8;color:#15283c;font:16px/1.85 system-ui,sans-serif}main{max-width:1024px;margin:auto;padding:clamp(16px,4vw,38px)}h1{font-size:clamp(26px,5vw,42px);line-height:1.3;background:#ffdf85;border:2px solid #15283c;padding:20px;box-shadow:5px 5px #294a70}h2{border-bottom:3px solid #294a70;padding-bottom:8px;margin-top:36px}h3{border-left:5px solid #d69920;background:#e3ecf6;padding:12px}nav{display:flex;flex-wrap:wrap;gap:9px}nav a{font-size:13px;padding:4px 9px;border:1px solid #9aaabd;background:white}a{color:#15549b;overflow-wrap:anywhere}p{overflow-wrap:anywhere}pre{background:#15283c;color:#fff;padding:14px;overflow:auto;font-size:13px}table{width:100%;border-collapse:collapse;min-width:480px;background:white;font-size:14px}th,td{border:1px solid #bac9d8;padding:9px;text-align:left;vertical-align:top}th{background:#d7e4f3}.table{overflow:auto}.check{margin:.35em 0}input{accent-color:#294a70}footer{border-top:1px solid #aaa;margin-top:30px;padding-top:15px}</style></head><body><main><nav><a href="#s2">一、今日必看摘要</a><a href="#s3">二、重要官方更新七维分析</a><a href="#s10">三、13 家厂商官方巡检状态</a><a href="#s11">四、正式版本与 Model ID 基线</a><a href="#s12">五、跨厂商兼容性与迁移矩阵</a><a href="#s13">六、成本与类型化决策专项</a><a href="#s14">七、今日工程行动 Checklist</a><a href="#s15">八、综合技术判断</a></nav><h1 id="s1">全球 AI 大模型与 Agent 技术官方日报</h1>
+<p>2026 年 12 月 15 日｜星期二｜北京时间。覆盖 12 月 14 日早间至 15 日早间；官方发布日期未独立确认时区时不强行换算。已回读 12 月 14 日归档正文及索引，Qwen Code 0.30.0 RocketMQ 降级、MCP SDK v2、Codex 0.177.4 不重复作为新增。</p>
+<h2 id="s2">一、今日必看摘要</h2>
+<div class="table"><table><tr><th>更新</th><th>工程价值</th></tr><tr><td>DeepSeek V4.1 Flash-1214</td><td>同一 API 别名自动升级，增强长任务、并行工具和电脑操作，价格不变</td></tr><tr><td>Anthropic Plugins API GA 与 Java SDK 3.22.0</td><td>企业插件发布和权限治理；安全扫描原因枚举变更可能造成静默兼容问题</td></tr><tr><td>OpenAI Java SDK 5.3.0 与 Python SDK 3.69.0</td><td>将 SDK 重试等待、实际请求次数及最终调用结果纳入观测体系</td></tr></table></div>
+<p>Claude Code 2.1.347 及 Agent SDK 0.3.347 的 Bash 权限规则也有破坏性变化。Google Argon 与 Lyria 今天到达迁移日期；Qwen 决策预览模型昨天到达退役日期。百度联网问答 Agent 文档有更新。</p>
+<h2 id="s3">二、重要官方更新七维分析</h2>
+<h3 id="s4">01 DeepSeek｜DeepSeek-V4.1-Flash-1214 Update</h3>
+<p><strong>① 官方事实。</strong> 12 月 14 日，DeepSeek 将 V4.1 Flash 升级至 DeepSeek-V4.1-Flash-1214，覆盖 Web、App 和 API；调用 ID 仍为 deepseek-flash，接口和价格不变。旧 deepseek-v4-flash、deepseek-v4-flash-vision-exp 别名继续接受请求，但实际由新版本提供推理。官方称使用 NVIDIA 和昇腾 950DT 联合训练。来源：<a href="https://api-docs.deepseek.com/updates/#deepseek-v41-flash-1214-update">官方更新日志</a>、<a href="https://api-docs.deepseek.com/quick_start/pricing/">模型和价格</a>。</p>
+<p><strong>② 技术机制。</strong> 新版强化长任务和并行工具调用，减少等待工具结果的串行轮次；电脑操作由模型配合 Harness 和执行后端完成，不是裸 HTTP API 自动获得桌面权限。官方目录给出 1M Context、最高 384K 输出，支持 Vision、JSON、Tool Calls、Responses 与 Anthropic 兼容协议。Thinking 默认 high；minimal/low 映射 low，medium/high/xhigh 映射 high，max/ultra 映射 max。Chat Completions 使用 thinking.type 和 reasoning_effort，Responses 使用 reasoning.effort（none 关闭），Anthropic 格式使用 thinking 与 output_config.effort。带 tools 的思考模式多轮请求须按指南回传历史 reasoning_content；不要把推理内容当作业务回执。</p>
+<p><strong>③ 价值及证据。</strong> 厂商披露 Terminal Bench 4.1 为 61.1、Terminal Bench Science 0.1 为 46.5、SWE-sweep 为 13.1、OSWorld V2.1 为 83.3、THU-ResearchMath 为 65.7。编码评测使用 Claude Code Harness，OSWorld 使用 82 个离线任务子集，数学集为非公开的 65 题；这些是官方自测，不能直接横比其他模型的不同评测版本。并行工具可缩短关键路径，但不保证每次任务 Token 或 P95 下降。</p>
+<p><strong>④ 场景。</strong> 多文件代码迁移、并行测试、只读服务聚合、桌面辅助和多模态业务分析。</p>
+<p><strong>⑤ 工程落地。</strong> 企业 Gateway 应保存请求别名、官方路由版本及评测日期，按租户管理并行度、工具权限和任务预算。只读且互相独立的工具可并行；共享资源写操作仍须锁、事务、幂等和审批。Nacos 管非敏感路由策略，业务回执单独持久化。Compaction 和恢复须保留工具关联 ID 与真实业务结果。</p>
+<p><strong>⑥ API、成本及实践。</strong> 公开价格为美元/百万 Token：</p>
+<div class="table"><table><tr><th>计费</th><th>低峰</th><th>高峰</th></tr><tr><td>输入缓存命中</td><td>0.003</td><td>0.006</td></tr><tr><td>输入缓存未命中</td><td>0.15</td><td>0.30</td></tr><tr><td>输出</td><td>0.60</td><td>1.20</td></tr></table></div>
+<p>高峰为工作日 UTC 01:00–04:00、06:00–10:00，即北京时间 09:00–12:00、14:00–18:00，排除中国法定节假日。100K 未命中输入加 20K 输出，低峰 $0.027、高峰 $0.054（不含外部工具等）。这是既有价格而非今天降价。OpenAI 格式 Base URL 为 https://api.deepseek.com，Anthropic 格式为 https://api.deepseek.com/anthropic。官方指南：<a href="https://api-docs.deepseek.com/guides/thinking_mode/">Thinking</a>、<a href="https://api-docs.deepseek.com/guides/computer_use/">Computer Use</a>。</p>
+<p>PowerShell 示例（真实调用可能收费，只使用测试 Key）：</p>
+<pre><code>$headers = @{ Authorization = &quot;Bearer $env:DEEPSEEK_API_KEY&quot; }
+$body = @{
+  model = &quot;deepseek-flash&quot;
+  messages = @(@{ role = &quot;user&quot;; content = &quot;Compare two synthetic test plans.&quot; })
+  thinking = @{ type = &quot;enabled&quot; }
+  reasoning_effort = &quot;high&quot;
+} | ConvertTo-Json -Depth 8
+Invoke-RestMethod -Method Post -Headers $headers -ContentType &quot;application/json&quot; -Body $body -Uri &quot;https://api.deepseek.com/chat/completions&quot;</code></pre>
+<p>对同一批 10 个脱敏任务记录模型调用次数、工具等待、输出 Token、实际 P95、成功率和单任务费用；旧版本若已不可调用，使用历史日志对照，不伪造 A/B。再模拟并行工具重复回执和进程中断。电脑操作指南列明 Windows 11 x64、macOS 14+，不支持 WSL；锁屏和 UAC 可能阻断。Harness 0.3.0-rc.2 于 12 月 14 日提供内置插件入口和 cua-mcp 模板（<a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2">Release</a>），仍为 RC；仅在隔离账户、授权应用中验证 dsh --version、审批及撤权。新权重开放、许可证、SDK 最低版本、地区和数据保留条件待核。</p>
+<p><strong>⑦ 优先级：必看。</strong> 立即回归现有 deepseek-flash 路由，尤其是并行工具和状态恢复；RC 不作生产默认。</p>
+<h3 id="s5">02 Anthropic｜Plugins API GA 与 Java SDK 3.22.0</h3>
+<p><strong>① 官方事实。</strong> 12 月 14 日 Plugins API 脱离 Beta，同日 Java SDK 3.22.0 发布。官方来源：<a href="https://platform.claude.com/docs/en/release-notes/overview">平台日志</a>、<a href="https://platform.claude.com/docs/en/manage-claude/plugins-api">Plugins API</a>、<a href="https://github.com/anthropics/anthropic-sdk-java/releases/tag/v3.22.0">Java Release</a>。</p>
+<p><strong>② 技术机制。</strong> Claude Enterprise 可以查询插件库存、发布版本、配置安装权限及校验 Marketplace 内容。REST 不再要求 ce-plugins-2026-09-01 Beta Header，但仍需有效 anthropic-version。移除 Beta Header 后，content_scan.reason 从连字符改为下划线（credential-exposure → credential_exposure）。Java SDK 还将部分 Beta 类型移出旧命名空间、将安装设置写操作从 set 改为 update，移除 organization_member 目标变体；Webhook data.id 与删除响应 id 正逐步由命名资源 ID 替代，支持管理 Admin API Key、项目及会话成本标签。</p>
+<p><strong>③ 价值。</strong> 企业插件可以纳入 CI/CD、资产盘点和授权治理。最大风险是旧字符串比较不报错却不再匹配，导致安全策略失效。官方扫描结果不是独立安全认证，不能替代代码审计。</p>
+<p><strong>④ 场景。</strong> 企业 Skills/Plugins 发布平台、内部 Marketplace、Gateway 管理面及审计。</p>
+<p><strong>⑤ 工程落地。</strong> 为安全扫描枚举设计规范化适配层，未知或失败状态不得自动放行；保存 plugin version、来源、审批和扫描结论。业务租户及工具 ACL 独立于插件安装权限。管理 Key 与推理 Key 分离。</p>
+<p><strong>⑥ API、兼容及实践。</strong> 需要 Enterprise Admin API Key 和 read:plugins/write:plugins 等相应权限。先仅执行只读盘点：</p>
+<pre><code>$headers = @{
+  &quot;x-api-key&quot; = $env:ANTHROPIC_ADMIN_KEY
+  &quot;anthropic-version&quot; = &quot;2026-10-21&quot;
+}
+Invoke-RestMethod -Headers $headers -Uri &quot;https://api.anthropic.com/v1/organizations/plugins?owner_type=organization&amp;limit=20&quot;</code></pre>
+<p>按官方分页游标继续获取完整库存；Anthropic 自有插件不在该库存内。比较有/无 Beta Header 的扫描响应，测试未知枚举、旧字段、跨组访问和撤权。Java 端重新编译，检查旧命名空间、set 方法和 data.id 消费者。文档提供 Python、TS、Java 等多语言示例，但 SDK/CLI 过渡节奏不必一致。未核实功能额外收费、地区、最低运行版本；本次不涉及模型 Context、Thinking、权重许可或单价。</p>
+<p><strong>⑦ 优先级：必看。</strong> 安全策略和 Webhook 消费者应先完成契约回归再升级。</p>
+<h3 id="s6">03 OpenAI｜Java SDK 5.3.0 与多语言 Retry Observability</h3>
+<p><strong>① 官方事实。</strong> Java 5.3.0 于 12 月 14 日发布；Python 3.69.0 GitHub 页面显示 14 日发布，但版本日志标 12 日，保留两者差异。Node 7.74.0 于 12 日发布，作为多语言参考基线而非今日新增。来源：<a href="https://github.com/openai/openai-java/releases/tag/v5.3.0">Java Release</a>、<a href="https://github.com/openai/openai-java/pull/1521">Java PR #1521</a>、<a href="https://github.com/openai/openai-python/releases/tag/v3.69.0">Python Release</a>、<a href="https://github.com/openai/openai-node/releases/tag/v7.74.0">Node Release</a>。</p>
+<p><strong>② 技术机制。</strong> Java 新增 onRetry 与 onCallFinished 观测能力，可通过本地 call ID 关联重试和终态，检查服务端等待提示、选定退避时长、实际发送次数和等待总量；同步、异步客户端及单请求可分别配置。Python 与 TS 也提供重试等待和调用摘要，但不要假定回调签名完全一致。</p>
+<p><strong>③ 价值。</strong> 过去只看到最终 HTTP 200，可能漏掉中间多次限流、网络失败和重试延迟。现在可将客户端实际发送和业务请求分别统计。SDK 回调仅提供观测，不保证业务恰好一次执行，也不代表自动减少费用。未独立测量性能。</p>
+<p><strong>④ 场景。</strong> Spring Boot AI Gateway、第三方 Base URL、限流治理、FinOps、OpenTelemetry。</p>
+<p><strong>⑤ 工程落地。</strong> 将业务 taskId、逻辑 callId、API 请求 ID 分离。记录 attempt count、backoff、终态和费用；避免 SDK、网关、消息队列三层无界重试叠加。Nacos 管理重试预算配置，业务服务负责幂等。监控标签不包含 API Key、完整 Prompt 或用户隐私。</p>
+<p><strong>⑥ 实践。</strong> 在已完成 Java v5 迁移的测试分支固定 SDK 版本：</p>
+<pre><code>mvn dependency:tree &quot;-Dincludes=com.openai:*&quot;
+mvn clean verify</code></pre>
+<p>阅读 PR 中的 RetryObservers 示例，使用其本地 Mock HTTP 服务依次返回 429、503、200，不需真实 API Key。验收：一次逻辑调用、三次发送、两次重试、一个终态（假定配置允许两次重试），验证取消等待及回调异常不会污染业务状态。再测试网关附加重试及不可重复的业务写操作。Context、Thinking、模型 ID、授权、许可及 Token 价格未因本 SDK 更新改变；实际回调签名以对应版本源码为准。</p>
+<p><strong>⑦ 优先级：必看。</strong> 优先开展本地断连与退避观测实验，而非直接修改生产重试策略。</p>
+<h3 id="s7">04 Anthropic｜Claude Code 2.1.347 与 TypeScript Agent SDK 0.3.347</h3>
+<p><strong>① 官方事实。</strong> 12 月 14 日正式发布 CLI 2.1.347 与 TS SDK 0.3.347。<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">CLI Release</a>、<a href="https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.347">SDK Release</a>。</p>
+<p><strong>② 技术机制。</strong> CLI 增加付费计划 Beta 的 /eval-builder，可用历史 PR 检验 REVIEW.md 改动；跨账户或组织继续会话的提示逐步推出；OTel HTTP 导出失败增加重试，修复部分 Compaction 后用户指令处理。SDK 有 Breaking Change：含 $、括号、注释、赋值、换行或非 ASCII 字母等的只读/acceptEdits Bash 命令需进入 canUseTool；dontAsk 或无回调时拒绝。rewindFiles 对备份失败文件保留原状，并报告 skippedForFailedBackup。</p>
+<p><strong>③ 价值。</strong> 降低复杂 Shell 语法绕过权限分类的风险，提高会话恢复和撤回行为的可观测性。厂商安全修复不能替代独立沙箱测试。</p>
+<p><strong>④ 场景。</strong> Coding Agent、企业 Gateway、嵌入式 TS SDK、Windows 开发。</p>
+<p><strong>⑤ 工程落地。</strong> 区分 Shell 权限审批、文件回退、业务事务回滚；账户切换时重新授权资源。拒绝结果属于正常业务事件，不能用自动重试绕过审批。</p>
+<p><strong>⑥ 实践。</strong></p>
+<pre><code>claude --version
+npm install @anthropic-ai/claude-agent-sdk@0.3.347
+npm ls @anthropic-ai/claude-agent-sdk</code></pre>
+<p>在隔离项目中测试简单只读命令及含变量、换行等的 Bash 命令，检查 canUseTool 路径、拒绝行为和日志；用临时文件模拟备份失败，校验 rewindFiles 不误删。CLI 的系统目录删除保护明确限 macOS/Linux/WSL 等范围，不能推断原生 Windows PowerShell 或自托管 Runner 同样受保护。模型费用、Context、Thinking、许可及 SDK 最低 Node 版本未确认新变化。</p>
+<p><strong>⑦ 优先级：必看（SDK/企业用户）。</strong> 一般用户可先测试再更新。</p>
+<h3 id="s8">05 百度｜千帆联网问答 Agent Lite API 文档更新</h3>
+<p><strong>① 官方事实。</strong> 12 月 14 日官方 API 参考显示更新，计费页更新于 12 月 10 日；缺少前一版快照，不能认定是首次发布或新降价。<a href="https://cloud.baidu.com/doc/qianfan-api/s/Omxed6arg">API 参考</a>、<a href="https://cloud.baidu.com/doc/qianfan/s/Lmxd0cspe">计费说明</a>。</p>
+<p><strong>② 技术机制。</strong> POST https://qianfan.baidubce.com/v2/ai_search/agent，API Key 鉴权。会话采用 events 序列，包含用户消息、工具调用、工具结果、Agent 消息与思考消息；支持文本、图像和文档输入类型，工具回执用 tool_use_id 关联。支持思考、非思考、auto 模式。这不是普通 Chat Completions 的 messages 协议。</p>
+<p><strong>③ 价值。</strong> 封装搜索、意图判断与答案生成，适合实时联网应用。厂商低延迟描述尚无本轮独立 P95 或准确率证据。</p>
+<p><strong>④ 场景。</strong> 手机、车机、设备端问答、企业知识搜索和内容研究。</p>
+<p><strong>⑤ 工程落地。</strong> Java/Spring Boot 可使用独立 SearchAgent Adapter，将事件标准化并保留原始来源和工具 ID；不要让网页检索结果直接授权业务写入，需防提示注入、敏感信息外传和重复事件。</p>
+<p><strong>⑥ 价格及实践。</strong> 官方目录价：非思考 ¥0.012/次，思考 ¥0.022/次，auto 根据实际路由计费；默认 3 QPS，每用户每日 50 次免费额度，优先抵扣。后付费须按账户开通。使用官方完整请求示例在测试账户发送无敏感信息的查询，分别检查三种模式、引用时效、工具回执、429、断线及账单。若当日免费额已用完，100 次非思考请求为 ¥1.20、思考为 ¥2.20。实际参数、Context、模型 ID、地域、实名条件、SDK 最低版本、许可和数据留存待核，不把服务名称当作 Model ID。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 适合需要联网问答的应用，先验证协议与计费，不因文档更新强制迁移。</p>
+<h3 id="s9">06 Google 与阿里巴巴｜到期生命周期专项提醒</h3>
+<p><strong>① 官方事实。</strong> Google 的 gemini-4-argon 从 12 月 15 日起计划自动重路由至 gemini-4-carbon 并按 Carbon 费率收费；lyria-realtime-exp 与 BidiGenerateMusic、SDK live.music.connect 同日计划关闭，不自动重路由。QwenCloud 的 decision-model-preview 于 12 月 14 日到达 EoS，原公告日期 11 月 28 日。<a href="https://aistudio.google.com/docs/deprecations">Google 退役表</a>、<a href="https://docs.qwencloud.com/changelog/model-deprecations/decision-model-preview">Qwen 退役公告</a>。</p>
+<p><strong>② 机制。</strong> 自动重路由与完全下线不同：前者可能仍返回 200 却改变模型和账单；后者需要客户端切换或关闭。Qwen 公告未承诺自动重路由。</p>
+<p><strong>③ 价值。</strong> 这是生产连续性提醒，不是三项今日首次发布的新闻。</p>
+<p><strong>④ 场景。</strong> Gemini 多模态、实时音乐与高频类型化决策 Gateway。</p>
+<p><strong>⑤ 工程落地。</strong> 建立模型生命周期注册表，区分请求 ID、实际版本、退役日期、路由和计费。Lyria 可考虑非实时 lyria-3.5 或 lyria-3-clip-preview，但没有实时直接替代；Qwen 可评估既有 decision-model，不能假定 Schema 一致。</p>
+<p><strong>⑥ 实践。</strong></p>
+<pre><code>git grep -n -E 'gemini-4-argon|lyria-realtime-exp|BidiGenerateMusic|live\.music\.connect|decision-model-preview'</code></pre>
+<p>同时检查 Nacos、数据库、第三方代理。对比替代模型能力、Thinking、Context、Schema、实际费用及地区权限；无替代的实时流禁用并给出清晰错误，不对永久 4xx 无限重试。Qwen <a href="https://docs.qwencloud.com/developer-guides/getting-started/model-prices">公开价格</a>列出 decision-model 每百万输入 Token $0.042，按输入计费；不从价格相同推断与 TypeSafe 使用同一模型。未用真实账户验证具体停服时刻。</p>
+<p><strong>⑦ 优先级：必看（受影响系统）。</strong> 今天优先排查生产依赖。</p>
+<h2 id="s10">三、13 家厂商官方巡检状态</h2>
+<div class="table"><table><tr><th>厂商</th><th>状态</th><th>本轮核验及官方入口</th></tr><tr><td>OpenAI</td><td>重要更新</td><td>Java/Python 重试观测；Codex 0.177.4 已报道；<a href="https://developers.openai.com/api/docs/changelog">API</a>、<a href="https://github.com/openai/openai-java/releases/latest">Java</a>、<a href="https://github.com/openai/codex/releases/latest">Codex</a>；API 日志最新可见 12/11</td></tr><tr><td>Anthropic</td><td>重要更新</td><td>Plugins GA、Java/CLI/TS SDK；<a href="https://platform.claude.com/docs/en/release-notes/overview">平台</a>、<a href="https://github.com/anthropics/claude-code/releases/latest">CLI</a>、<a href="https://github.com/anthropics/claude-agent-sdk-python/releases/latest">Python Agent SDK</a> 0.2.192；其他资格待核</td></tr><tr><td>Google</td><td>生命周期提醒</td><td>Argon、Lyria 到期；<a href="https://aistudio.google.com/docs/changelog">Gemini</a>、<a href="https://docs.cloud.google.com/vertex-ai/docs/release-notes">Vertex</a>、<a href="https://deepmind.google/blog/">DeepMind</a>、<a href="https://github.com/google-gemini/gemini-cli/releases/latest">CLI</a> 0.73.0；未确认本期新 GA</td></tr><tr><td>xAI</td><td>部分核验</td><td><a href="https://docs.grok.com/developers/release-notes">API 日志</a> 可见最新 11/19；Build、语音、价格待核</td></tr><tr><td>智谱/Z.ai</td><td>部分核验</td><td><a href="https://zcode.z.ai/en/changelog">ZCode</a> 4.2.0 已报道；<a href="https://docs.z.ai/release-notes/new-released">模型日志</a> 返回较旧条目；Coding Plan 待核</td></tr><tr><td>DeepSeek</td><td>重要更新</td><td>V4.1 Flash-1214 与 Harness RC；<a href="https://api-docs.deepseek.com/updates/">API</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/releases">Harness</a></td></tr><tr><td>腾讯</td><td>部分核验</td><td><a href="https://cloud.tencent.com/document/product/1823/132252">TokenHub</a> 11/25 更新、<a href="https://github.com/Tencent-Hunyuan">混元</a> 可读；新权重及价格待核</td></tr><tr><td>阿里巴巴</td><td>生命周期提醒/小更新</td><td>Decision Preview 到期；<a href="https://github.com/QwenLM/qwen-code/releases">Qwen Code</a> 0.30.0 及 Desktop 0.30.0、TS 0.1.52 已有发布；12/14 主分支提交不当作新稳定版；<a href="https://docs.qwencloud.com/changelog/models">模型日志</a></td></tr><tr><td>Kimi</td><td>小更新/预发布</td><td><a href="https://github.com/MoonshotAI/kimi-code/releases">Releases</a> 12/14 CLI 2.11.0 Canary、Desktop 1.7.1 Canary，CDN 需手动发布；新模型和价格待核</td></tr><tr><td>字节跳动</td><td>部分核验</td><td><a href="https://seed.bytedance.com/en/">Seed</a> 最新主要条目 11/30，<a href="https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh">方舟</a> 12 月仍为既报 GLM 渠道，<a href="https://www.trae.ai/changelog">Trae</a> 无有效更新记录；即梦待核</td></tr><tr><td>TypeSafe AI</td><td>部分核验</td><td><a href="https://typesafe.ai/blog">博客</a> Jev 1.14.0，<a href="https://docs.typesafe.ai/">Docs</a>、<a href="https://typesafe.ai/pricing">价格</a> 可读，<a href="https://api.typesafe.ai/redoc">ReDoc</a> 依赖 JS</td></tr><tr><td>Meta AI</td><td>部分核验</td><td><a href="https://ai.meta.com/blog/">博客</a> 返回较旧条目，<a href="https://huggingface.co/meta-llama">HF</a>、<a href="https://github.com/facebookresearch">FAIR</a> 可读；消费端、SAM、权重许可待核</td></tr><tr><td>百度</td><td>文档更新</td><td>联网问答 Agent；<a href="https://cloud.baidu.com/doc/qianfan/index.html">千帆</a>、<a href="https://github.com/PaddlePaddle/PaddleOCR/releases/latest">PaddleOCR</a> 3.8.0、<a href="https://github.com/PaddlePaddle/PaddleNLP/releases/latest">PaddleNLP</a> 旧 Beta；ERNIE、Java SDK 等待核</td></tr></table></div>
+<p>十三家均有本轮查询记录，但未穷尽全部官网、研究、仓库、SDK、价格历史与账户权限，不能把部分页面未见新增标为整家经核验无新增。</p>
+<h2 id="s11">四、正式版本与 Model ID 基线</h2>
+<div class="table"><table><tr><th>项目</th><th>版本 / ID</th><th>状态</th></tr><tr><td>DeepSeek Flash</td><td>deepseek-flash → DeepSeek-V4.1-Flash-1214</td><td>API 已上线，别名不变</td></tr><tr><td>DeepSeek Pro</td><td>deepseek-v4-pro → DeepSeek-V4-Pro-0813</td><td>既有</td></tr><tr><td>DeepSeek Harness</td><td>0.3.0-rc.2</td><td>预发布</td></tr><tr><td>OpenAI Java / Python / Node</td><td>5.3.0 / 3.69.0 / 7.74.0</td><td>所查正式</td></tr><tr><td>Codex</td><td>0.177.4</td><td>既有正式</td></tr><tr><td>GPT-6.3 Astra</td><td>gpt-6.3-astra</td><td>既有正式</td></tr><tr><td>Claude Code / Agent SDK TS</td><td>2.1.347 / 0.3.347</td><td>正式</td></tr><tr><td>Anthropic Java / Agent SDK Python</td><td>3.22.0 / 0.2.192</td><td>正式</td></tr><tr><td>Plugins API</td><td>anthropic-version: 2026-10-21</td><td>GA，API Header 非 Model ID</td></tr><tr><td>Gemini CLI / Carbon</td><td>0.73.0 / gemini-4-carbon</td><td>正式</td></tr><tr><td>Qwen Code / Desktop / TS SDK</td><td>0.30.0 / 0.30.0 / 0.1.52</td><td>正式发布记录</td></tr><tr><td>Qwen Decision</td><td>decision-model</td><td>既有正式；preview 到期</td></tr><tr><td>Kimi CLI / Desktop</td><td>2.10.0 / 1.7.0</td><td>所查稳定；新 Canary 非正式</td></tr><tr><td>ZCode</td><td>4.2.0</td><td>既有</td></tr><tr><td>TypeSafe Jev</td><td>1.14.0</td><td>博客参考，别名待核</td></tr><tr><td>PaddleOCR</td><td>3.8.0</td><td>既有</td></tr></table></div>
+<h2 id="s12">五、跨厂商兼容性与迁移矩阵</h2>
+<div class="table"><table><tr><th>领域</th><th>主要风险</th><th>推荐验证</th></tr><tr><td>DeepSeek 别名</td><td>不改配置却发生模型变化</td><td>固定评测集、版本记录、历史对照</td></tr><tr><td>Thinking / Tool Calls</td><td>协议差异、并行回执错配</td><td>Provider Adapter、关联 ID、幂等</td></tr><tr><td>Computer Use</td><td>桌面权限与业务权限混淆</td><td>隔离账号、审批、取消</td></tr><tr><td>Plugins API</td><td>连字符枚举静默失配</td><td>双版本契约测试、未知值拒绝</td></tr><tr><td>Java SDK</td><td>SDK/Gateway 重试叠加</td><td>Call ID、发送次数、退避及终态</td></tr><tr><td>Claude Code</td><td>Bash 审批变化、Compaction</td><td>canUseTool、恢复回归、独立 ACL</td></tr><tr><td>百度搜索</td><td>events 与 messages 不兼容</td><td>标准化事件、引用校验、QPS</td></tr><tr><td>模型退役</td><td>自动重路由或直接 4xx</td><td>生命周期表、账单、关闭旧入口</td></tr><tr><td>Nacos / Worker</td><td>配置版本与恢复状态不一致</td><td>灰度、Checkpoint、业务回执</td></tr></table></div>
+<h2 id="s13">六、成本与类型化决策专项</h2>
+<p>TypeSafe 官方现有 Jev 价格为每百万输入 Token $0.042、输出免费；其 Choice 返回候选选择，Score 评分，Noul 命题值，Box 图像区域。官方称共享 state 可并行评估问题；准确率、延迟、RLCD、置信校准、Danger Zone 和模型别名变化未独立验证，ReDoc 未取得完整 Schema。<a href="https://typesafe.ai/pricing">官方价格</a>、<a href="https://docs.typesafe.ai/introduction">开发文档</a>。</p>
+<div class="table"><table><tr><th>服务</th><th>公开计费口径</th><th>说明</th></tr><tr><td>DeepSeek Flash</td><td>未命中输入 $0.15–0.30 / 百万 Token；输出 $0.60–1.20</td><td>随时段变化</td></tr><tr><td>Jev</td><td>$0.042 / 百万输入 Token</td><td>输出免费</td></tr><tr><td>Qwen decision-model</td><td>$0.042 / 百万输入 Token</td><td>按输入计费</td></tr><tr><td>百度联网问答 Lite</td><td>¥0.012–0.022 / 次</td><td>免费额用完后按模式收费</td></tr></table></div>
+<p>这些不是同一类任务，不能直接排性价比。决策服务用同一脱敏标注集测错误自动放行率、准确率、校准、P95 与每成功任务费用。Gemini 4 新缓存写入费计划 2027-01-12 生效，仍是未来变化：<a href="https://aistudio.google.com/docs/caching">缓存指南</a>。</p>
+<h2 id="s14">七、今日工程行动 Checklist</h2>
+<p class="check"><label><input type="checkbox"> 先扫描 Argon、Lyria、Decision Preview 生产依赖及 Nacos 配置。</label></p>
+<p class="check"><label><input type="checkbox"> 对 deepseek-flash 重新运行固定任务集，记录真实模型版本、并行等待和用量。</label></p>
+<p class="check"><label><input type="checkbox"> 在隔离 Windows 11 x64 测试 Harness RC 的工具审批、撤权与恢复。</label></p>
+<p class="check"><label><input type="checkbox"> 回归 Plugins API 新旧枚举、Java 命名类型与 Webhook 字段。</label></p>
+<p class="check"><label><input type="checkbox"> 使用 Java RetryObservers 本地模拟 429、503、200，核对实际发送次数。</label></p>
+<p class="check"><label><input type="checkbox"> 回归 Claude SDK Bash 审批、文件恢复与 Compaction。</label></p>
+<p class="check"><label><input type="checkbox"> 用百度测试额度核对三种模式、引用、限流和账单。</label></p>
+<p class="check"><label><input type="checkbox"> 对 TypeSafe 与 Qwen 决策接口做独立契约/校准评测，继续核验各厂商待核渠道。</label></p>
+<h2 id="s15">八、综合技术判断</h2>
+<p>今天的主线是模型、工具与运行时的契约治理。DeepSeek 同一别名升级意味着即使业务没有改一行代码，实际推理行为仍会改变；Anthropic 插件 GA 提醒我们字符串和权限契约也会变化；OpenAI 重试观测则帮助识别业务请求背后的隐藏 API 发送。</p>
+<p>最推荐的实践是 Java SDK 本地重试实验：一次业务调用与实际三次 HTTP 发送并不等价。将其与 DeepSeek 并行工具的等待时间结合，可以建立端到端的 Agent 观测模型：任务 ID → 逻辑调用 ID → 实际发送 → 工具回执 → 业务终态。不要把最终 200、模型记忆或 Checkpoint 当作业务恰好一次的保证。</p>
+<p>本轮未实际调用收费 API、执行生产升级或独立复现 Benchmark，示例为待验证工程方案；未知的版本、区域、许可、价格及可用性未使用猜测值。</p><footer>AI Daily Hub · official-ai · 外部官方链接需联网。</footer></main></body></html>
