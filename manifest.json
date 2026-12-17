@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 280
+    "verified_full_reports": 281
   },
   "categories": [
     {
@@ -885,6 +885,13 @@
       "description": "结合 GitHub Trending、Star 增长与仓库更新，分析开源项目用途、成熟度、优劣、风险和场景。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-18",
+          "title": "GitHub 热榜日报｜2026 年 12 月 18 日",
+          "label": "2026-12-18 · LangChain4j / Unity Catalog / Gemini Skills",
+          "path": "reports/github-trending/2026-12-18.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-17",
           "title": "GitHub 热榜日报｜2026 年 12 月 17 日",
