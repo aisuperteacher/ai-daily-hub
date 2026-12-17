@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 短剧技术雷达｜2026-12-18</title><style>*{box-sizing:border-box}body{margin:0;background:#f5e7c8;color:#26231f;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:960px;margin:auto;padding:24px}h1{font-size:clamp(28px,5vw,49px);line-height:1.25;letter-spacing:-1px;border-bottom:5px solid #27231d;padding:20px 0}h2{background:#213e43;color:#fff;padding:12px 16px;margin-top:35px;scroll-margin-top:15px}h3{background:#ebaa54;padding:13px 16px;margin:25px -0px 10px;border:2px solid #302820;box-shadow:4px 4px 0 #302820;font-size:20px;line-height:1.5}p{margin:10px 0;padding:0 8px;overflow-wrap:anywhere}strong{color:#80412e}a{color:#145e68;text-decoration-thickness:2px}nav{background:#fff8e6;border:2px solid #302820;padding:15px;display:flex;flex-wrap:wrap;gap:10px}nav a{padding:3px 7px}code{background:#eee1c4;padding:2px 4px}footer{border-top:2px solid #302820;margin-top:24px;padding:12px 0;font-size:14px}@media(max-width:600px){main{padding:14px}h3{font-size:18px}p{padding:0}}</style></head><body><main>
+<h1>AI 短剧技术雷达｜2026-12-18</h1>
+<nav aria-label="目录"><a href="#s1">一、重大更新</a> <a href="#s2">二、值得测试的新技术</a> <a href="#s3">三、开源与前沿论文</a> <a href="#s4">四、生产实践与工作流</a> <a href="#s5">五、今天最值得测试的 3 个技术/工具</a> <a href="#s6">六、对 AI 短剧生产流程的影响判断</a> <a href="#s7">七、今日小练习：25 分钟完成局部编辑与配乐分轨实验</a></nav>
+<p>北京时间 2026 年 12 月 18 日，星期五。本期覆盖 12 月 15—17 日新增及前期漏报，已对照 12 月 17 日报告去重。</p>
+<p><strong>今日核心趋势：视频生产正在从一次性生成，转向导演实时控制、历史素材延续、音轨独立编辑和多模型协作。</strong> 本期精选 9 项，尤其关注 Meta Muse Video 2、Seedance 2.6、MiniMax H3 Max Director 和 PixVerse-Omni 技术报告。以下性能数据来自公开文档与论文，未进行付费实测。</p>
+<h2 id="s1">一、重大更新</h2>
+<h3>01. Meta Muse Video 2 / Muse Image 2｜12 月 16 日</h3>
+<p><strong>发生了什么：</strong> Meta 新一代图像与视频模型发布，fal 同日接入。</p>
+<p><strong>核心技术变化：</strong> 视频支持 4—30 秒、720p、24 fps、原生音频、最多 20 张参考图以及续写和编辑；图像模型支持组合最多 10 张图片。生成前还有提示词规划环节。</p>
+<p><strong>相比之前提升：</strong> 相较第一代视频预览，第二代提供更完整的生成、延续和编辑接口；尚未取得同条件角色一致性提升比例。</p>
+<p><strong>短剧价值：</strong> 先完成角色定妆与场景图，再生成多镜头；通过续写保持剧情，并对已有表演局部修改。</p>
+<p><strong>可用性/成本/限制：</strong> fal 已提供 API、MCP 和网页入口。视频编辑按输入和输出各 0.08 美元/秒计费，5 秒输入加 5 秒输出为 0.80 美元。720p 不代表最终高清交付，中文口型仍待验证。</p>
+<p><strong>是否立即测试：</strong> 是，优先用 5 秒授权视频测试仅更改背景而保持人物表演。</p>
+<p>来源：<a href="https://ai.meta.com/blog/generative-ai-avatars/">Meta 官方模型入口</a> · <a href="https://fal.ai/learn/devs/muse-image-2-and-muse-video-2">fal 发布说明</a> · <a href="https://fal.ai/models/meta/muse-video-2/video-to-video">编辑报价</a>。</p>
+<h3>02. Seedance 2.6 / 2.6 Flash｜12 月 16 日公布</h3>
+<p><strong>发生了什么：</strong> 字节跳动在火山引擎 FORCE 大会上公布新版本。</p>
+<p><strong>核心技术变化：</strong> 重点优化复杂指令遵从、高动态运动、人物表演与画面构图。Dreamina 官方页面列出 4—30 秒生成、最多 50 个参考文件和时间戳编辑。</p>
+<p><strong>相比之前提升：</strong> 多模态参考和时间戳编辑在 2.5 已存在，不能全部算作 2.6 新功能。当前官方强调质量改善，未核实独立量化基准。</p>
+<p><strong>短剧价值：</strong> 适合验证多人物复杂动作、镜头运动和局部修改时的身份保持。</p>
+<p><strong>可用性/成本/限制：</strong> BytePlus 文档仍标注在线试用和 API 即将开放，价格待定。网上流传的 45 秒、70 个参考文件与当前官方页面不一致，不纳入生产预算。</p>
+<p><strong>是否立即测试：</strong> 暂不调用；先准备与 2.5 完全相同的测试集，等待正式开放。</p>
+<p>来源：<a href="https://dreamina.capcut.com/seedance/seedance-2-6">Dreamina 官方模型页</a> · <a href="https://docs.byteplus.com/es/docs/modelark/seedance-2-5">BytePlus 文档</a> · <a href="https://m.21jingji.com/article/20261217/herald/6e593d8495cdb495804bad131301f6aa.html">12 月 17 日行业报道</a>。</p>
+<h2 id="s2">二、值得测试的新技术</h2>
+<h3>03. MiniMax H3 Max Director｜12 月 16 日 fal 更新</h3>
+<p><strong>发生了什么：</strong> fal 增加连续视频导演接口。</p>
+<p><strong>核心技术变化：</strong> 支持流式视频、按整秒设置剧情节拍、实时追加或替换后续脚本、历史片段提示词记忆及音频队列。</p>
+<p><strong>相比之前提升：</strong> 相较一次性提交固定提示词，导演可以在生成会话中调整后续剧情。连续性是产品目标，非无漂移保证。</p>
+<p><strong>短剧价值：</strong> 适合即兴辩论、连续主持及剧情预演，可把交互式导演指令纳入 Agent。</p>
+<p><strong>可用性/成本/限制：</strong> fal 标价 0.08 美元/生成秒，每次会话最低收费 4.80 美元；超过 15 分钟需申请。新指令受生成块边界约束，不等于逐帧立即响应。</p>
+<p><strong>是否立即测试：</strong> 优先阅读接口并离线模拟剧情队列；真实测试前核对最低收费。</p>
+<p>来源：<a href="https://fal.ai/changelog">fal 更新日志</a> · <a href="https://fal.ai/models/minimax/h3-max/director">Director 接口</a>。</p>
+<h3>04. Google Lyria 4｜12 月 15 日发布，近期补报</h3>
+<p><strong>发生了什么：</strong> Google 在 Flow Music 等产品中推出新版音乐模型。</p>
+<p><strong>核心技术变化：</strong> 可依据哼唱或乐器录音生成音乐；先规划歌曲结构，再生成音频；支持替换乐器分轨、局部重做和保持旋律的歌词翻译。</p>
+<p><strong>相比之前提升：</strong> 不必因为某一段配乐不满意而重新生成整首音乐；未核实实际混音质量提升比例。</p>
+<p><strong>短剧价值：</strong> 固定栏目主题曲可复用旋律，针对不同剧情只修改配器、节奏或情绪段落。</p>
+<p><strong>可用性/成本/限制：</strong> 官方列出 45 秒至 5 分钟的音乐规划范围。Flow Music、Gemini API 等逐步开放；人声上传存在地区和接口差异，生成音频带 SynthID，价格及商用条款需核实。</p>
+<p><strong>是否立即测试：</strong> 是，先用原创旋律制作两个情绪版本，并检查对白是否清晰。</p>
+<p>来源：<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">DeepMind 技术公告</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/">Flow Music 公告</a>。</p>
+<h3>05. HappyWan Prime 4K/HDR 编辑｜12 月 17 日</h3>
+<p><strong>发生了什么：</strong> fal 的 Prime 视频编辑接口新增 4K 分辨率和 HDR 参数。</p>
+<p><strong>核心技术变化：</strong> 对现有视频执行多模态参考编辑，输出沿用源视频长度；HDR 需要 4K 输出。</p>
+<p><strong>相比之前提升：</strong> 编辑交付规格扩展至 4K/HDR，而非单纯生成新视频。未证明原生细节或人物一致性同步提升。</p>
+<p><strong>短剧价值：</strong> 可将通过审核的重点镜头用于高规格交付，但普通竖屏对白不必默认使用 4K HDR。</p>
+<p><strong>可用性/成本/限制：</strong> 已列入 API schema。1080p 编辑原价按输出 0.28、输入 0.168 美元/秒计费，10 秒进出共 4.48 美元；该页面列有截至 2027 年 1 月 14 日 00:00 UTC 的五折优惠。4K 编辑实际价格需另查，不能套用文生视频报价。</p>
+<p><strong>是否立即测试：</strong> 仅对已有合格镜头做小范围测试，优先验证颜色管理和局部改动保真。</p>
+<p>来源：<a href="https://fal.ai/changelog">更新日志</a> · <a href="https://fal.ai/models/alibaba/happy-wan/prime/edit-video/api">编辑 schema</a> · <a href="https://fal.ai/models/alibaba/happy-wan/prime/edit-video">编辑报价</a>。</p>
+<h3>06. Seed3D 3.0｜12 月 16 日 fal 接入</h3>
+<p><strong>发生了什么：</strong> 字节 Seed3D 3.0 图生三维接口上线 fal。</p>
+<p><strong>核心技术变化：</strong> 支持单张正面图或最多六视角，生成带 PBR 材质的三维网格，最高 250 万面、8K 纹理。</p>
+<p><strong>相比之前提升：</strong> 多视角为几何重建提供额外约束；高面数和高纹理规格不等于拓扑质量或动画可用性必然更好。</p>
+<p><strong>短剧价值：</strong> 建立固定杯子、桌椅、麦克风等道具资产，跨机位复用，避免画面生成时道具外观变化。</p>
+<p><strong>可用性/成本/限制：</strong> fal 默认中等几何加 4K 纹理约 0.50 美元；高规格几何、纹理会增加费用。仍需检查比例、材质、网格和授权。</p>
+<p><strong>是否立即测试：</strong> 有三维资产需求时值得测试；从一个简单道具开始。</p>
+<p>来源：<a href="https://fal.ai/changelog">fal 更新日志</a> · <a href="https://fal.ai/models/bytedance/seed3d/v3">Seed3D 3.0 API</a>。</p>
+<h2 id="s3">三、开源与前沿论文</h2>
+<h3>07. PixVerse-Omni 技术报告｜12 月 16 日 arXiv 提交</h3>
+<p><strong>发生了什么：</strong> PixVerse 团队公开统一多模态视频生成技术报告，补充此前 V7 产品发布的底层机制。</p>
+<p><strong>核心技术变化：</strong> 统一模型骨干处理生成和编辑；采用流自适应稀疏注意力、视觉 Token 专家混合、低精度专家计算与序列并行，处理超长时空上下文。</p>
+<p><strong>相比之前提升：</strong> 作者报告研究模型可原生生成 90 秒 2K 视频、最多 40 个镜头；相对全精度基线服务计算成本降低约 60%。注意力最高 99% 稀疏并不代表总计算量降低 99%。</p>
+<p><strong>短剧价值：</strong> 为分钟级连贯剧情、人物及场景一致性和精细事件控制提供技术方向；V-Pitfalls 评测思路可用于检查物理合理性和剧情因果。</p>
+<p><strong>可用性/成本/限制：</strong> 论文公开不等于权重开放。90 秒属于研究报告结果，与已报道的 V7 商业端 60 秒上限应分开；内部成本降低不等于 API 售价下降。</p>
+<p><strong>是否立即测试：</strong> 借鉴评测方法，先对 10 秒多人物视频逐项验收，不必等待权重。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.25958">原始论文</a>。</p>
+<h2 id="s4">四、生产实践与工作流</h2>
+<h3>08. PixVerse ChatGPT 插件升级｜12 月 16 日</h3>
+<p><strong>发生了什么：</strong> PixVerse 将 V7 接入升级后的 ChatGPT 插件。</p>
+<p><strong>核心技术变化：</strong> 同一对话可衔接创意、分镜、参考素材与视频生成，新增 Canvas、创作工作流、局部编辑、超分及云端 Blender 渲染。</p>
+<p><strong>相比之前提升：</strong> 减少不同工具间手工搬运素材；尚无端到端制作耗时对照。</p>
+<p><strong>短剧价值：</strong> 非专业创作者可在同一工作环境内制作短剧预演；技术团队可研究怎样传递角色 ID、参考素材及审核状态。</p>
+<p><strong>可用性/成本/限制：</strong> 厂商宣布可用，账户地区、插件权限及收费需核实。本期没有安装插件或提交生成任务。</p>
+<p><strong>是否立即测试：</strong> 是，先测试分镜规划和工作流组织，不触发付费生成。</p>
+<p>来源：<a href="https://pixverse.ai/en/blog/pixverse-upgrades-chatgpt-plugin-with-v7">PixVerse 官方插件公告</a>。</p>
+<h3>09. HeyGen Avatar 6 与开发者能力｜12 月 16 日月度总结，历史补充</h3>
+<p><strong>发生了什么：</strong> HeyGen 更新 11 月产品总结，明确 Avatar 6 原始发布日期为 11 月 17 日。</p>
+<p><strong>核心技术变化：</strong> 表演动作随台词变化，参考动作上下文由约 3 秒扩展至 30 秒，支持自定义动作指导；数字人通过 API 和 MCP 提供。</p>
+<p><strong>相比之前提升：</strong> 厂商报告 270 次明确选择中，42.2% 将 Avatar 6 选为真人，据此计算不可区分度为 84.4%，高于 Avatar V 的 44.4%。这不是 84.4% 观众均被骗的比例。</p>
+<p><strong>短剧价值：</strong> 为固定主持人物的手势、情绪和长期表演建立基准，可与纯视频模型对照。</p>
+<p><strong>可用性/成本/限制：</strong> Turbo 与 Pro 的套餐权限不同；研究演示最长 25—28 分钟及 2880×1620 不等于所有用户均可使用。部分旧头像不兼容；实际价格需查套餐。旧 Panda 引擎停用风险仍应按此前报告检查。</p>
+<p><strong>是否立即测试：</strong> 使用现有授权头像做同台词 A/B 对照；没有使用 HeyGen 则不必专门购买。</p>
+<p>来源：<a href="https://www.heygen.com/blog/heygen-november-2026-release">HeyGen 官方月度总结</a>。</p>
+<h2 id="s5">五、今天最值得测试的 3 个技术/工具</h2>
+<p>1. <strong>Muse Video 2：</strong> 验证已有镜头的局部编辑能否保留人物、动作、机位及声音。</p>
+<p>2. <strong>Lyria 4：</strong> 使用原创旋律探索固定栏目配乐、分轨替换及对白混音。</p>
+<p>3. <strong>PixVerse ChatGPT 插件：</strong> 验证从剧本到分镜、参考素材的组织能力，不必先消耗视频生成额度。</p>
+<p>H3 Max Director 值得跟踪，但每次会话最低收费 4.80 美元，暂列研发候选。Seedance 2.6 等正式开放后再实测。</p>
+<h2 id="s6">六、对 AI 短剧生产流程的影响判断</h2>
+<p>建议采用“角色与声音资产 → 事件时间轴 → 低成本候选 → 逐项验收 → 局部编辑 → 独立配乐混音 → 按需高清交付”的生产链。</p>
+<p><strong>真正值得优化的是合格镜头成本，而非单次生成价格。</strong> 以 Muse Video 2 编辑为例，5 秒输入和输出共计 0.80 美元；若尝试合格率假设为 50%，独立重复尝试的期望费用为 1.60 美元，不含原始视频及后期。这只是成本模型，不是实际合格率。H3 Director 则需要把最低会话费用计入预算。</p>
+<p>建议同时记录 <code>shot_id</code>、角色 ID、源素材、模型版本、输入输出秒数、编辑范围、费用和审核证据，避免错误素材进入可复用资产库。</p>
+<h2 id="s7">七、今日小练习：25 分钟完成局部编辑与配乐分轨实验</h2>
+<p><strong>目标：</strong> 验证同一镜头修改背景或配乐后，人物、对白及原有时序能否保留。</p>
+<p><strong>准备材料：</strong> 一段 5—10 秒自有或授权双人物视频、独立对白音轨、原创或获授权音乐、现有多轨剪辑器、文本编辑器。没有新模型权限时可直接用本地素材模拟，不必付费。</p>
+<p><strong>步骤（25 分钟）：</strong> 4 分钟记录原片角色、台词及切镜；5 分钟编写只修改背景光线的指令并明确禁止变更事项；6 分钟使用已有素材或已获许可的工具制作候选；6 分钟在独立音轨替换配乐，逐项对照人物、动作、背景、口型、对白及时间轴；4 分钟记录失败原因、耗时和费用。</p>
+<p><strong>验收标准：</strong> 保留原片、候选片、对白轨和音乐轨；六个检查维度均有明确结论，记录失败区间；背景变化不应导致身份或对白变化；音乐不应掩盖对白。模拟与真实调用必须分开记录。</p>
+<p><strong>思考题：</strong> 为什么背景编辑成功不代表人物表演被完整保留？为什么生成配乐应独立于对白，而不是每次都生成完整音视频？</p>
+<p><strong>真实流程扩展：</strong> 将局部编辑任务定义为含 <code>shot_id</code>、<code>edit_scope</code>、<code>preserve_constraints</code>、<code>audio_tracks</code>、<code>budget</code> 和 <code>review_status</code> 的结构化对象。导演 Agent 指定修改范围，审核 Agent 返回逐项证据，人确认后提交可编辑工程。</p>
+<p>本期正文已完整交付。未发现需要把此前公布的长视频规格重复列为新发布的理由，也未执行任何付费调用。</p>
+</main></body></html>
