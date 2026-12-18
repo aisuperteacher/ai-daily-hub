@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 281
+    "verified_full_reports": 282
   },
   "categories": [
     {
@@ -1827,6 +1827,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-18",
+          "title": "AI/Cloud 活动奖励巡检｜2026-12-18",
+          "label": "2026-12-18 · Grok 推荐奖励 / Claude Duet / 学生权益",
+          "path": "reports/offers/2026-12-18.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-17",
           "title": "AI/Cloud 活动奖励巡检｜2026-12-17",
           "label": "2026-12-17 · Qoder Ultimate / Copilot 七折 / CloudBase 调整",
@@ -2002,7 +2009,7 @@
           "kind": "full"
         }
       ],
-      "last_run": "2026-12-17"
+      "last_run": "2026-12-18"
     },
     {
       "id": "learning",
