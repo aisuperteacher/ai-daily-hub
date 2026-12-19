@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 10,
-    "verified_full_reports": 294
+    "verified_full_reports": 295
   },
   "categories": [
     {
@@ -1614,6 +1614,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-20",
+          "title": "自媒体政策与创作者机会周报｜2026.12.14—12.20",
+          "label": "12/14—12/20 完整周报",
+          "path": "reports/creator-policy/2026-12-20.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-13",
           "title": "自媒体政策周报｜2026.12.07—12.13",
           "label": "12/07—12/13 完整周报",
@@ -1663,7 +1670,7 @@
           "kind": "full"
         }
       ],
-      "last_run": "2026-12-13"
+      "last_run": "2026-12-20"
     },
     {
       "id": "tech-brief",
