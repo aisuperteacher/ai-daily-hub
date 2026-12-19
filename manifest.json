@@ -4,8 +4,8 @@
   "scope": "public_briefings_only",
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
-    "topic_count": 10,
-    "verified_full_reports": 295
+    "topic_count": 11,
+    "verified_full_reports": 296
   },
   "categories": [
     {
@@ -2190,6 +2190,28 @@
         }
       ],
       "last_run": "2026-11-11"
+    },
+    {
+      "id": "industry-weekly",
+      "slug": "industry-weekly",
+      "name": "全球行业趋势周报",
+      "short": "AI Agent · 一人公司 · 企业架构 · 金融科技",
+      "icon": "◎",
+      "description": "每周一北京时间09:00更新全球行业趋势，聚焦四大领域，按发生了什么、为何值得关注、接下来该关注什么解读，附来源与行动建议。提前版独立保存。",
+      "source_status": "partial_archive",
+      "reports": [
+        {
+          "date": "2026-12-20",
+          "title": "全球行业趋势与工作洞察周报｜第004期提前版",
+          "label": "第004期 · 12/14—12/20 提前版（07:38:49 截止）",
+          "path": "reports/industry-weekly/2026-12-21_preview.html",
+          "kind": "full",
+          "edition": "preview",
+          "issue": "004",
+          "period_start": "2026-12-14",
+          "cutoff": "2026-12-20T07:38:49+08:00"
+        }
+      ]
     }
   ]
 }
