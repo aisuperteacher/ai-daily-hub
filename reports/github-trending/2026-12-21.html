@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub 热榜日报｜2026 年 12 月 21 日</title><style>:root{color-scheme:light dark}body{font:16px/1.72 system-ui,sans-serif;margin:0;background:#f3f6fb;color:#18263a}main{max-width:900px;margin:auto;padding:22px clamp(14px,4vw,38px);background:#fff}h1,h2,h3,h4{line-height:1.35}h2{border-bottom:1px solid #ccd8e7;padding-bottom:.4em;margin-top:1.8em}a{color:#075caa}hr{border:none;border-top:1px solid #ccd8e7}pre,.note{background:#ecf2f8;padding:12px;border-radius:8px}pre,.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:450px}th,td{border:1px solid #ccd8e7;padding:.5em;text-align:left}figure{margin:1em auto;max-width:460px}.metric{font-weight:700;margin-top:-.4em}@media(prefers-color-scheme:dark){body,main{background:#142033;color:#e5edf6}pre,.note{background:#23334a}a{color:#9bc9ff}}</style></head><body><main><nav><a href="../../index.html?topic=github-trending">← GitHub 热榜日报归档</a></nav><p class="note">归档说明：本页按北京时间 12 月 21 日的已生成正文恢复。原稿中未提供可转存数据的两张热度图不猜测重画；相同热度数字可在总览表查看。保留原稿中的公开直达来源。</p>
+<h1>GitHub 热榜日报｜2026 年 12 月 21 日</h1>
+<p>星期一 · 北京时间早间版 · 7 个精选开源项目</p>
+<p><strong>今日核心判断：AI 应用开发正在形成更加清晰的工程分工——Agent 运行框架、用户交互协议、模型调用接口、工作流引擎，以及独立的代码质量检查工具。</strong></p>
+<p>今天有四项值得关注的技术进展：</p>
+<ul><li><strong>Agent 前端交互：</strong> AG-UI 最新版本涉及 Claude Agent SDK 会话恢复和历史记录验证，并存在不兼容变更。</li><li><strong>工作流可靠性：</strong> Dagu 于 12 月 20 日发布新版本，可以根据命令输出判断业务失败，而不只是依赖进程退出码。</li><li><strong>AI 编程工具：</strong> Jcode 公布新的多会话内存基准，并持续完善费用统计与执行记录。</li><li><strong>Java 代码质量：</strong> NullAway 再次进入 Java 分类榜，值得作为 AI 生成代码的编译期质量门禁研究。</li></ul>
+<h2>一、今日精选总览</h2>
+<p>精选仓库</p>
+<p class="metric">7</p>
+<p>Java 相关项目</p>
+<p class="metric">2</p>
+<p>最高入选热度信号</p>
+<p class="metric">+684</p>
+<p>Immich</p>
+<div class="scroll"><table><thead><tr><th>官方 GitHub 仓库</th><th>累计 Star</th><th>榜单热度</th><th>关注度</th></tr></thead><tbody><tr><td><a href="https://github.com/ag-ui-protocol/ag-ui">ag-ui-protocol/ag-ui</a></td><td>23,268</td><td>+91</td><td>★★★★★</td></tr><tr><td><a href="https://github.com/dagucloud/dagu">dagucloud/dagu</a></td><td>4,870</td><td>+8</td><td>★★★★★</td></tr><tr><td><a href="https://github.com/1jehuang/jcode">1jehuang/jcode</a></td><td>22,990</td><td>+180</td><td>★★★★★</td></tr><tr><td><a href="https://github.com/google-gemini/gemini-api-cli">google-gemini/gemini-api-cli</a></td><td>5,516</td><td>+129</td><td>★★★★★</td></tr><tr><td><a href="https://github.com/opendataloader-project/opendataloader-pdf">opendataloader-project/opendataloader-pdf</a></td><td>30,696</td><td>+144</td><td>★★★★★</td></tr><tr><td><a href="https://github.com/apache/nullaway">apache/nullaway</a></td><td>4,153</td><td>+0</td><td>★★★★☆</td></tr><tr><td><a href="https://github.com/immich-app/immich">immich-app/immich</a></td><td>122,856</td><td>+684</td><td>★★★★☆</td></tr></tbody></table></div>
+<p><strong>全站 Trending 入选项目</strong></p>
+<hr>
+<p><strong>Java / Go 分类榜入选项目</strong></p>
+<p>两个图表使用不同刻度。数据来自全站、Java 和 Go 动态榜单。</p>
+<p>本期采用 GitHub 官方动态榜单，并参考 12 月 20 日 07:38 UTC（北京时间 15:38）的独立历史快照。官方动态页面没有给出统一的精确采集时刻，因此 <code>stars today</code> 仅作为榜单热度信号，不视为北京时间自然日净增长。</p>
+<p>昨天已经详细介绍过的 SkillHub、AgentTeams、Spring Boot 等项目，本期不机械重复。</p>
+<hr>
+<h2>二、逐仓库完整分析</h2>
+<h3>01. AG-UI —— Agent 与用户之间的标准交互协议</h3>
+<p>TypeScript · Python · Event Streaming · Agent UI</p>
+<p>累计 Star</p>
+<p class="metric">23,268</p>
+<p>Trending</p>
+<p class="metric">+91</p>
+<p>近期发布</p>
+<p class="metric">12-18</p>
+<p><strong>官方仓库：</strong> <a href="https://github.com/ag-ui-protocol/ag-ui">ag-ui-protocol/ag-ui</a></p>
+<p><strong>主要用途与技术栈：</strong> 通过事件流将 Agent 后端与前端应用连接起来，传输消息、运行状态和工具执行事件。主要采用 TypeScript、Python、HTTP 流式通信及框架适配器。</p>
+<p><strong>近期热度与维护：</strong> 12 月 18 日发布更新，TypeScript 的 Claude Agent SDK 适配包升级至 0.0.11，Python 对应包升级至 0.3.1。新版本加强历史记录验证与会话恢复，并要求运行时使用配套 Claude Code CLI 2.1.350。会话升级不可逆，未通过验证的历史记录将被拒绝。</p>
+<h4>MCP、A2A 和 AG-UI 的区别</h4>
+<figure><svg viewBox="0 0 340 278" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="75" y="8" width="190" height="40" rx="6" fill="#62748A" fill-opacity=".12" stroke="#62748A" /><text x="170" y="32" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">用户 / Web 应用</text><path d="M170 48 V93 M166 87 l4 6 4 -6 M166 54 l4 -6 4 6" fill="none" stroke="#16836C" /><text x="182" y="75" font-size="11" fill="#16836C" font-weight="600">AG-UI</text><rect x="75" y="93" width="190" height="49" rx="6" fill="#16836C" fill-opacity=".12" stroke="#16836C" /><text x="170" y="113" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">主 Agent</text><text x="170" y="129" text-anchor="middle" font-size="10" fill="currentColor">模型推理 · 状态 · 业务逻辑</text><path d="M170 142 V163 H83 V210 M170 163 H257 V210" stroke="currentColor" fill="none" opacity=".6" /><text x="92" y="189" font-size="11" font-weight="600" fill="#2563A6">MCP</text><text x="267" y="189" font-size="11" font-weight="600" fill="#7565A6">A2A</text><rect x="5" y="210" width="156" height="46" rx="6" fill="#2563A6" fill-opacity=".1" stroke="#2563A6" /><rect x="179" y="210" width="156" height="46" rx="6" fill="#7565A6" fill-opacity=".1" stroke="#7565A6" /><text x="83" y="229" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">工具与数据</text><text x="83" y="244" text-anchor="middle" font-size="9.5" fill="currentColor">API · 文件 · 知识库</text><text x="257" y="229" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">其他 Agent</text><text x="257" y="244" text-anchor="middle" font-size="9.5" fill="currentColor">任务委派与协作</text></svg></figure>
+<p>三种协议可以互补，分别解决人与 Agent、Agent 与工具、Agent 与 Agent 的交互问题。</p>
+<p><strong>核心优点：</strong> 将前端与 Agent 实现解耦，便于展示实时进度、工具调用与运行状态，也有利于多个后端框架共享同一套用户界面。</p>
+<p><strong>主要缺点与局限：</strong> 协议不能替代身份认证、工具授权或持久化执行。此次会话格式升级不可逆，不能直接在生产历史数据上试验。</p>
+<p><strong>成熟度与维护活跃度：</strong> 中高，近期发布活跃，但部分适配 SDK 仍处于 0.x 阶段。</p>
+<p><strong>适合人群与场景：</strong> AI 应用开发者、企业 Agent 平台、实时任务界面及多 Agent 产品。</p>
+<p><strong>是否值得关注：★★★★★。</strong> 值得作为 AI 应用前端架构的重点学习对象。</p>
+<p><strong>行动建议：</strong> 使用官方 Python Server 和 TypeScript Client 示例，验证消息流、运行完成事件及连接中断后的状态处理。测试新版 SDK 时先备份会话数据。</p>
+<p>来源：<a href="https://github.com/ag-ui-protocol/ag-ui#readme">官方 README</a> · <a href="https://github.com/ag-ui-protocol/ag-ui/releases">官方 Releases</a>。</p>
+<hr>
+<h3>02. Dagu —— 轻量级工作流与任务调度引擎</h3>
+<p>Go · YAML · DAG · SSH · Docker · MCP</p>
+<p>累计 Star</p>
+<p class="metric">4,870</p>
+<p>Go Trending</p>
+<p class="metric">+8</p>
+<p>近期版本</p>
+<p class="metric">2.31.1</p>
+<p><strong>官方仓库：</strong> <a href="https://github.com/dagucloud/dagu">dagucloud/dagu</a></p>
+<p><strong>主要用途与技术栈：</strong> 可自托管的工作流引擎，通过 YAML 编排 Shell、SSH、容器及其他任务。采用 Go，基础部署无需独立数据库。</p>
+<p><strong>近期热度与维护：</strong> 12 月 20 日发布 v2.31.1，增加 <code>fail_on</code> 业务失败判定、等待人工继续输入的聊天步骤，以及管理员通过 MCP 发起升级的能力。</p>
+<div class="scroll"><table><thead><tr><th>新功能</th><th>实际工程意义</th></tr></thead><tbody><tr><td><code>fail_on</code></td><td>命令退出码为 0 时，仍可根据输出内容判断任务失败</td></tr><tr><td>Chat Steps</td><td>模型每轮执行后可等待人工输入</td></tr><tr><td>MCP Upgrade</td><td>在满足权限与配置条件时，可通过 MCP 发起升级</td></tr></tbody></table></div>
+<h4>为什么进程执行成功不等于业务成功？</h4>
+<p><strong>核心优点：</strong> 部署较轻，业务脚本和调度逻辑分离，适合将分散的定时任务整理为有依赖、可观察、可重试的工作流。</p>
+<p><strong>主要缺点与局限：</strong> 文本匹配可能误判业务失败，关键任务仍应使用结构化结果和明确状态协议。自动重试不保证业务幂等。MCP 升级属于高权限操作，不宜向普通 Agent 开放。</p>
+<p><strong>成熟度与维护活跃度：</strong> 中高，2.x 版本近期维护活跃；大规模生产部署可靠性未实测。</p>
+<p><strong>适合人群与场景：</strong> 自动化日报、文件备份、小团队运维、AI 内容流水线及轻量任务调度。</p>
+<p><strong>是否值得关注：★★★★★。</strong> 具有直接的自动化实践价值。</p>
+<p><strong>行动建议：</strong> 创建一个公开数据采集、HTML 生成、完整性检查、归档的四阶段测试工作流，模拟退出码为 0 但内容不完整的情况，确认后续归档步骤被阻断。</p>
+<p>来源：<a href="https://github.com/dagucloud/dagu#readme">官方 README</a> · <a href="https://github.com/dagucloud/dagu/releases">官方 Releases</a>。</p>
+<hr>
+<h3>03. Jcode —— Rust 高性能 Coding Agent Harness</h3>
+<p>Rust · CLI · Shared Daemon · Multi-Agent</p>
+<p>累计 Star</p>
+<p class="metric">22,990</p>
+<p>Trending</p>
+<p class="metric">+180</p>
+<p>近期版本</p>
+<p class="metric">1.11.7</p>
+<p><strong>官方仓库：</strong> <a href="https://github.com/1jehuang/jcode">1jehuang/jcode</a></p>
+<p><strong>主要用途与技术栈：</strong> 采用 Rust 实现的 Coding Agent Harness，通过共享后台进程运行多个并行 Agent，支持终端与无界面任务。</p>
+<p><strong>近期热度与维护：</strong> 12 月 19 日发布 v1.11.7，改进费用统计、遥测完整性及响应记录恢复。12 月 20 日 README 公布了新的内存测试结果。</p>
+<h3>官方多会话内存基准</h3>
+<p>Linux · 2026-12-20 · 五轮脚本化模型回复及真实工具调用</p>
+<p>包含共享后台进程，采用 PSS 内存统计。项目方测试并非独立第三方基准，不代表所有真实开发任务。</p>
+<p>官方此次测试中，额外无界面会话的中位内存开销由 1.41 MiB 降至 0.67 MiB。</p>
+<p><strong>核心优点：</strong> 共享进程减少重复资源占用；提供 Windows 原生支持；适合研究多 Coding Agent 并行工作的资源成本。</p>
+<p><strong>主要缺点与局限：</strong> 内存小不代表生成代码更准确，也不意味着模型调用费用更低。官方明确指出该版本 Windows 可执行文件未签名，需要特别注意下载来源和完整性校验。</p>
+<p><strong>成熟度与维护活跃度：</strong> 中高，1.x 版本活跃，跨模型兼容性与长期运行稳定性需要独立验证。</p>
+<p><strong>适合人群与场景：</strong> Codex、Pi、Claude Code 用户，多 Agent 并行开发，以及 Rust Agent Harness 研究。</p>
+<p><strong>是否值得关注：★★★★★。</strong> 适合做实际对比，但不必立即替换已有工具。</p>
+<p><strong>行动建议：</strong> 使用同一公开 Java 项目，在隔离 Windows 环境对比 Jcode 与现有 Coding Agent 的启动速度、内存、测试通过率及 Token 成本。优先检查发布来源和 SHA256。</p>
+<p>来源：<a href="https://github.com/1jehuang/jcode#readme">官方 README 与性能基准</a> · <a href="https://github.com/1jehuang/jcode/releases">官方 Releases</a>。</p>
+<hr>
+<h3>04. Gemini API CLI —— 面向 Agent 和脚本的模型调用接口</h3>
+<p>Go · Gemini API · CLI · JSON · Multimodal</p>
+<p>累计 Star</p>
+<p class="metric">5,516</p>
+<p>Go Trending</p>
+<p class="metric">+129</p>
+<p>近期版本</p>
+<p class="metric">0.8.0</p>
+<p><strong>官方仓库：</strong> <a href="https://github.com/google-gemini/gemini-api-cli">google-gemini/gemini-api-cli</a></p>
+<p><strong>主要用途与技术栈：</strong> Google 的实验性 Gemini API 命令行工具，使用 Go 实现，面向 Coding Agent、Shell 脚本和 CI 调用模型能力。支持结构化输出、参数 Schema 查询和无状态调用。</p>
+<p><strong>近期热度与维护：</strong> 仓库显示约 270 次历史提交。12 月 17 日发布 v0.8.0，更新转录、音乐及决策功能的默认模型，增加文件读取大小限制、自动视频处理模式，并更新 Agent Environment SDK 接口。部分托管 Agent 相关接口仍标注为实验性。</p>
+<p><strong>核心优点：</strong> 一个独立二进制文件即可提供跨平台模型调用；支持机器可读的接口描述、JSON 输出及本地 <code>--dry-run</code> 检查，便于 Agent 自动发现和调用能力。</p>
+<p><strong>主要缺点与局限：</strong> 仍属于实验性项目，默认模型可能变化。模型请求可能产生费用并传输数据；无状态 CLI 不等于具备完整 Agent Runtime，也不能替代企业级模型网关。</p>
+<p><strong>成熟度与维护活跃度：</strong> 中等偏早期，0.x 版本近期活跃。</p>
+<p><strong>适合人群与场景：</strong> AI 应用开发、模型 API 测试、跨平台自动化和多媒体内容处理。</p>
+<p><strong>是否值得关注：★★★★★。</strong> 可以借此学习如何把模型能力封装成 Agent 可调用的确定性工具。</p>
+<p><strong>行动建议：</strong> 在完成安全安装后，先测试无需联网的参数预览：</p>
+<pre><code>gemini-api generate &quot;Explain what an AI Agent is&quot; --dry-run</code></pre>
+<p>检查实际请求模型、参数结构和凭据来源，确认费用与数据传输边界后再发起正式请求。</p>
+<p>来源：<a href="https://github.com/google-gemini/gemini-api-cli#readme">官方 README</a> · <a href="https://github.com/google-gemini/gemini-api-cli/releases">官方 Releases</a>。</p>
+<hr>
+<h3>05. OpenDataLoader PDF —— Java 驱动的 AI 文档解析基础设施</h3>
+<p>Java · PDF Parsing · Python SDK · Node.js · RAG</p>
+<p>累计 Star</p>
+<p class="metric">30,696</p>
+<p>Java Trending</p>
+<p class="metric">+144</p>
+<p>近期版本</p>
+<p class="metric">2.7.0</p>
+<p><strong>官方仓库：</strong> <a href="https://github.com/opendataloader-project/opendataloader-pdf">opendataloader-project/opendataloader-pdf</a></p>
+<p><strong>主要用途与技术栈：</strong> 面向 RAG 和 AI 知识库的 PDF 结构化解析工具，以 Java 为核心，提供 Python、Node.js 等调用方式，可将文档转换为适合后续检索的结构化内容。</p>
+<p><strong>近期热度与维护：</strong> 12 月 17 日发布 v2.7.0，修复批量处理时同名输出冲突，以及 HTML 输出的文档标题和语言信息问题。12 月 10 日的 v2.6.0 还修复了嵌套表格、单元格换行和特殊字符处理，并将带标签 PDF 输出迁移至独立产品。</p>
+<p><strong>核心优点：</strong> 适合构建 Java 文档处理服务，可以在进入 Embedding 和向量检索之前尽量保存文档结构。近期修复对批量文档处理及表格提取具有实际价值。</p>
+<p><strong>主要缺点与局限：</strong> 扫描件、中文复杂表格、公式及多栏排版仍需实测。结构化解析准确性会直接影响后续 RAG 效果；不能假定所有版本功能完全兼容。</p>
+<p><strong>成熟度与维护活跃度：</strong> 中高，2.x 近期发布和问题修复活跃。</p>
+<p><strong>适合人群与场景：</strong> Java AI 应用、企业知识库、合同及公开技术文档解析。</p>
+<p><strong>是否值得关注：★★★★★。</strong> 对研究生产级 RAG 数据入口具有较高价值。</p>
+<p><strong>行动建议：</strong> 使用十份公开 PDF，包含中文、表格、扫描件以及不同目录中的同名文件。比较文本准确性、表格结构、处理耗时、输出冲突和失败率。</p>
+<p>来源：<a href="https://github.com/opendataloader-project/opendataloader-pdf#readme">官方 README</a> · <a href="https://github.com/opendataloader-project/opendataloader-pdf/releases">官方 Releases</a>。</p>
+<hr>
+<h3>06. Apache NullAway —— Java 空指针静态分析工具</h3>
+<p>Java · Error Prone · JSpecify · Static Analysis</p>
+<p>累计 Star</p>
+<p class="metric">4,153</p>
+<p>Java Trending</p>
+<p class="metric">+0</p>
+<p>历史提交</p>
+<p class="metric">1,595</p>
+<p><strong>官方仓库：</strong> <a href="https://github.com/apache/nullaway">apache/nullaway</a></p>
+<p><strong>主要用途与技术栈：</strong> Apache 孵化中的 Java 静态分析工具，基于 Error Prone 检查潜在的空指针问题，通过 <code>@Nullable</code> 等注解表达空值契约。</p>
+<p>官方当前构建要求为 JDK 17+、Error Prone 2.36.0+，推荐使用 JSpecify 注解。</p>
+<p><strong>近期热度与维护：</strong> 本期进入 Java Trending，累计约 1,595 次提交，榜单显示 +0，因此没有证据表明它今日出现明显 Star 增长。此次未能核实最新正式版本及提交日期，作为工程价值观察项目入选。</p>
+<h4>AI Coding 为什么需要静态检查？</h4>
+<p>例如：</p>
+<pre><code>@Nullable
+String findUsername(Long id) {
+    return null;
+}
+
+String name = findUsername(1L);
+System.out.println(name.length());</code></pre>
+<p>在传统流程中，这类问题可能直到运行时才暴露。NullAway 可以在正确配置的受检查代码范围内，提前发现对可空值的不安全解引用。</p>
+<p><strong>核心优点：</strong> 让代码质量检查进入编译阶段，减少完全依赖人工 Code Review 或 AI 自我审查的风险。项目方报告典型构建开销低于 10%，实际开销应独立验证。</p>
+<p><strong>主要缺点与局限：</strong> 不能消除所有 NPE；需要维护空值注解契约，反射、生成代码及第三方库也会形成分析边界。老项目全面启用可能产生较大迁移成本。</p>
+<p><strong>成熟度与维护活跃度：</strong> 技术积累较成熟，Apache 项目仍处孵化阶段；近期维护频率未核实。</p>
+<p><strong>适合人群与场景：</strong> Java 企业开发、AI 生成代码验收、CI 质量门禁和遗留代码治理。</p>
+<p><strong>是否值得关注：★★★★☆。</strong> 适合小范围试点，而非一次性改造全部项目。</p>
+<p><strong>行动建议：</strong> 在独立 JDK 17+ 测试模块中接入 NullAway，构造五个潜在 NPE 案例，记录检测率、误报和构建耗时，最后再决定是否扩大检查范围。</p>
+<p>来源：<a href="https://github.com/apache/nullaway#readme">官方 README 与安装文档</a>。</p>
+<hr>
+<h3>07. Immich —— 自托管照片与视频管理平台</h3>
+<p>TypeScript · Flutter · PostgreSQL · Docker · Machine Learning</p>
+<p>累计 Star</p>
+<p class="metric">122,856</p>
+<p>Trending</p>
+<p class="metric">+684</p>
+<p>近期版本</p>
+<p class="metric">4.0.0</p>
+<p><strong>官方仓库：</strong> <a href="https://github.com/immich-app/immich">immich-app/immich</a></p>
+<p><strong>主要用途与技术栈：</strong> 自托管照片、视频管理和智能检索平台，采用 TypeScript、Flutter、PostgreSQL、容器及机器学习组件。</p>
+<p><strong>近期热度与维护：</strong> 12 月 18 日发布 v4.0.0，包含 Passkeys、通知集成、HDR 预览、环境变量配置及备份功能公开测试。新版具有破坏性变更，官方建议检查 PostgreSQL 迁移和缓存挂载配置。12 月 20 日的历史榜单记录为 122,491 Star、+165；本期动态榜单为 122,856 Star、+684，两者是不同快照。</p>
+<p><strong>核心优点：</strong> 适合研究自托管产品的媒体管理、移动端同步、智能检索、身份认证和存储生命周期管理。</p>
+<p><strong>主要缺点与局限：</strong> 大版本升级涉及数据库及文件安全，必须同时备份数据库与媒体文件。云备份属于额外服务，不能假定永久免费。项目也不能代替独立备份策略。</p>
+<p><strong>成熟度与维护活跃度：</strong> 高，近期正式版本发布明确。</p>
+<p><strong>适合人群与场景：</strong> NAS 用户、自托管应用开发者、媒体资料管理及 AI 素材库建设。</p>
+<p><strong>是否值得关注：★★★★☆。</strong> 作为跨领域热门项目，具有存储和产品架构研究价值。</p>
+<p><strong>行动建议：</strong> 在独立测试目录中导入二十张非敏感照片，验证数据库备份、媒体文件备份、容器重建与恢复后数据完整性。不要直接对唯一一份原始文件执行大版本升级。</p>
+<p>来源：<a href="https://github.com/immich-app/immich/releases">官方 Releases</a>。</p>
+<hr>
+<h2>三、今日架构知识：完整 AI 应用需要哪些工程组件？</h2>
+<p>结合本期项目，可以形成以下参考架构。</p>
+<p>概念性职责划分，不是已经完成集成测试的技术栈，也不是固定的业务调用顺序。</p>
+<div class="scroll"><table><thead><tr><th>工程能力</th><th>解决的问题</th></tr></thead><tbody><tr><td>Agent UI</td><td>用户如何知道 Agent 正在做什么？</td></tr><tr><td>Agent Harness</td><td>Agent 如何调用工具并持续执行任务？</td></tr><tr><td>Model API</td><td>如何稳定调用模型能力？</td></tr><tr><td>Workflow</td><td>如何判断业务失败、重试及恢复？</td></tr><tr><td>Document Processing</td><td>如何把原始文档变成可检索数据？</td></tr><tr><td>Quality Gate</td><td>如何独立验证 AI 生成的代码？</td></tr></tbody></table></div>
+<p>Immich 则提供了另一类参考：如何围绕真实用户需求构建一个长期维护的自托管产品。</p>
+<p><strong>关键认识：Agent 框架不是完整的 AI 应用。</strong> 选择框架前应先确定业务流程、状态所有权、交互协议、数据权限和验收标准，再决定引入哪些组件。</p>
+<h2>四、今日可执行行动计划</h2>
+<p><strong>今日实践进度</strong></p>
+<p>/7 已完成</p>
+<p>今天建议只选一个 30 分钟实验，优先验证 Dagu 的业务失败判定，或者 AG-UI 的消息事件流。保留测试输入、输出、耗时及失败原因，不以安装工具数量评价学习收益。</p>
+<h2>五、数据来源与核验说明</h2>
+<div class="scroll"><table><thead><tr><th>数据来源</th><th>核验入口</th></tr></thead><tbody><tr><td>GitHub 全站热榜</td><td><a href="https://github.com/trending">Trending</a></td></tr><tr><td>Java 分类榜</td><td><a href="https://github.com/trending/java">Trending Java</a></td></tr><tr><td>Go 分类榜</td><td><a href="https://github.com/trending/go">Trending Go</a></td></tr><tr><td>12 月 20 日历史快照</td><td><a href="https://githubtrending.today/archive/2026-12-20/">GitHub Trending Archive</a></td></tr><tr><td>12 月 20 日辅助数据</td><td><a href="https://github.com/linmoxi33/github-trending-dataset">GitHub Trending Dataset</a></td></tr><tr><td>项目版本与功能</td><td>各仓库官方 README、Releases</td></tr></tbody></table></div>
+<p>本期选择七个仓库，优先考虑近期版本变化及实际工程价值，而非单纯追逐 Star 增长。NullAway 的最新版本和提交日期未能核实；动态榜单未提供统一精确采集时间。所有成熟度、优缺点和关注评级均为基于公开资料的工程判断，未进行实际部署测试。</p>
+<h2>六、今日最值得重点看的 Top 3</h2>
+<p class="metric">01</p>
+<p><strong><a href="https://github.com/ag-ui-protocol/ag-ui">AG-UI</a></strong></p>
+<p>★★★★★ · Agent 前端交互协议</p>
+<p>有助于理解完整 AI 应用中用户界面与 Agent 后端如何解耦。结合 MCP 和 A2A，可以建立更加完整的 Agent 协议知识体系。</p>
+<p><strong>重点学习：</strong> Event Streaming、Agent State、Session Recovery、协议分层。</p>
+<hr>
+<p class="metric">02</p>
+<p><strong><a href="https://github.com/dagucloud/dagu">Dagu</a></strong></p>
+<p>★★★★★ · 可靠工作流 · 自动化</p>
+<p>最新版本能够区分进程成功和业务成功。尤其适合解决定时任务表面执行完成、实际报告不完整等问题。</p>
+<p><strong>重点学习：</strong> DAG、Failure Semantics、Retry、Human-in-the-loop。</p>
+<hr>
+<p class="metric">03</p>
+<p><strong><a href="https://github.com/1jehuang/jcode">Jcode</a></strong></p>
+<p>★★★★★ · Rust Coding Agent · 多任务执行</p>
+<p>共享后台进程为降低并行 Agent 的本地资源成本提供了一种值得验证的实现思路。</p>
+<p><strong>重点学习：</strong> Agent Harness、共享运行时、IPC、资源统计与基准测试。</p>
+<p>Top 3 根据工程研究价值和实验可行性排序，不是官方 Star 排名。</p>
+<p><strong>今日总结：理解 AI 应用的交互、执行、调度和验收边界，比不断更换 Coding Agent 更有长期价值。</strong></p>
+</main></body></html>
