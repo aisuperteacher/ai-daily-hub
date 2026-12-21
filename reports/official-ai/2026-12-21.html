@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球 AI 大模型与 Agent 技术官方日报｜2026-12-21</title><style>:root{color-scheme:light;--ink:#20251f;--paper:#f9f7ee;--accent:#11665d}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}main{max-width:1050px;margin:auto;padding:24px clamp(14px,4vw,44px) 60px}header{border-bottom:3px solid var(--ink);padding:10px 0;font-size:13px;letter-spacing:.08em;font-weight:700}nav{display:flex;flex-wrap:wrap;gap:8px 16px;padding:18px 0;border-bottom:1px solid #bbb}a{color:var(--accent);text-underline-offset:3px}h1{font-size:clamp(28px,5vw,48px);line-height:1.2}h2{font-size:25px;border-top:2px solid var(--ink);padding-top:20px;margin-top:40px}h3{font-size:21px;color:var(--accent);margin-top:30px}p{margin:12px 0}.table{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;background:white;font-size:14px}th,td{border:1px solid #d4d7ce;text-align:left;padding:10px;vertical-align:top}th{background:#e0eee7}pre{background:#202a29;color:#f4f5f0;padding:16px;overflow-x:auto;border-radius:4px;white-space:pre}code{font-family:Consolas,monospace;font-size:.9em}p code,td code{background:#e8e9e1;padding:2px 4px}.check{display:block;padding:8px 0;cursor:pointer}.check input{margin-right:8px}footer{border-top:1px solid #aaa;margin-top:40px;padding-top:15px;font-size:13px}@media(max-width:600px){main{padding:14px}th,td{padding:8px}h2{font-size:22px}h3{font-size:19px}}</style></head><body><main><header>AI DAILY HUB / OFFICIAL AI / 2026.12.21</header><nav aria-label="目录"><a href="#s2">一、今日必看摘要</a><a href="#s3">二、重要官方更新七维分析</a><a href="#s9">三、13 家厂商官方巡检状态</a><a href="#s10">四、正式版本与 Model ID 基线</a><a href="#s11">五、兼容性与迁移矩阵</a><a href="#s12">六、TypeSafe AI、成本与生命周期专题</a><a href="#s13">七、今日工程行动 Checklist</a><a href="#s14">八、综合判断</a></nav><h1 id="s1">全球 AI 大模型与 Agent 技术官方日报</h1>
+<p><strong>2026 年 12 月 21 日｜星期一｜北京时间</strong></p>
+<p>本期统计窗口：12 月 20 日上一期推送后至 12 月 21 日早间（08:24 开始核验），另补录此前遗漏的重要官方更新。</p>
+<p>已实际回读 12 月 20 日 GitHub 完整报告及索引。今天最重要的变化不是新基础模型，而是 <strong>Agent Runtime 的冷启动优化、重试策略纠偏、MCP 协议协商与流式请求可靠性</strong>。</p>
+<h2 id="s2">一、今日必看摘要</h2>
+<div class="table"><table><thead><tr><th>优先级</th><th>官方更新</th><th>工程价值</th></tr></thead><tbody><tr><td>必看</td><td>Qwen Code 0.30.9</td><td>修复 0.30.8 限流重试回归，新增匿名预热 Worker 池</td></tr><tr><td>必看</td><td>Qwen MCP 远程协议协商</td><td>支持 2026-07-28 协议、旧协议回退和工具目录恢复</td></tr><tr><td>必看（Node Gateway）</td><td>OpenAI Node SDK 7.80.0</td><td>修复 HTTP 错误体读取超时及 SSE 中断语义</td></tr></tbody></table></div>
+<p>此外，补录 Anthropic Rust SDK 0.3.0 的破坏性接口变化，以及 Claude Conjectures 的多 Agent 科研验证工作流。Codex 新增 Alpha 构建，但没有足够的功能说明，不作为正式版升级推荐。</p>
+<h2 id="s3">二、重要官方更新七维分析</h2>
+<h3 id="s4">01. 阿里巴巴｜Qwen Code 0.30.9、Desktop 0.30.9、TypeScript SDK 0.1.59</h3>
+<p><strong>① 官方发布事实</strong></p>
+<p>GitHub 发布记录标注 2026 年 12 月 20 日。CLI、Desktop 和 TypeScript SDK 均已有对应 Release；SDK 0.1.59 捆绑 CLI 0.30.9。官方日志未列出已知破坏性变化，但各安装渠道仍需验证。</p>
+<p>来源：<a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9" rel="noopener noreferrer">CLI 0.30.9</a> · <a href="https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.30.9" rel="noopener noreferrer">Desktop</a> · <a href="https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.59" rel="noopener noreferrer">TypeScript SDK</a>。</p>
+<p><strong>② 核心机制：纠正多层重试</strong></p>
+<p>昨天介绍的 0.30.8 重试优化出现了真实回归：过度限制外层重试轮次内的请求，不仅会增加长退避等待，还可能意外关闭 OAuth 401 刷新、HTTP 重定向和 Provider 内部恢复。</p>
+<p>新版将内部尝试次数限制与 <code>singleAttempt</code> 语义分离。</p>
+<div class="table"><table><thead><tr><th>错误场景</th><th>新版策略</th></tr></thead><tbody><tr><td>普通 HTTP 503</td><td>外层轮次仍采用单次探测</td></tr><tr><td>持续 429 / 529 容量争用</td><td>外层轮次最多四次短间隔尝试</td></tr><tr><td>较长 Retry-After</td><td>退出内部短重试，将等待交给外层</td></tr><tr><td>HTTP 状态与响应体错误码冲突</td><td>优先使用真实 HTTP 状态</td></tr><tr><td>明确禁止重试</td><td>保留快速失败</td></tr></tbody></table></div>
+<p>例如，普通 503 的特定测试配置仍保持 <code>7 + 10 = 17</code> 次上限，但该数字不能套用到所有 429、529 场景。默认的相关外层退避阶梯调整为 15、30、60 秒，并加入 ±25% 随机抖动。</p>
+<p>来源：<a href="https://github.com/QwenLM/qwen-code/pull/21644" rel="noopener noreferrer">重试修复 PR #21644</a>。</p>
+<p><strong>③ 价值与证据</strong></p>
+<p>项目方比较同一模型及高峰时间段的 CI 日志：旧版本组 127 次运行没有触发 260 分钟截止，0.30.8 的 26 次运行中有 5 次触发截止，占 19.2%。这是项目方观察数据，并非随机对照实验；不能据此推断 0.30.9 在所有业务中的成功率。</p>
+<p>最重要的经验：减少请求次数与缩短总任务耗时并不是同一目标。</p>
+<p><strong>④ 适用场景</strong></p>
+<p>多模型 Gateway、长时间 Coding Agent、消息驱动 Worker、限流密集的批处理及故障转移。</p>
+<p><strong>⑤ 企业工程落地</strong></p>
+<p>Java/Spring Boot 控制面应统一管理任务截止时间、重试预算和实际发送次数。Nacos 管理非敏感策略，Provider Adapter 保留必要的认证恢复语义。RocketMQ 消费重试不得与 SDK、Gateway 各自无界叠加。业务写入仍须独立幂等。</p>
+<p><strong>⑥ 实践与生产回归</strong></p>
+<p>在隔离目录获取固定版本源码，按仓库说明安装依赖并构建相关模块：</p>
+<pre><code class="language-powershell">git clone https://github.com/QwenLM/qwen-code.git
+Set-Location qwen-code
+git checkout v0.30.9
+qwen --version</code></pre>
+<p><code>qwen --version</code> 检查的是当前 PATH 上的已安装程序，不能单独证明源码已经构建。官方 PR 提供以下定向测试：</p>
+<pre><code class="language-powershell">npx --workspace=@qwen-code/qwen-code-core vitest run --no-coverage src/core/llm-chat.retry-backoff.test.ts src/utils/rateLimit.test.ts src/utils/retry.test.ts</code></pre>
+<p>用本地 Mock 服务模拟普通 503、429、529、401 凭据刷新以及长 Retry-After，验证发送次数、实际等待、取消和最终状态；不对真实模型平台进行压力攻击。</p>
+<p>本版另有钉钉 OAuth 登录、工具阶段耗时观测、跨域审批、Worktree 使用中删除保护、Compaction 后循环限制等更新。登录身份不等于业务权限；跨域审批应限定可信来源。相关 Context、Thinking、模型许可、SDK 最低运行版本、Token 价格及区域资格没有确认新变化。</p>
+<p><strong>⑦ 优先级：必看。</strong> 已升级 0.30.8 的团队应优先回归后迁移，不要仅以请求次数减少作为验收标准。</p>
+<h3 id="s5">02. Qwen｜匿名预热 Worker 池与 MCP 远程协议协商</h3>
+<p><strong>① 官方发布事实</strong></p>
+<p>以下两项均纳入 12 月 20 日发布的 Qwen Code 0.30.9，不是独立模型发布。</p>
+<p>来源：<a href="https://github.com/QwenLM/qwen-code/pull/21537" rel="noopener noreferrer">Worker 预热池 PR #21537</a> · <a href="https://github.com/QwenLM/qwen-code/pull/21463" rel="noopener noreferrer">MCP 协商 PR #21463</a>。</p>
+<p><strong>② 核心机制</strong></p>
+<p>预热池将 Node 进程启动及模块加载移出用户首轮关键路径。空 Worker 不包含租户数据，分配后只服务一次，不回收到待命池。</p>
+<div class="table"><table><thead><tr><th>参数</th><th>机制</th></tr></thead><tbody><tr><td>池大小</td><td>默认 0，最多 16</td></tr><tr><td>空闲 TTL</td><td>5 分钟</td></tr><tr><td>池为空</td><td>立即回退冷启动</td></tr><tr><td>补充 Worker</td><td>异步</td></tr><tr><td>durable/cgroup、远端运行时</td><td>不采用此预热池</td></tr></tbody></table></div>
+<p>MCP 方面，配置 <code>httpUrl</code> 且选择 <code>versionNegotiation: &quot;auto&quot;</code> 的远程服务可协商 2026-07-28 协议；默认依然是 <code>legacy</code>。</p>
+<p>新协议探测失败时可以新建连接进行旧版握手，但 401/403 权限失败、取消等情况不能以协议回退绕过。通知流重新连接后刷新工具清单，减少断线期间目录变更丢失。</p>
+<p><strong>③ 价值与证据</strong></p>
+<p>项目方在 Linux x64、Node 26.12.1、Temurin JDK 21 环境测得 Worker 就绪交接中位数：</p>
+<div class="table"><table><thead><tr><th>方案</th><th>耗时</th></tr></thead><tbody><tr><td>原始冷启动</td><td>780.1 ms</td></tr><tr><td>静态模块优化后</td><td>206.3 ms</td></tr><tr><td>预热交接</td><td>13.2 ms</td></tr></tbody></table></div>
+<p>约 59 倍改善只针对特定启动阶段，不是整个 Agent 任务提速 59 倍。Windows、macOS 未获得同等实测；PR 的一轮自动化 Agent 验证未完整结束，部分定向测试通过。</p>
+<p><strong>④ 适用场景</strong></p>
+<p>高频本地 Agent Worker、Java 控制面调度跨语言执行进程、动态 MCP 工具目录。</p>
+<p><strong>⑤ 企业工程落地</strong></p>
+<p>建议将 Worker 生命周期设计成 <code>STANDBY → ASSIGNED → RUNNING → TERMINATED</code>。待命进程不注入租户密钥，领取时绑定任务身份，退出时清理进程及文件。MCP 连接恢复后重新验证工具 ACL，禁止把新工具自动加入授权白名单。</p>
+<p><strong>⑥ 实践与迁移</strong></p>
+<p>先在固定版本源码中确认预热配置的完整路径：</p>
+<pre><code class="language-powershell">git grep -n &quot;local-warm-pool-size&quot;
+git grep -n &quot;versionNegotiation&quot;</code></pre>
+<p>分别测试池大小 0、2、4，模拟进程死亡、TTL 到期、并发领取及控制面关闭；验收无孤儿进程、无跨租户状态、池空不阻塞，并统计 P50/P95 和内存。</p>
+<p>MCP 配置片段：</p>
+<pre><code class="language-json">{
+  &quot;httpUrl&quot;: &quot;http://127.0.0.1:8080/mcp&quot;,
+  &quot;versionNegotiation&quot;: &quot;auto&quot;
+}</code></pre>
+<p>这是单个 MCP Server 的配置片段。构建支持新版协议及旧版握手的测试 Server，再模拟超时、401、403、通知流断开和工具新增。验收实际协商版本正确、权限错误不回退、目录刷新不产生越权。</p>
+<p>本项不涉及基础模型定价、Context、Thinking 或开放权重变化。真实部署成本取决于待命进程资源及实际吞吐。</p>
+<p><strong>⑦ 优先级：必看。</strong> 先在隔离 Linux 环境验证，再回归原生 Windows。</p>
+<h3 id="s6">03. OpenAI｜Node SDK 7.80.0</h3>
+<p><strong>① 官方发布事实</strong></p>
+<p>OpenAI 于 12 月 19 日发布 <code>openai@7.80.0</code>，前刊未列出，本期补录。Java 5.10.0、Python 3.74.1 仍为本轮所查正式版本。</p>
+<p>来源：<a href="https://github.com/openai/openai-node/releases/tag/v7.80.0" rel="noopener noreferrer">Node SDK Release 7.80.0</a> · <a href="https://github.com/openai/openai-node/blob/main/docs/configuration.md" rel="noopener noreferrer">SDK 配置文档</a>。</p>
+<p><strong>② 核心机制</strong></p>
+<p>新增 Responses 配置更新时的工具变更支持；修复读取 HTTP 错误响应体时的超时控制，区分 SSE 意外中断与调用方主动停止，并改善严格 Schema 引用缺失的示例检查。</p>
+<p>这里应区分三个时间边界：等待响应头、读取响应体、整个业务任务的截止时间。</p>
+<p><strong>③ 为什么有价值</strong></p>
+<p>即使已经收到 HTTP 响应头，响应体仍然可能长时间停滞。流断开也不能被误记为用户取消或正常任务结束。本轮没有独立吞吐和内存收益实测，且该修复不代表所有成功响应及所有流式场景具有统一的端到端超时。</p>
+<p><strong>④ 适用场景</strong></p>
+<p>Node.js AI Gateway、Responses API、跨语言 Worker、流式 UI、第三方 Base URL。</p>
+<p><strong>⑤ 企业工程落地</strong></p>
+<p>分别记录业务 <code>taskId</code>、逻辑调用 ID、HTTP 请求 ID、取消原因及真实工具回执。设置统一业务 Deadline，避免 SDK 超时后反复触发 Gateway 与消息队列重试。工具配置变更须版本化和重新授权。</p>
+<p><strong>⑥ 无付费实践</strong></p>
+<p>在独立 Node 测试目录执行：</p>
+<pre><code class="language-powershell">npm install openai@7.80.0
+npm ls openai</code></pre>
+<p>可将下面文件保存为 <code>timeout-test.mjs</code>，使用 <code>node timeout-test.mjs</code> 运行：</p>
+<pre><code class="language-javascript">import http from &quot;node:http&quot;;
+import OpenAI from &quot;openai&quot;;
+
+const server = http.createServer((req, res) =&gt; {
+  res.writeHead(503, {&quot;Content-Type&quot;: &quot;application/json&quot;});
+  res.write('{&quot;error&quot;:');
+  // 故意不结束错误响应体
+});
+await new Promise(r =&gt; server.listen(18765, &quot;127.0.0.1&quot;, r));
+const client = new OpenAI({
+  apiKey: &quot;local-test&quot;,
+  baseURL: &quot;http://127.0.0.1:18765/v1&quot;,
+  timeout: 2000,
+  maxRetries: 0
+});
+const start = Date.now();
+try {
+  await client.responses.create({model: &quot;mock&quot;, input: &quot;test&quot;});
+} catch (e) {
+  console.log(e.name, Date.now() - start);
+} finally {
+  server.closeAllConnections();
+  server.close();
+}</code></pre>
+<p>验收：错误体停滞时有限时失败，而不是一直等待；另行用 SSE fixture 验证主动取消与网络中断的不同终态。代码为本地实验示例，未实际执行。</p>
+<p>本次不是基础模型或价格更新，Context、Thinking、模型许可、地区和具体服务工具 Schema 仍需按模型文档核验。</p>
+<p><strong>⑦ 优先级：必看（Node Gateway 使用者）；其他语言团队建议看。</strong></p>
+<h3 id="s7">04. Anthropic｜Rust SDK 0.3.0</h3>
+<p><strong>① 官方发布事实</strong></p>
+<p>12 月 18 日发布 Rust SDK 0.3.0，属历史补录。虽然 GitHub 有正式 Release 标签，但 SDK 整体仍是 Public Beta，采用 Apache 2.0 代码许可证。</p>
+<p>来源：<a href="https://github.com/anthropics/anthropic-sdk-rust/releases/tag/v0.3.0" rel="noopener noreferrer">Rust Release</a> · <a href="https://github.com/anthropics/anthropic-sdk-rust/blob/v0.3.0/README.md" rel="noopener noreferrer">该版本 README</a>。</p>
+<p><strong>② 核心机制</strong></p>
+<p>新增 MCP 图像工具结果、组织权限错误映射、用量分析字段；删除类型上的 <code>field()</code> 和 <code>extra_fields()</code> 访问方法。未知字段依然保留，可通过 <code>serde_json::to_value</code> 或 <code>unvalidated()</code> 路径读取。需要原始响应头和请求 ID 时检查 <code>with_response()</code> 或 <code>raw()</code>。</p>
+<p><strong>③ 为什么有价值</strong></p>
+<p>跨语言 Gateway 可以采用统一 JSON 契约，而不是让业务层依赖某个 SDK 的私有类型结构。SDK 公测期的变化不代表模型能力或性能改善。</p>
+<p><strong>④ 适用场景</strong></p>
+<p>Rust Worker、流式 API 服务、高并发工具适配及企业 MCP。</p>
+<p><strong>⑤ 企业工程落地</strong></p>
+<p>以版本化 Adapter 处理内容块和未知字段。403 权限拒绝应与暂时限流区分；未知工具类型不得自动执行。</p>
+<p><strong>⑥ 实践</strong></p>
+<p>官方 README 要求 Rust 1.94.1+，默认 TLS 库需 C 编译器，默认 HTTP 客户端使用 Tokio。</p>
+<pre><code class="language-powershell">cargo new claude-rust-demo
+Set-Location claude-rust-demo
+cargo add anthropic@=0.3.0
+cargo add serde_json
+cargo check</code></pre>
+<p>在已有项目中检查旧字段方法调用，并构造纯文本、图片、未知 JSON 字段和 403 错误 fixture。MCP 图片 API 仍为 Beta，相关 Header 为 <code>mcp-client-2026-11-21</code>。测试应确认未知字段未丢失，权限错误不会被无限重试。</p>
+<p>SDK 的 Apache 2.0 许可证不代表 Claude 模型开放权重。模型 Context、Thinking、Token 定价和地域资格没有确认新变化。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 采用 Rust 的团队应先完成编译与契约测试。</p>
+<h3 id="s8">05. Anthropic｜Claude Conjectures 科研 Agent 工作流</h3>
+<p><strong>① 官方发布事实</strong></p>
+<p>12 月 17 日发布 <a href="https://www.anthropic.com/conjectures" rel="noopener noreferrer">Claude Conjectures</a> 及<a href="https://conjectures.claude.com/" rel="noopener noreferrer">开放目录</a>，作为此前遗漏的研究更新补录。官方提供最高 1 亿美元研究资助计划。</p>
+<p><strong>② 核心机制</strong></p>
+<p>不同 Agent 分别提出候选假设、检索证据、进行批判和复核、评价新颖性及价值，最后由研究人员决定哪些假设值得后续验证。</p>
+<p><strong>③ 为什么有价值</strong></p>
+<p>这是多 Agent 分工、证据追踪及人类审核协作的案例。官方目录中的候选假设并不是已经证实的科学发现，外部研究人员反馈也不是实验确认。</p>
+<p><strong>④ 适用场景</strong></p>
+<p>企业知识研究、技术选型、代码质量分析及架构评审。</p>
+<p><strong>⑤ 企业工程落地</strong></p>
+<p>可将任务拆分为 Proposer、Critic、Verifier 和 Human Reviewer，并保存每条假设的证据、反证、复核结果、成本与审批状态。不能仅以多个 Agent 赞同作为正确性证明。</p>
+<p><strong>⑥ 实践</strong></p>
+<p>不调用收费模型，先手工构建一条软件架构假设，例如“降低并行重试可以减少系统故障放大”。用本地 Mock 生成证据，再让独立评审检查适用条件与反例。</p>
+<p>验收：提出者和验证者的结果分开保存，反证不能被覆盖，未验证假设不得进入自动上线流程。这不是新增开发者 API，未公布对应的新 Model ID、Context、Thinking 或 Token 价格；资助不是开发者免费额度。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 学习验证工作流，不将科研成果当作已经证实的发现。</p>
+<h2 id="s9">三、13 家厂商官方巡检状态</h2>
+<div class="table"><table><thead><tr><th>厂商</th><th>本期状态</th><th>实际核验及官方入口</th></tr></thead><tbody><tr><td>OpenAI</td><td>重要补录、小更新</td><td>Node 7.80.0；Codex 0.180.0-alpha.12 为新预发布；<a href="https://developers.openai.com/api/docs/changelog" rel="noopener noreferrer">API</a> · <a href="https://github.com/openai/codex/releases" rel="noopener noreferrer">Codex</a></td></tr><tr><td>Anthropic</td><td>重要补录</td><td>Rust SDK、Conjectures；<a href="https://platform.claude.com/docs/en/release-notes/overview" rel="noopener noreferrer">平台日志</a>最新 12/18；<a href="https://github.com/anthropics/claude-code/releases" rel="noopener noreferrer">CLI</a>仍为 2.1.353</td></tr><tr><td>Google</td><td>所查日志未见新增，部分待核</td><td><a href="https://aistudio.google.com/docs/changelog" rel="noopener noreferrer">Gemini</a>最新 12/18；<a href="https://github.com/google-gemini/gemini-cli/releases/latest" rel="noopener noreferrer">CLI</a>0.74.1；<a href="https://docs.cloud.google.com/vertex-ai/docs/release-notes" rel="noopener noreferrer">Vertex</a>返回 12/14；<a href="https://deepmind.google/blog/" rel="noopener noreferrer">DeepMind</a>已访问</td></tr><tr><td>xAI</td><td>所查 API 日志无新增，部分待核</td><td><a href="https://docs.grok.com/developers/release-notes" rel="noopener noreferrer">发布日志</a>最新 12/14 Ramp Limits；Build、语音及价格待核</td></tr><tr><td>智谱/Z.ai</td><td>部分核验</td><td><a href="https://zcode.z.ai/en/changelog" rel="noopener noreferrer">ZCode</a>4.2.1；<a href="https://docs.z.ai/release-notes/new-released" rel="noopener noreferrer">模型日志</a>未见本期新增；Coding Plan 待核</td></tr><tr><td>DeepSeek</td><td>所查渠道无新增</td><td><a href="https://api-docs.deepseek.com/updates/" rel="noopener noreferrer">API</a>最新 12/14；<a href="https://github.com/deepseek-ai/deepseek-harness/releases" rel="noopener noreferrer">Harness</a>RC4 已报；其他权重待核</td></tr><tr><td>腾讯</td><td>部分核验</td><td><a href="https://cloud.tencent.com/document/product/1823/130675" rel="noopener noreferrer">TokenHub</a>最新 12/17；<a href="https://github.com/Tencent-Hunyuan" rel="noopener noreferrer">混元 GitHub</a>已访问；新权重、语音及价格待核</td></tr><tr><td>阿里巴巴</td><td>重要更新</td><td>Qwen Code 0.30.9、SDK 0.1.59；<a href="https://github.com/QwenLM/qwen-code/releases" rel="noopener noreferrer">CLI</a> · <a href="https://docs.qwencloud.com/changelog/models" rel="noopener noreferrer">模型日志</a>最新可见 12/15</td></tr><tr><td>Kimi</td><td>部分核验</td><td><a href="https://github.com/MoonshotAI/kimi-code/releases" rel="noopener noreferrer">Releases</a>最新可见 12/19 Canary 已报；<a href="https://platform.kimi.com/docs/get-api-key" rel="noopener noreferrer">API</a>可读，新稳定版及价格待核</td></tr><tr><td>字节跳动</td><td>部分核验</td><td><a href="https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh" rel="noopener noreferrer">方舟公告</a>未见超出前刊的模型；<a href="https://seed.bytedance.com/en/" rel="noopener noreferrer">Seed</a>已访问；<a href="https://www.trae.ai/changelog" rel="noopener noreferrer">Trae</a>无可读内容，即梦待核</td></tr><tr><td>TypeSafe AI</td><td>所查模型及价格无新增，部分待核</td><td><a href="https://typesafe.ai/blog" rel="noopener noreferrer">博客</a> · <a href="https://docs.typesafe.ai/changelog" rel="noopener noreferrer">版本日志</a> · <a href="https://docs.typesafe.ai/models" rel="noopener noreferrer">模型</a> · <a href="https://typesafe.ai/pricing" rel="noopener noreferrer">价格</a>；<a href="https://api.typesafe.ai/redoc" rel="noopener noreferrer">ReDoc</a>依赖 JS</td></tr><tr><td>Meta AI</td><td>部分核验</td><td><a href="https://research.meta.ai/" rel="noopener noreferrer">研究</a>最新 12/18 Glimmer；<a href="https://github.com/meta-llama" rel="noopener noreferrer">Llama</a> · <a href="https://huggingface.co/meta-llama" rel="noopener noreferrer">HF</a> · <a href="https://github.com/facebookresearch/sam3" rel="noopener noreferrer">SAM</a>已访问；消费端访问失败，新增权重许可待核</td></tr><tr><td>百度</td><td>部分核验</td><td><a href="https://cloud.baidu.com/doc/qianfan/index.html" rel="noopener noreferrer">千帆</a>目录可读；<a href="https://github.com/PaddlePaddle/PaddleOCR/releases/latest" rel="noopener noreferrer">OCR</a>3.8.0、<a href="https://github.com/PaddlePaddle/PaddleNLP/releases/latest" rel="noopener noreferrer">NLP</a>3.0.0-beta3；ERNIE、Java SDK、实名和计费待核</td></tr></tbody></table></div>
+<p>13 家均有实际查询记录，但未穷尽全部子产品、历史价格、论文、仓库及账户级权限。可读页面未显示新增不等于全渠道确认无新增。</p>
+<h2 id="s10">四、正式版本与 Model ID 基线</h2>
+<div class="table"><table><thead><tr><th>项目</th><th>版本 / Model ID</th><th>状态</th></tr></thead><tbody><tr><td>Qwen CLI / Desktop</td><td>0.30.9</td><td>正式 Release</td></tr><tr><td>Qwen TypeScript SDK</td><td>0.1.59</td><td>捆绑 CLI 0.30.9</td></tr><tr><td>OpenAI Node SDK</td><td>7.80.0</td><td>正式，补录</td></tr><tr><td>OpenAI Java / Python SDK</td><td>5.10.0 / 3.74.1</td><td>所查正式版</td></tr><tr><td>Codex</td><td>0.179.0</td><td>所查稳定版</td></tr><tr><td>Codex</td><td>0.180.0-alpha.12</td><td>12/20 发布，Alpha，无详细功能日志</td></tr><tr><td>Claude Code</td><td>2.1.353</td><td>所查正式版</td></tr><tr><td>Claude Agent SDK TS / Python</td><td>0.3.353 / 0.2.200</td><td>所查正式版</td></tr><tr><td>Anthropic Java SDK</td><td>3.25.0</td><td>所查正式版</td></tr><tr><td>Anthropic Rust SDK</td><td>0.3.0</td><td>SDK 整体 Public Beta</td></tr><tr><td>Gemini CLI</td><td>0.74.1</td><td>正式补丁</td></tr><tr><td>Gemini Helium</td><td><code>gemini-helium</code></td><td>既有 GA</td></tr><tr><td>DeepSeek Flash</td><td><code>deepseek-flash</code></td><td>既有 Flash-1214</td></tr><tr><td>DeepSeek Harness</td><td>0.3.0-rc.4</td><td>预发布</td></tr><tr><td>TypeSafe Jev</td><td><code>jev-1.16.0</code></td><td>既有 LTSafe</td></tr><tr><td>PaddleOCR</td><td>3.8.0</td><td>所查既有正式版</td></tr></tbody></table></div>
+<p>本轮未确认新增基础模型正式发布，不填猜测型号。</p>
+<h2 id="s11">五、兼容性与迁移矩阵</h2>
+<div class="table"><table><thead><tr><th>工程领域</th><th>风险</th><th>验收</th></tr></thead><tbody><tr><td>多层重试</td><td>请求次数减少但等待时间放大</td><td>按错误类型统计总预算</td></tr><tr><td>Worker 池</td><td>常驻内存、跨租户状态</td><td>一次性领取、TTL、退出清理</td></tr><tr><td>MCP 协商</td><td>旧协议不兼容、权限回退</td><td>版本记录、401/403 快速失败</td></tr><tr><td>SSE</td><td>中断误记为正常结束</td><td>区分取消、断线、完成</td></tr><tr><td>SDK 类型</td><td>删除方法、未知字段</td><td>编译及 JSON fixture</td></tr><tr><td>Hooks / Compaction</td><td>模型历史与真实业务状态混淆</td><td>独立回执、Checkpoint、幂等</td></tr><tr><td>OAuth / Nacos</td><td>身份与业务授权混用</td><td>最小权限、秘密管理</td></tr><tr><td>多 Agent 验证</td><td>多数同意不等于事实</td><td>独立证据、反例及审批</td></tr></tbody></table></div>
+<h2 id="s12">六、TypeSafe AI、成本与生命周期专题</h2>
+<p>TypeSafe 本轮重新核对模型日志、别名及费率，没有确认本期新的发布。</p>
+<div class="table"><table><thead><tr><th>项目</th><th>已核实既有规则</th></tr></thead><tbody><tr><td><code>jev-latest</code></td><td>指向 <code>jev-1.14.0</code></td></tr><tr><td><code>jev-preview</code></td><td>指向 <code>jev-1.16.0</code></td></tr><tr><td>Jev 1.16 LTSafe</td><td>至少支持至 2028-12-16</td></tr><tr><td>Context</td><td>请求 64K / 单问题 32K</td></tr><tr><td>Danger Zone 长上下文</td><td>两种限制均可提升至 262K</td></tr><tr><td>类型化决策</td><td>Choice、Score、Noul、Box</td></tr><tr><td>优惠输入价</td><td>$0.021/百万 Token</td></tr><tr><td>标准输入价</td><td>$0.042/百万 Token</td></tr><tr><td>输出</td><td>免费</td></tr><tr><td>美国区域锁定</td><td>价格乘 1.1</td></tr></tbody></table></div>
+<p>来源：<a href="https://docs.typesafe.ai/models" rel="noopener noreferrer">模型文档</a> · <a href="https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost" rel="noopener noreferrer">价格说明</a>。</p>
+<p>优惠于 2027 年 1 月 1 日北京时间 08:00 结束。默认端点扩展至其他区域不早于 2027 年 1 月 16 日。RLCD、置信度校准和独立 P95 本轮未见新验证证据。</p>
+<p>今天各 SDK 和 Runtime 更新没有可可靠确认的新模型价格，因此不编造横向价格排名。预热优化应比较启动延迟与闲置内存；重试优化应比较成功任务成本、实际发送次数与总等待，而不是只看 Token 单价。</p>
+<h2 id="s13">七、今日工程行动 Checklist</h2>
+<label class="check"><input type="checkbox"> 固定 Qwen 0.30.9，回归 0.30.8 的 429、529 和 503 重试行为。</label>
+<label class="check"><input type="checkbox"> 在 Linux 测试 0、2、4 个预热 Worker，记录 P95、RSS 和退出清理。</label>
+<label class="check"><input type="checkbox"> 模拟新版与旧版 MCP 握手、权限失败、通知断线及工具目录刷新。</label>
+<label class="check"><input type="checkbox"> 在 Windows PowerShell 运行 Node SDK 本地错误体超时实验。</label>
+<label class="check"><input type="checkbox"> 回归 SSE 中断、主动取消、重复工具结果和业务幂等。</label>
+<label class="check"><input type="checkbox"> 检查 Rust SDK 被删除的方法及未知字段兼容性。</label>
+<label class="check"><input type="checkbox"> 用非敏感软件问题练习提出假设、反证、验证及审批。</label>
+<label class="check"><input type="checkbox"> 继续核验智谱、百度、Trae、Meta 消费端及其他待核渠道。</label>
+<h2 id="s14">八、综合判断</h2>
+<p>今天最重要的工程教训是：<strong>昨天有效的优化指标，可能掩盖今天暴露出的系统级回归。</strong></p>
+<p>Qwen 0.30.8 降低了特定场景的上游请求次数，但后续 CI 日志暴露出长等待和认证恢复问题。0.30.9 因此重新平衡错误分类、内部重试与外部退避。同时，预热 Worker 池把传统进程池思想应用到 Agent Runtime，而 MCP 协议协商体现了兼容性和授权边界需要同时设计。</p>
+<p>最推荐先完成一个无需付费的本地实验：用 Mock HTTP 服务构造错误体停滞、429、503 和取消，然后对比实际发送次数、总延迟与任务终态。</p>
+<p>本轮没有执行收费 API、生产升级、实际 Windows/Java/Rust 回归或独立复现厂商性能数据。以上均为待执行工程实验；厂商未确认的信息没有用猜测值填充。</p><footer>2026-12-21 · 完整正文 · 官方链接需联网访问</footer></main></body></html>
