@@ -1,11 +1,11 @@
 {
   "version": 3,
-  "updated_at": "2026-12-20T23:42:30.279Z",
+  "updated_at": "2026-12-21",
   "scope": "public_briefings_only",
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 303
+    "verified_full_reports": 304
   },
   "categories": [
     {
@@ -1588,6 +1588,13 @@
       "description": "以业务场景和技术取舍为中心，横向研究可恢复 Agent、分布式系统、数据治理、云原生和跨语言企业级架构。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-21",
+          "title": "企业级应用架构与 AI 原生技术周报｜2026-12-21（12/14—12/20）",
+          "label": "12/14—12/20 周报",
+          "path": "reports/architecture/2026-12-21.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-14",
           "title": "企业级应用架构与 AI 原生技术周报｜2026-12-14（12/07—12/13）",
