@@ -13,6 +13,7 @@ on:
       - 'scripts/add_lesson.py'
       - 'scripts/build_learning_index.py'
       - 'scripts/reconcile_archive.py'
+      - 'scripts/build_search_index.py'
       - '.github/workflows/publish-pages.yml'
   workflow_dispatch:
   schedule:
@@ -62,6 +63,8 @@ jobs:
           cp index.html tasks.html manifest.json _site/
           cp -R channels reports study _site/
           touch _site/.nojekyll
+      - name: Build full-text search index
+        run: python3 scripts/build_search_index.py _site
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload public site
