@@ -64,6 +64,23 @@ footer a{color:var(--blue)}
 @media(max-width:480px){header{padding:13px 16px}.header-right{display:none}.workarea{padding:12px}.controls{display:grid;grid-template-columns:1fr}.field,.searchfield{min-width:0;width:100%}.control-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.control-buttons a{grid-column:1/-1}iframe{height:70vh;min-height:440px}.empty{padding:30px 15px;min-height:370px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .study-shortcut{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:18px;border:1.5px solid var(--line);border-radius:10px;background:var(--mint);padding:12px;font-size:13px;font-weight:850;text-decoration:none}@media(max-width:920px){.study-shortcut{margin-bottom:13px;padding:10px 12px}}
+.results [hidden]{display:none}
+.search-filters,.search-summary{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.search-filters label{flex:1 1 148px;margin:0;min-width:0}
+.search-filters input,.search-filters select{display:block;margin-top:5px;min-width:0;font-size:14px;font-weight:500;color:var(--ink)}
+.search-summary{align-items:center;margin-top:12px;line-height:1.6}
+.result:hover,.results .action:hover{background:var(--mint)}
+.result strong{color:var(--ink);overflow-wrap:anywhere}
+.result small{font-size:13px;color:#425346}
+.result mark{background:var(--yellow);color:var(--ink);border-radius:2px}
+#more{margin:12px auto 0;display:flex}
+#more[hidden]{display:none}
+@media(max-width:550px){
+  .search-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #resetFilters{grid-column:2;grid-row:1}
+  .search-filters input,.search-filters select{padding:6px 3px;font-size:12px}
+  .results{padding:10px}.controls{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -78,10 +95,22 @@ footer a{color:var(--blue)}
 <div class="workarea">
 <div class="controls">
 <div class="field"><label for="date">选择日期或历史期次</label><select id="date" aria-label="选择历史报告"></select></div>
-<div class="searchfield"><label for="search">搜索所有已归档完整日报</label><input id="search" type="search" autocomplete="off" placeholder="关键词：Agent、MCP、价格、Claude..."></div>
+<div class="searchfield"><label for="search">搜索已归档日报</label><input id="search" type="search" maxlength="160" autocomplete="off" aria-controls="results" placeholder="输入关键词，用空格分隔多个词"></div>
 <div class="control-buttons"><button class="action" id="prev" type="button">上一期</button><button class="action" id="next" type="button">下一期</button><a class="action strong" id="open" target="_blank" rel="noopener">独立打开完整正文 ↗</a></div>
 </div><div class="days" id="days" aria-label="已归档报告"></div>
-<div class="results" id="results" aria-live="polite"></div>
+<section class="results" id="results" aria-label="搜索结果与筛选">
+  <div class="search-filters">
+    <label>搜索范围<select id="scope"><option value="all">全部栏目</option><option value="current">当前栏目</option></select></label>
+    <label>开始日期<input id="since" type="date"></label>
+    <label>结束日期<input id="until" type="date"></label>
+    <button class="action" id="resetFilters" type="button">重置筛选</button>
+  </div>
+  <div class="search-summary"><strong id="searchStatus" role="status" aria-live="polite"></strong>
+    <button id="retry" class="action" type="button" hidden>重新加载</button>
+  </div>
+  <div id="matches"></div>
+  <button id="more" class="action" type="button" hidden>显示更多结果</button>
+</section>
 <div class="framewrap"><div class="framehead"><strong id="selected">完整报告</strong><span id="hint">按原文显示 · 日期与官方链接保留</span></div>
 <iframe id="frame" title="当前日期的完整原文日报" loading="eager" referrerpolicy="no-referrer"></iframe>
 <section class="empty" id="empty" hidden><div class="empty-symbol">◫</div><h2>栏目已上线，完整原文尚待归档</h2><p id="empty-desc">该栏目目前没有能验证的完整历史日报文件。</p><div class="explain"><strong>完整性原则：</strong>只有取得可读取的原始 HTML 或完整正文后，才将对应日期标记为“已归档”。不会把任务执行通知或不完整片段冒充全文。</div></section>
@@ -93,7 +122,7 @@ footer a{color:var(--blue)}
 <script>
 (function(){
 "use strict";
-var meta,active,selected=null,cache={},searchSerial=0;
+var meta,active,selected=null;
 var el=function(id){return document.getElementById(id)};
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]})}
 function isComplete(r){return r&&r.kind==="full"&&typeof r.path==="string"&&r.path.startsWith("reports/")}
@@ -108,16 +137,221 @@ function renderReader(){var r=reportList();if(!r.length){el("frame").style.displ
 function selectReport(r){if(!r)return;selected=r;renderReader();setUrl(active,r)}
 function chooseCategory(c,wanted){if(!c)return;active=c;renderTopics();renderHeader();var r=reportList();selectReport(r.find(function(x){return x.date===wanted||x.path===wanted})||r[0]||null);if(!r.length){renderReader();setUrl(c,null)}}
 function reportForPath(p){return reportList().find(function(r){return r.path===p})}
-function plainText(raw){var parsed=new DOMParser().parseFromString(raw,"text/html");["script","style","nav"].forEach(function(tag){parsed.querySelectorAll(tag).forEach(function(e){e.remove()})});return (parsed.body?parsed.body.textContent:"").replace(/\s+/g," ").trim()}
-async function searchAll(q){var seq=++searchSerial;var pane=el("results");q=q.trim().toLowerCase();if(!q){pane.classList.remove("show");pane.innerHTML="";return}pane.classList.add("show");var all=[];meta.categories.forEach(function(c){(c.reports||[]).filter(isComplete).forEach(function(r){all.push({category:c,report:r})})});pane.innerHTML="<strong>正在搜索 "+all.length+" 份完整原文…</strong>";var hits=[];for(var i=0;i<all.length;i++){var e=all[i],path=e.report.path;try{if(!cache[path]){var response=await fetch(path,{cache:"force-cache"});if(!response.ok)throw Error("HTTP "+response.status);cache[path]=plainText(await response.text())}var full=cache[path],index=full.toLowerCase().indexOf(q);if(index>=0){hits.push({category:e.category,report:e.report,text:full.slice(Math.max(0,index-65),Math.min(full.length,index+155))})}}catch(err){console.warn("Archive source unavailable",path,err)}if(seq!==searchSerial)return}if(seq!==searchSerial)return;pane.innerHTML='<strong>搜索结果：'+hits.length+' 期命中</strong>'+(hits.length?hits.map(function(x){return '<button type="button" class="result" data-result="'+escapeHTML(x.report.path)+'" data-topic="'+escapeHTML(x.category.id)+'"><strong>'+escapeHTML(x.category.name)+' · '+escapeHTML(x.report.label||x.report.date)+'</strong><small>'+escapeHTML(x.text)+'</small></button>'}).join(""):'<p>当前完整归档中没有命中。未取得全文的栏目暂不能纳入搜索。</p>')}
+// One shared request per page. A failed download can be retried without reloading.
+var indexRequest = null, queryTimer, searchSerial = 0;
+var currentHits = [], visibleHits = 0;
+var onProgress = null;
+async function readIndex(response, resetTimeout) {
+  if (!response.body || !response.body.getReader) return response.json();
+  var reader = response.body.getReader(), decoder = new TextDecoder();
+  var bytes = 0, chunks = [], nextUpdate = 0;
+  for (;;) {
+    var part = await reader.read();
+    if (part.done) break;
+    resetTimeout();
+    chunks.push(decoder.decode(part.value, {stream:true}));
+    bytes += part.value.byteLength;
+    if (onProgress && bytes >= nextUpdate) {
+      onProgress(Math.ceil(bytes / 1024));
+      nextUpdate = bytes + 256 * 1024;
+    }
+  }
+  chunks.push(decoder.decode());
+  return JSON.parse(chunks.join(""));
+}
+
+function loadIndex() {
+  if (indexRequest) return indexRequest;
+  indexRequest = (async function() {
+    var controller = new AbortController();
+    var timeout;
+    function resetTimeout() {
+      clearTimeout(timeout);
+      timeout = setTimeout(function(){controller.abort()}, 20000);
+    }
+    resetTimeout();
+    try {
+      var response = await fetch("channels/search-index.json", {
+        cache: "no-cache", signal: controller.signal
+      });
+      if (!response.ok) throw Error("HTTP " + response.status);
+      var data = await readIndex(response,resetTimeout);
+      if (data.version !== 1 || !data.docs || typeof data.docs !== "object") {
+        throw Error("Invalid search index");
+      }
+      var docs = new Map();
+      Object.entries(data.docs).forEach(function(pair) {
+        if (typeof pair[1] === "string" && pair[1].trim()) {
+          docs.set(pair[0], {body: pair[1], folded: pair[1].toLowerCase()});
+        }
+      });
+      return docs;
+    } finally { clearTimeout(timeout) }
+  })().catch(function(err) {
+    indexRequest = null;
+    throw err;
+  });
+  return indexRequest;
+}
+
+function termsFor(q) {
+  return Array.from(new Set(q.trim().toLowerCase().split(/\s+/).filter(Boolean)));
+}
+function collectHits(rows, docs, terms) {
+  var phrase = terms.join(" "), hits = [], missing = 0;
+  rows.forEach(function(row) {
+    var r = row.report, doc = docs.get(r.path);
+    if (!doc) missing++;
+    var head = [r.title, r.label, r.date].filter(Boolean).join(" ");
+    var title = head.toLowerCase(), body = doc ? doc.folded : "";
+    if (!terms.every(function(t){return title.includes(t) || body.includes(t)})) return;
+    var exact = body.indexOf(phrase);
+    var score = title.includes(phrase) ? 4 : exact >= 0 ? 3 :
+      terms.every(function(t){return title.includes(t)}) ? 2 : 1;
+    hits.push({row:row, head:head, doc:doc, score:score, exact:exact, terms:terms});
+  });
+  hits.sort(function(a,b){
+    return b.score - a.score || b.row.report.date.localeCompare(a.row.report.date);
+  });
+  return {hits:hits, missing:missing};
+}
+
+// Match literal terms, including punctuation like C++, without parsing user regexes.
+function highlight(value, terms) {
+  var literals = terms.slice().sort(function(a,b){return b.length - a.length})
+    .map(function(t){return t.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&")});
+  var pattern = new RegExp("(" + literals.join("|") + ")", "giu");
+  return value.split(pattern).map(function(chunk,i){
+    return i % 2 ? "<mark>" + escapeHTML(chunk) + "</mark>" : escapeHTML(chunk);
+  }).join("");
+}
+function snippet(hit) {
+  var doc = hit.doc;
+  if (!doc) return hit.head;
+  var positions = hit.terms.map(function(t){return doc.folded.indexOf(t)})
+    .filter(function(pos){return pos >= 0}).sort(function(a,b){return a-b});
+  if (!positions.length) return hit.head;
+  var pos = hit.exact >= 0 ? hit.exact : positions[0];
+  var start = Math.max(0, pos - 45), end = Math.min(doc.body.length, pos + 145);
+  var excerpt = (start ? "…" : "") + doc.body.slice(start, end);
+  if (hit.exact < 0 && positions[positions.length-1] >= end) {
+    var last = positions[positions.length-1];
+    excerpt += " … " + doc.body.slice(Math.max(end, last-28), last+60);
+    end = last+60;
+  }
+  return excerpt + (end < doc.body.length ? "…" : "");
+}
+function showMore() {
+  var next = currentHits.slice(visibleHits,visibleHits+15);
+  el("matches").insertAdjacentHTML("beforeend", next.map(function(hit) {
+    var r = hit.row.report, c = hit.row.category;
+    return '<button type="button" class="result" data-result="'+escapeHTML(r.path)+
+      '" data-topic="'+escapeHTML(c.id)+'"><strong>'+escapeHTML(c.name)+' · '+
+      highlight(r.label||r.date,hit.terms)+'</strong><small>'+
+      highlight(snippet(hit),hit.terms)+'</small></button>';
+  }).join(""));
+  visibleHits += next.length;
+  el("more").hidden = visibleHits >= currentHits.length;
+}
+function displayResults(result, notice, retry) {
+  currentHits = result.hits;
+  visibleHits = 0;
+  el("matches").replaceChildren();
+  el("searchStatus").textContent = notice;
+  el("retry").hidden = !retry;
+  showMore();
+}
+async function runSearch(seq, terms) {
+  if (seq !== searchSerial) return;
+  var start = el("since").value, end = el("until").value;
+  if (start && end && start > end) {
+    displayResults({hits:[]}, "开始日期不能晚于结束日期。", false);
+    return;
+  }
+  var rows = [];
+  var cats = el("scope").value === "current" ? [active] : meta.categories;
+  cats.forEach(function(c){
+    (c.reports||[]).filter(isComplete).forEach(function(r){
+      if ((!start || r.date >= start) && (!end || r.date <= end)) {
+        rows.push({category:c, report:r});
+      }
+    });
+  });
+  if (!rows.length) {
+    displayResults({hits:[]}, "所选范围没有已归档报告，请调整日期或栏目。", false);
+    return;
+  }
+  var partial = collectHits(rows,new Map(),terms);
+  displayResults(partial, "正在加载全文索引，已找到 "+partial.hits.length+" 条标题或日期匹配…", false);
+  onProgress = function(kib) {
+    el("searchStatus").textContent = "已加载 "+kib+" KB 全文索引，标题和日期匹配 "+partial.hits.length+" 期…";
+  };
+  var docs;
+  try {
+    docs = await loadIndex();
+  } catch (err) {
+    if (seq !== searchSerial) return;
+    displayResults(partial, (err.name === "AbortError" ? "全文索引加载超时" : "暂时无法加载全文索引")+
+      "，仅显示标题和日期匹配（"+partial.hits.length+" 期）。", true);
+    return;
+  } finally {
+    if (seq === searchSerial) onProgress = null;
+  }
+  if (seq !== searchSerial) return;
+  var result = collectHits(rows,docs,terms);
+  var status = "搜索结果："+result.hits.length+" 期命中，共检索 "+rows.length+" 期。";
+  if (result.missing) {
+    status += "其中 "+result.missing+" 期暂时只能检索标题和日期。";
+  } else if (!result.hits.length) status += "可减少关键词或放宽筛选范围。";
+  displayResults(result, status, result.missing > 0);
+}
+function scheduleSearch(delay) {
+  clearTimeout(queryTimer);
+  onProgress = null;
+  var seq = ++searchSerial, terms = termsFor(el("search").value);
+  el("results").classList.toggle("show", terms.length > 0);
+  displayResults({hits:[]}, terms.length ? "正在匹配关键词…" : "", false);
+  if (!terms.length || !meta) return;
+  if (delay) queryTimer = setTimeout(function(){runSearch(seq,terms)}, delay);
+  else runSearch(seq, terms);
+}
+function initSearch() {
+  var input = el("search");
+  input.addEventListener("input",function(e){if (!e.isComposing) scheduleSearch(160)});
+  input.addEventListener("compositionend",function(){scheduleSearch(160)});
+  input.addEventListener("keydown",function(e){
+    if(e.isComposing) return;
+    if(e.key === "Enter") {e.preventDefault();scheduleSearch(0)}
+    if(e.key === "Escape") {input.value="";scheduleSearch(0)}
+  });
+  ["scope","since","until"].forEach(function(id){
+    el(id).addEventListener("change",function(){scheduleSearch(0)});
+  });
+  el("resetFilters").addEventListener("click",function(){
+    el("since").value = el("until").value = "";
+    el("scope").value = "all";
+    scheduleSearch(0);
+  });
+  el("retry").addEventListener("click",function(){indexRequest=null;scheduleSearch(0)});
+  el("more").addEventListener("click",showMore);
+  el("matches").addEventListener("click",function(e){
+    var b = e.target.closest("[data-result]");
+    if(!b) return;
+    var c=meta.categories.find(function(x){return x.id===b.dataset.topic});
+    input.value="";
+    scheduleSearch(0);
+    chooseCategory(c,b.dataset.result);
+    el("selected").scrollIntoView({block:"nearest"});
+  });
+  if (input.value) scheduleSearch(0);
+}
 function init(d){meta=d;var url=new URL(location.href),wantedTopic=url.searchParams.get("topic"),wantedDate=url.searchParams.get("date");var first=d.categories[0];var cat=d.categories.find(function(x){return x.id===wantedTopic})||first;chooseCategory(cat,wantedDate);
-el("topics").addEventListener("click",function(e){var b=e.target.closest("button[data-topic]");if(b)chooseCategory(meta.categories.find(function(c){return c.id===b.dataset.topic}),null)});
+el("topics").addEventListener("click",function(e){var b=e.target.closest("button[data-topic]");if(b){chooseCategory(meta.categories.find(function(c){return c.id===b.dataset.topic}),null);if(el("scope").value==="current")scheduleSearch(0)}});
 el("days").addEventListener("click",function(e){var b=e.target.closest("button[data-path]");if(b)selectReport(reportForPath(b.dataset.path))});
 el("date").addEventListener("change",function(){selectReport(reportForPath(this.value))});
 el("prev").addEventListener("click",function(){var a=reportList();selectReport(a[a.indexOf(selected)+1])});
 el("next").addEventListener("click",function(){var a=reportList();selectReport(a[a.indexOf(selected)-1])});
-var timer;el("search").addEventListener("input",function(){clearTimeout(timer);var q=this.value;timer=setTimeout(function(){searchAll(q)},250)});
-el("results").addEventListener("click",function(e){var b=e.target.closest("[data-result]");if(!b)return;var c=meta.categories.find(function(x){return x.id===b.dataset.topic});chooseCategory(c,b.dataset.result);el("results").classList.remove("show");el("search").value=""});
+initSearch();
 }
 fetch("manifest.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw Error("Manifest request failed: "+r.status);return r.json()}).then(init).catch(function(err){el("title").textContent="归档索引加载失败";el("description").textContent="请确认 GitHub Pages 已发布 main 分支的 manifest.json 并刷新页面。";el("frame").style.display="none";console.error(err)});
 })();
