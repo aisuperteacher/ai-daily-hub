@@ -1,11 +1,11 @@
 {
   "version": 3,
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "scope": "public_briefings_only",
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 315
+    "verified_full_reports": 316
   },
   "categories": [
     {
@@ -413,6 +413,13 @@
       "description": "聚焦中国、美国、欧盟、英国、日韩及全球重要地区的 AI、科技、机器人政策与监管、法律法规、顶尖行业会议及政治经济趋势；保留官方来源、实际影响与行动建议。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-23",
+          "title": "全球 AI、科技与机器人政策、法规、会议及政经趋势日报｜2026-12-23",
+          "label": "2026-12-23 · 算力监管 / 芯片法案 / AI执法 / 物理AI",
+          "path": "reports/ai-policy/2026-12-23.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-22",
           "title": "全球 AI、科技与机器人政策、法规、会议及政经趋势日报｜2026-12-22",
