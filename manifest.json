@@ -1,11 +1,11 @@
 {
   "version": 3,
-  "updated_at": "2026-12-24T06:12:52.688Z",
+  "updated_at": "2026-12-24T06:16:59.006Z",
   "scope": "public_briefings_only",
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 325
+    "verified_full_reports": 327
   },
   "categories": [
     {
@@ -17,6 +17,20 @@
       "description": "逐日核对 OpenAI、Anthropic、Google、xAI、Z.ai、DeepSeek、腾讯、阿里、Kimi、字节、TypeSafe、Meta、百度的官方变化，附工程实践与版本迁移。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-24",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026 年 12 月 24 日（补发）",
+          "label": "2026-12-24 · GPT-5.6 / Sound / GLM（补发）",
+          "path": "reports/official-ai/2026-12-24.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-23",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026 年 12 月 23 日（补发）",
+          "label": "2026-12-23 · Kimi Code / 方舟 K3.2 Flash / DeepMind（补发）",
+          "path": "reports/official-ai/2026-12-23.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-21",
           "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-12-21",
