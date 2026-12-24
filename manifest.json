@@ -1,11 +1,11 @@
 {
   "version": 3,
-  "updated_at": "2026-12-24T06:18:02.374Z",
+  "updated_at": "2026-12-24T06:42:42.337Z",
   "scope": "public_briefings_only",
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 329
+    "verified_full_reports": 330
   },
   "categories": [
     {
@@ -760,6 +760,16 @@
           "label": "2026-12-24 · Codex 0.180.0 / Claude Code 2.1.357（补发）",
           "path": "reports/ai-coding/2026-12-24.html",
           "kind": "full"
+        },
+        {
+          "date": "2026-12-24",
+          "title": "AI Coding 工具日报 · 历史专题｜Google Antigravity 从 IDE 到统一 Agent 平台",
+          "label": "2026-12-24 · Google Antigravity 历史演进专题（独立专题）",
+          "path": "reports/ai-coding/2026-12-24_antigravity-history.html",
+          "kind": "full",
+          "edition": "special",
+          "coverage_start": "2025-11-18",
+          "coverage_end": "2026-12-24"
         },
         {
           "date": "2026-12-23",
