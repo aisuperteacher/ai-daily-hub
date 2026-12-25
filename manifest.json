@@ -1,11 +1,11 @@
 {
   "version": 3,
-  "updated_at": "2026-12-24T06:42:42.337Z",
+  "updated_at": "2026-12-25",
   "scope": "public_briefings_only",
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 330
+    "verified_full_reports": 331
   },
   "categories": [
     {
@@ -2117,6 +2117,13 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-25",
+          "title": "AI/Cloud 活动奖励巡检｜2026-12-25",
+          "label": "2026-12-25 · Devin × ChatGPT / Render / Inworld / Claude 重置",
+          "path": "reports/offers/2026-12-25.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-24",
           "title": "AI/Cloud 活动奖励巡检｜2026-12-24",
           "label": "2026-12-24 · Grok Bot 双倍 / 支付宝 AI 福利社 / CloudBase / GitHub Education",
@@ -2334,7 +2341,7 @@
           "kind": "full"
         }
       ],
-      "last_run": "2026-12-24"
+      "last_run": "2026-12-25"
     },
     {
       "id": "learning",
