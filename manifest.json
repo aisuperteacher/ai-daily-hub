@@ -1,11 +1,11 @@
 {
   "version": 3,
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "scope": "public_briefings_only",
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 334
+    "verified_full_reports": 335
   },
   "categories": [
     {
@@ -1845,6 +1845,13 @@
       "description": "每日精选有业务与工程价值的 AI、云计算、GitHub、数字银行和全球科技新闻。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-27",
+          "title": "每日科技工作简报｜2026 年 12 月 27 日",
+          "label": "2026-12-27 · wolfSSL / Neutrino-2 / Hy4.1 Flash / AI 引用 / 日本央行",
+          "path": "reports/tech-brief/2026-12-27.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-26",
           "title": "每日科技工作简报｜2026 年 12 月 26 日",
