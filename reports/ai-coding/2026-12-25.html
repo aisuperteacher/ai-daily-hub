@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Coding 工具日报｜2026-12-25</title><style>html{color-scheme:light}body{margin:0;background:#f7f5ef;color:#172e34;font:17px/1.72 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:850px;margin:auto;background:#fffef9;padding:32px clamp(16px,5vw,52px) 3rem;border-top:8px solid #126761}header{color:#426462;font-size:.85rem;letter-spacing:.075em}h1,h2,h3{line-height:1.35;color:#133d41}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:.4em 0 .7em}h2{border-top:1px solid #c9d7d0;padding-top:1em;margin-top:1.6em;font-size:1.4rem}h3{font-size:1.12rem}a{color:#045f65;text-underline-offset:.14em;overflow-wrap:anywhere}pre{background:#eaf2ec;padding:1em;overflow:auto}code{overflow-wrap:anywhere}blockquote{border-left:3px solid #c9a45b;padding-left:1rem}table{border-collapse:collapse;width:100%;font-size:.93em}td,th{padding:.55rem;border:1px solid #cbd7d3;text-align:left;overflow-wrap:anywhere}th{background:#e2eee7}p,li{overflow-wrap:anywhere}nav a{display:block}footer{padding-top:2em;color:#57716e;font-size:.8em}@media(max-width:550px){body{font-size:16px}main{padding-left:14px;padding-right:14px}td,th{padding:.28rem}}@media print{body,main{background:white}main{padding:0}a{color:inherit}}</style></head><body><main><header>AI DAILY HUB · 2026 冬季补刊</header><h1 id="ai-coding-工具日报2026-12-25">AI Coding 工具日报｜2026-12-25</h1>
+<p>归档补发：保留当期七章工程分析；将专属环境说明通用化，并校正 JSON Schema 例项。</p>
+<p><strong>2026 年 12 月 25 日｜星期五｜北京时间</strong></p>
+<p>监测周期：12 月 24 日 07:00 至 12 月 25 日 07:04 左右。已对照昨日归档，避免重复报告此前已经分析的 Codex 0.180.0、Pi 1.11.0 和 OpenCode 2.6.7。</p>
+<h2 id="一今日核心变化">一、今日核心变化</h2>
+<p><strong>Google Antigravity CLI 1.6.4</strong></p>
+<p>MCP 安全加固、Hooks 审批、Subagent 嵌套深度调整、Git Worktree 修复。</p>
+<p>12 月 24 日 12:25 发布 · 优先进行升级测试</p>
+<p>(High)</p>
+<hr />
+<p><strong>Claude Code 2.1.358</strong></p>
+<p>改进 Windows Git Bash Auto Mode 对文件删除命令的检查。</p>
+<p>12 月 24 日 11:55 发布 · 权限行为回归</p>
+<p>(High)</p>
+<hr />
+<p><strong>Pi Roam 开发动态</strong></p>
+<p>Subagent 空工具列表语义、Skills 监听和中文搜索改进，尚未确认进入正式发行版。</p>
+<p>12 月 24—25 日 · 开发分支观察</p>
+<p>(Medium)</p>
+<h2 id="二google-antigravity-cli-164">二、Google Antigravity CLI 1.6.4</h2>
+<p>发布时间：2026 年 12 月 24 日 12:25:48（北京时间）。</p>
+<p>官方 GitHub Release 与官网 Changelog 一致。该版本不是 Alpha 或 Preview，但 Google 说明客户端更新采用渐进式推送，并非所有账户立即获得。</p>
+<h3 id="21-mcp-oauthhttp-transport-安全加固">2.1 MCP OAuth、HTTP Transport 安全加固</h3>
+<p>新版在同源 OAuth Discovery、客户端注册、授权码交换及 Token 刷新过程中，传递符合要求的自定义 HTTP Headers；跨源请求则移除这些自定义 Headers。</p>
+<p>同时拒绝部分不规范的 HTTP/HTTPS URL，包括携带内嵌凭据的 URL，过滤非法或过大的 Headers，并阻止 OAuth 重定向从 HTTPS 降级至 HTTP。</p>
+<p>技术意义：MCP 的身份认证、网络传输与自定义网关配置之间建立了更严格的安全边界。</p>
+<table>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>企业 MCP Gateway</td>
+<td>自定义 Header 传递行为变化</td>
+</tr>
+<tr class="even">
+<td>OAuth Server</td>
+<td>跨域认证流程需要回归</td>
+</tr>
+<tr class="odd">
+<td>本地 HTTP MCP</td>
+<td>检查 URL 合规性</td>
+</tr>
+<tr class="even">
+<td>Unix Socket</td>
+<td>此项 URL 限制未改变其行为</td>
+</tr>
+</tbody>
+</table>
+<p>严重度：<strong>High｜安全利好，同时存在兼容风险。</strong></p>
+<p>行动：Test before upgrading。使用测试账号验证首次连接、重新认证、Token 刷新及网关路由。</p>
+<p>Breaking-risk：Medium–High，特别是依赖非规范 URL 或跨域自定义 Header 的集成。</p>
+<p>可以忽略：未使用 HTTP MCP、OAuth 或自定义网关的用户。</p>
+<h3 id="22-mcp-tool-schema-错误隔离">2.2 MCP Tool Schema 错误隔离</h3>
+<p>此前某些不合法的 MCP Tool Schema 可能导致整个会话的第一次 Gemini 请求失败。</p>
+<p>新版改为识别并禁用存在问题的单个工具，保留 MCP Server 的连接及其他合法工具。同时修复延迟加载工具调用时意外传递未声明的 <code>toolSummary</code> 参数。</p>
+<p>这里要区分 JSON Schema 标准与特定客户端对工具描述的约束：<code>required</code> 中出现未列入 <code>properties</code> 的字段并不自动违反标准。应以实际模型及客户端支持的结构、错误日志和官方版本说明为准。<a href="https://json-schema.org/understanding-json-schema/reference/object">JSON Schema 对象关键字</a>。</p>
+<p>技术意义：单个工具的定义错误不应拖垮整个 Agent Session，故障隔离粒度从 Server 或会话进一步收敛到 Tool。</p>
+<p>严重度：<strong>High｜可靠性利好。</strong></p>
+<p>行动：Test before upgrading。构造一个合法工具和一个不合法工具，验证错误工具被禁用后，其他工具仍可执行。</p>
+<p>Breaking-risk：Medium，严格依赖原始工具参数的自定义 Server 需要测试。</p>
+<p>可以忽略：不开发或接入 MCP 工具的用户。</p>
+<h3 id="23-pluginshooks-与-rules-安全边界">2.3 Plugins、Hooks 与 Rules 安全边界</h3>
+<p>安装或启用带 Hooks 的插件时，现在需要明确按下 <code>y</code> 或 <code>Y</code> 完成确认，不再接受 Enter 或 Ctrl+S 等提交快捷键作为授权确认。</p>
+<p>此外：</p>
+<ul>
+<li>加强 <code>agy plugin validate</code> 对 <code>auth.json</code> 和主题插件的校验。</li>
+<li>限制插件 Manifest、Rules 和符号链接越出应有的工作区边界。</li>
+<li>修复 <code>PreToolUse</code> 权限审批完成后，后续 <code>ask_question</code> 交互可能丢失的问题。</li>
+<li>修复 <code>UserPromptSubmit</code> 拒绝首次请求后，会话可能卡在初始化状态的问题。</li>
+</ul>
+<p>技术意义：插件安装确认、工具授权及用户交互是不同生命周期阶段，必须分别维护状态；不能将普通界面确认视为对执行任意 Hooks 的授权。</p>
+<p>严重度：<strong>High｜安全与可靠性利好。</strong></p>
+<p>行动：Change config + Test before upgrading。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>agy <span class="op">--</span>version</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>agy plugin validate <span class="op">--</span>help</span></code></pre></div>
+<p>按照帮助说明对自定义插件进行校验，并测试拒绝 Hook、允许 Hook、权限审批后继续提问三个场景。</p>
+<p>Breaking-risk：Medium–High。使用符号链接共享外部 Rules 或依赖旧确认键的自动化流程可能受到影响。</p>
+<p>可以忽略：不使用 Plugins、Hooks、自定义 Rules 的用户。</p>
+<h3 id="24-多-agent-编排本地-subagent-最大嵌套深度从-10-降为-5">2.4 多 Agent 编排：本地 Subagent 最大嵌套深度从 10 降为 5</h3>
+<p>这是本次最值得注意的行为兼容性变更之一。</p>
+<p>本地 Agent 嵌套深度限制示意</p>
+<p>旧版本：最多 10 层</p>
+<p>1.6.4：默认最多 5 层</p>
+<p>限制的是调用链嵌套深度，不是并行 Agent 数量。Remote Agent 保持原有深度限制。</p>
+<p>技术意义：限制递归委派深度可以减少任务无限分解、成本失控及复杂调用链，但原有深层工作流可能因此中断。</p>
+<p>严重度：<strong>High｜行为兼容风险。</strong></p>
+<p>行动：Change config + Test before upgrading。优先将深层递归委派改为扁平化任务编排，测试超过五层时能否正确捕获错误。</p>
+<p>Breaking-risk：High，针对依赖深层嵌套的本地工作流。</p>
+<p>可以忽略：单 Agent、浅层 Subagent，以及不受此次本地限制影响的 Remote Agent 工作流。</p>
+<h3 id="25-git-worktree-与-swarm-可靠性">2.5 Git Worktree 与 Swarm 可靠性</h3>
+<p>新版修复了自定义 Git Diff 配置、空白字符处理以及失败或取消的 Worktree 创建可能导致的问题，包括：</p>
+<ul>
+<li>暂存与未暂存修改复制异常。</li>
+<li>Worktree 创建失败后遗留目录及分支。</li>
+<li>取消操作后 Git 子进程未正确退出。</li>
+<li>长路径兼容问题。</li>
+<li><code>/fork</code> 错误继承原会话 Swarm 成员状态。</li>
+<li>损坏的 Swarm roster 文件阻塞整个会话。</li>
+</ul>
+<p>技术意义：多 Agent 工作流不仅依赖模型的任务分配，还依赖工作区隔离、版本控制状态及子进程生命周期管理。</p>
+<p>严重度：<strong>High｜可靠性利好。</strong></p>
+<p>行动：Test before upgrading。在隔离测试仓库中，创建包含暂存和未暂存修改的任务，验证任务取消前后的状态：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>git status <span class="op">--</span>short</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>git worktree list</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>git branch <span class="op">--</span>list</span></code></pre></div>
+<p>Breaking-risk：Medium。不要直接在存在重要未提交修改的生产仓库中首次测试。</p>
+<p>可以忽略：不使用 Worktree、Swarm、Workflow Agent 的用户。</p>
+<h3 id="26-headless-会话与-remote-control-模型同步">2.6 Headless 会话与 Remote Control 模型同步</h3>
+<p><code>showHeadlessSessions</code> 设置控制未交互恢复的 Headless 会话是否出现在部分会话列表中，默认开启。</p>
+<p>但新版启动的未恢复 Headless 会话仍会从 ACP <code>session/list</code>、部分搜索和 Remote Control 列表中排除。按准确 ID 恢复和 <code>--continue</code> 不受该设置的过滤限制。</p>
+<p>此外，部分 CLI 托管的 Remote Control 会话会与 <code>settings.json</code> 中保存的默认模型同步。远程选择模型可能修改本地保存的模型，并清除当前会话的模型覆盖设置。已有自定义模型选择保持不变。</p>
+<p>技术意义：执行会话、会话发现和模型配置持久化是三个不同机制。</p>
+<table>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>严重度及行动</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CI 根据会话 ID 恢复</td>
+<td>Medium，测试恢复流程</td>
+</tr>
+<tr class="even">
+<td>ACP 遍历会话</td>
+<td>High，调整依赖完整列表的逻辑</td>
+</tr>
+<tr class="odd">
+<td>Remote Control 切换模型</td>
+<td>High，检查配置持久化</td>
+</tr>
+<tr class="even">
+<td>普通交互用户</td>
+<td>Low，无需专项调整</td>
+</tr>
+</tbody>
+</table>
+<p>Breaking-risk：Medium–High，尤其是依赖会话枚举和固定默认模型的集成。</p>
+<p>可以忽略：没有 Headless、ACP 或 Remote Control 使用场景的用户。</p>
+<h3 id="27-skills-上下文预算与自定义脚本兼容性">2.7 Skills 上下文预算与自定义脚本兼容性</h3>
+<p>当 Customizations 超过 20,000 Token 预算时，同一作用域内会优先淘汰 Skills、Workflows 和 Subagent 摘要，尽量保留 MCP Tools。作用域优先级仍然有效。</p>
+<p>状态栏和终端标题脚本接收的 JSON 也发生变化：<code>model.id</code> 改为模型 ID，而非原先的显示名称；需要显示名称时应读取 <code>model.display_name</code>。</p>
+<p>技术意义：大型插件集合中，已安装的 Skill 不一定始终能进入当前上下文；模型显示名称也不能代替稳定标识符。</p>
+<p>严重度：<strong>High｜配置兼容风险。</strong></p>
+<p>行动：Change config。检查大型 Skills 集合、实际工具发现结果，以及依赖 <code>model.id</code> 进行判断的脚本。</p>
+<p>Breaking-risk：High，针对依赖旧字段语义的脚本；普通用户为 Low。</p>
+<p>可以忽略：没有大型 Customizations 或自定义状态栏脚本的用户。</p>
+<p>本节所有变更来源：</p>
+<p><a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4">Antigravity CLI 1.6.4 官方 GitHub Release</a> · <a href="https://antigravity.google/docs/changelog/?tab=cli">官方 CLI Changelog</a></p>
+<h2 id="三claude-code-21358">三、Claude Code 2.1.358</h2>
+<p>发布时间：2026 年 12 月 24 日 11:55:01（北京时间）。</p>
+<p>GitHub 正式 Release 与 npm 包页面均确认 2.1.358。</p>
+<h3 id="windows-git-bash-auto-mode-权限判断改善">Windows Git Bash Auto Mode 权限判断改善</h3>
+<p>新版改善 Auto Mode 对未直接写出明确目标路径的 <code>rm</code> 命令进行检查的能力，例如先切换目录、再执行带通配符的删除操作。</p>
+<p>此前此类命令可能因为目标不够明确而触发人工审批或拒绝；新版可以更准确地检查实际操作。</p>
+<p>这不代表所有删除操作都自动获得授权，也不等同于 Sandbox 权限放宽。</p>
+<table>
+<thead>
+<tr class="header">
+<th>使用场景</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows + Git Bash + Auto Mode</td>
+<td>直接受益，需测试审批行为</td>
+</tr>
+<tr class="even">
+<td>PowerShell 原生命令</td>
+<td>未确认本次修复直接覆盖</td>
+</tr>
+<tr class="odd">
+<td>WSL/Linux</td>
+<td>官方未说明本次有相同修复</td>
+</tr>
+<tr class="even">
+<td>企业 Managed Permissions</td>
+<td>检查原有拒绝规则仍然生效</td>
+</tr>
+</tbody>
+</table>
+<p>技术意义：命令审批不能仅根据文本匹配，需要结合执行上下文判断实际作用对象。</p>
+<p>严重度：<strong>High｜权限判断改善，同时存在行为变化。</strong></p>
+<p>行动：Test before upgrading。先确认安装来源及实际启动版本：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Command</span> claude <span class="op">-</span>All</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>claude <span class="op">--</span>version</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>claude doctor</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>npm view @anthropic-ai<span class="op">/</span>claude-code dist-tags <span class="op">--</span>json</span></code></pre></div>
+<p>仅对于原本使用 npm 全局安装的用户，可固定版本升级：</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>npm install <span class="op">-</span>g @anthropic-ai<span class="op">/</span>claude-code@<span class="dv">2.1</span><span class="op">.</span><span class="dv">358</span></span></code></pre></div>
+<p>在临时目录中使用无价值的测试文件，检查 Auto Mode 对允许及禁止操作的判断，不要用真实项目文件进行首次权限测试。</p>
+<p>Breaking-risk：Medium，主要是权限审批行为变化，未发现明确的配置 Schema 或 SDK Breaking Change。</p>
+<p>可以忽略：不使用 Windows Git Bash Auto Mode 且当前版本运行稳定的用户。</p>
+<p>来源：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code 2.1.358 Release</a> · <a href="https://www.npmjs.com/package/@anthropic-ai/claude-code">npm</a> · <a href="https://code.claude.com/docs/en/changelog">官方 Changelog</a></p>
+<h2 id="四pi-官方仓库最新动态">四、Pi 官方仓库最新动态</h2>
+<h3 id="41-正式版本仍为-1110">4.1 正式版本仍为 1.11.0</h3>
+<table>
+<thead>
+<tr class="header">
+<th>核验渠道</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GitHub Release</td>
+<td>v1.11.0</td>
+</tr>
+<tr class="even">
+<td>npm latest</td>
+<td>1.11.0</td>
+</tr>
+<tr class="odd">
+<td>npm legacy-node20</td>
+<td>0.74.2</td>
+</tr>
+<tr class="even">
+<td>官方 Changelog</td>
+<td>1.11.0，12 月 21 日 UTC 发布</td>
+</tr>
+</tbody>
+</table>
+<p>正式发布的准确北京时间为 12 月 22 日 06:24:09。已在 12 月 23 日日报分析，不重复作为今日新增。</p>
+<h3 id="42-pi-roam-开发分支的重要变化">4.2 Pi Roam 开发分支的重要变化</h3>
+<p>官方仓库 12 月 24—25 日的提交涉及：</p>
+<ul>
+<li>Subagent 显式接收空工具列表时，不再获得工具。</li>
+<li>相同 Skill Links 仅顺序发生变化时，不重复启动监听器。</li>
+<li>改善会话搜索中的中文、日文和韩文匹配。</li>
+<li>移除部分旧 App Kit、Worker 组件和旧版 p2 实现。</li>
+</ul>
+<p>其中空工具列表语义尤其值得关注。</p>
+<p>在 Agent Harness 设计中，未提供工具列表与显式提供空列表，通常应当是不同的含义：</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 概念示例，不是 Pi 的正式 SDK 签名。</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tools<span class="op">:</span> <span class="dt">undefined</span>  <span class="co">// 使用默认规则</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>tools<span class="op">:</span> []         <span class="co">// 明确不授予工具</span></span></code></pre></div>
+<p>技术意义：避免因为错误的默认值处理，使本应没有工具的 Subagent 获得额外执行能力。</p>
+<p>严重度：Medium｜开发阶段的安全与兼容性改进。</p>
+<p>行动：No action。等待对应正式版本，不根据开发分支提交直接升级生产环境。使用源码构建 Roam 或维护相关 SDK 的开发者应测试空工具列表及组件删除的兼容性。</p>
+<p>Breaking-risk：正式发行前无法完整评估；组件删除可能影响依赖旧实现的源码集成。</p>
+<p>可以忽略：使用 Pi 稳定 CLI、不使用 Pi Roam 开发版本的用户。</p>
+<p>来源：<a href="https://github.com/earendil-works/pi/releases">Pi GitHub Releases</a> · <a href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent?activeTab=versions">npm Tags</a> · <a href="https://github.com/earendil-works/pi/commit/f884c010e5d6deff0b7d74a49c4e56c98fe10a0c">空工具列表提交</a> · <a href="https://github.com/earendil-works/pi/commit/abee09669143c56ea71eb318fb3a870ca963970b">中文搜索提交</a> · <a href="https://github.com/earendil-works/pi/commit/66ed57a16418aca81cf673bbd43c7863fed857ab">组件移除提交</a></p>
+<h2 id="五其他工具及-antigravity-独立产品线核验">五、其他工具及 Antigravity 独立产品线核验</h2>
+<table>
+<thead>
+<tr class="header">
+<th>工具或产品</th>
+<th>本次确认结果</th>
+<th>行动</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Codex CLI</td>
+<td>0.180.0 正式版；0.181.0-alpha.19 为预发布</td>
+<td>No action</td>
+</tr>
+<tr class="even">
+<td>OpenCode</td>
+<td>2.6.7 正式版；Rust CLI preview.9 不属于正式升级</td>
+<td>No action</td>
+</tr>
+<tr class="odd">
+<td>Gemini CLI</td>
+<td>0.74.1，GitHub 与 npm 一致</td>
+<td>No action</td>
+</tr>
+<tr class="even">
+<td>Cursor</td>
+<td>官方产品日志已检查，独立 SDK 最新版本仍待核</td>
+<td>暂不升级</td>
+</tr>
+<tr class="odd">
+<td>Grok Build</td>
+<td>已检查新版统一 CLI 文档；1.0.119 Alpha 信息缺少直接官方交叉确认</td>
+<td>不推荐切换 Alpha</td>
+</tr>
+<tr class="even">
+<td>Antigravity App</td>
+<td>2.43.1，12 月 24 日修复语言设置入口缺失</td>
+<td>按需升级</td>
+</tr>
+<tr class="odd">
+<td>Antigravity IDE</td>
+<td>官网列出 2.10.0，12 月 4 日</td>
+<td>No action</td>
+</tr>
+<tr class="even">
+<td>Antigravity IDE Extensions</td>
+<td>JetBrains 文档及独立扩展日志已检查，未核实当日新版本</td>
+<td>No action</td>
+</tr>
+<tr class="odd">
+<td>Antigravity SDK</td>
+<td>官方日志列出 0.1.24，11 月 16 日</td>
+<td>No action</td>
+</tr>
+</tbody>
+</table>
+<p>Antigravity App 2.43.1 仅修复部分已登录用户无法看到 Language 设置的问题，属于 Low 级别修复，不构成核心 Agent 运行时升级。</p>
+<p>JetBrains 扩展的官方安装文档要求 IntelliJ 系列 IDE 2026.2.1 或以上。需要注意，这是 <strong>IDE 本身的版本要求，不是 Antigravity 扩展版本号</strong>。本次未取得独立 Marketplace 的最新分发记录。</p>
+<p>参考来源：<a href="https://github.com/openai/codex/releases">Codex Releases</a> · <a href="https://www.npmjs.com/package/@openai/codex">Codex npm</a> · <a href="https://github.com/anomalyco/opencode/releases">OpenCode Releases</a> · <a href="https://www.npmjs.com/package/@opencode/cli?activeTab=versions">OpenCode npm</a> · <a href="https://github.com/google-gemini/gemini-cli/releases">Gemini CLI Releases</a> · <a href="https://www.npmjs.com/package/@google/gemini-cli">Gemini npm</a> · <a href="https://cursor.com/changelog">Cursor Changelog</a> · <a href="https://grok.com/product/build/changelog">Grok Build Changelog</a> · <a href="https://docs.grok.com/build/whats-new">Grok 统一 CLI 文档</a>。</p>
+<p>Antigravity 专项来源：<a href="https://antigravity.google/docs/changelog/">App</a> · <a href="https://antigravity.google/docs/changelog/?tab=ide">IDE</a> · <a href="https://antigravity.google/docs/ide/extensions/jetbrains/">JetBrains 扩展</a> · <a href="https://antigravity.google/docs/changelog/?tab=sdk">SDK</a> · <a href="https://antigravity.google/releases/">Releases</a> · <a href="https://antigravity.google/docs/cli/gcli-migration/">Gemini CLI 迁移指南</a>。</p>
+<h2 id="六windows-开发环境版本检查">六、Windows 开发环境版本检查</h2>
+<p>以下命令仅用于检查，不会升级或删除软件。</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Command</span> codex<span class="op">,</span>claude<span class="op">,</span>pi<span class="op">,</span>opencode<span class="op">,</span>agy<span class="op">,</span>gemini<span class="op">,</span>grok `</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">-</span>All <span class="op">-</span>ErrorAction SilentlyContinue</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>node <span class="op">--</span>version</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>npm <span class="op">--</span>version</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>npm view @openai<span class="op">/</span>codex dist-tags <span class="op">--</span>json</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>npm view @anthropic-ai<span class="op">/</span>claude-code dist-tags <span class="op">--</span>json</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>npm view @earendil-works<span class="op">/</span>pi-coding-agent dist-tags <span class="op">--</span>json</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>npm view @opencode<span class="op">/</span><span class="fu">cli</span> dist-tags <span class="op">--</span>json</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>npm view @google<span class="op">/</span>gemini-cli dist-tags <span class="op">--</span>json</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>agy <span class="op">--</span>version</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>claude <span class="op">--</span>version</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>pi <span class="op">--</span>version</span></code></pre></div>
+<p>对使用 Windows、PowerShell 和离线便携 Pi 的团队，建议保持既有离线包和锁定依赖不变，先在联网测试环境验证新版本，而不是直接替换整个内网运行时。</p>
+<h2 id="七今日值得学习的-agent-工程知识">七、今日值得学习的 Agent 工程知识</h2>
+<p><strong>主题：Agent 权限控制与故障隔离。</strong></p>
+<p>通用 Agent Harness 的工程设计示意，并非某一工具实际内部架构。</p>
+<p>今日可以安排一个 15 分钟实验：设计三个模拟工具，一个正常执行，一个 Schema 不合法，一个被权限策略拒绝。验证合法工具能够执行，错误工具不会导致整个会话崩溃，被拒绝的工具不会通过嵌套调用获得权限。</p>
+<p>这能够把今日 Antigravity、Claude Code 和 Pi 的更新转化为可复用的 Agent 开发能力。</p>
+<p><strong>今日结论：优先测试 Antigravity CLI 1.6.4，其次检查 Claude Code 2.1.358 的 Windows Auto Mode 行为。Pi、Codex、OpenCode 暂不需要追逐预发布或开发分支。</strong></p>
+<p>核验边界：本次完成公开文档及发行记录核验，未在本地实际安装软件或执行权限、MCP、Windows 回归测试；Cursor SDK、Grok Alpha 和 JetBrains Marketplace 的独立版本信号仍不充分。严重度及 Breaking-risk 为工程影响评估，并非官方漏洞评级。</p>
+<footer>AI Daily Hub · 独立离线版 · 文中原始来源需联网访问</footer></main></body></html>

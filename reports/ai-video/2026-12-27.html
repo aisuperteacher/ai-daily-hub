@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 短剧技术日报｜2026-12-27</title><style>html{color-scheme:light}body{margin:0;background:#f7f5ef;color:#172e34;font:17px/1.72 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:850px;margin:auto;background:#fffef9;padding:32px clamp(16px,5vw,52px) 3rem;border-top:8px solid #126761}header{color:#426462;font-size:.85rem;letter-spacing:.075em}h1,h2,h3{line-height:1.35;color:#133d41}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:.4em 0 .7em}h2{border-top:1px solid #c9d7d0;padding-top:1em;margin-top:1.6em;font-size:1.4rem}h3{font-size:1.12rem}a{color:#045f65;text-underline-offset:.14em;overflow-wrap:anywhere}pre{background:#eaf2ec;padding:1em;overflow:auto}code{overflow-wrap:anywhere}blockquote{border-left:3px solid #c9a45b;padding-left:1rem}table{border-collapse:collapse;width:100%;font-size:.93em}td,th{padding:.55rem;border:1px solid #cbd7d3;text-align:left;overflow-wrap:anywhere}th{background:#e2eee7}p,li{overflow-wrap:anywhere}nav a{display:block}footer{padding-top:2em;color:#57716e;font-size:.8em}@media(max-width:550px){body{font-size:16px}main{padding-left:14px;padding-right:14px}td,th{padding:.28rem}}@media print{body,main{background:white}main{padding:0}a{color:inherit}}</style></head><body><main><header>AI DAILY HUB · 2026 冬季补刊</header><h1 id="ai-短剧技术日报2026-12-27">AI 短剧技术日报｜2026-12-27</h1>
+<p>北京时间07:00窗口补刊。下面按「可用于什么镜头、变化在哪里、怎么判断值得采用」拆开写。同一版本下不同制作环节不是多款新模型；未标价的项目不推断云端免费，未做付费生成。</p>
+<h2 id="1-先扫描空间再决定清缓存">1. 先扫描空间，再决定清缓存</h2>
+<p>WanGP Manager 0.1.26 面向 Windows/Linux；增加磁盘使用扫描，安装计划和依赖缓存放到安装盘。是管理器更新，不是新视频模型。</p>
+<p>**取舍与验收：**先看清具体路径与大小；断开的移动盘不应误认作删除的安装。无需为核对功能实际清理任何文件。 <a href="https://github.com/deepbeepmeep/Wan2GP/releases/tag/manager-v0.1.26">论文／原始发行说明或报道</a></p>
+<h2 id="2-分割字幕卡保留-id-选择器动画">2. 分割字幕卡保留 ID 选择器动画</h2>
+<p>分割片段时保留以元素 ID 声明的 CSS 动画，两个半段因此不会有一段字幕突然静止。</p>
+<p>**取舍与验收：**在片头复制测试字幕，检查切分点和两侧；不是所有第三方脚本都因此受支持。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.73">论文／原始发行说明或报道</a></p>
+<h2 id="3-断电或重命名失败时保住导出物">3. 断电或重命名失败时保住导出物</h2>
+<p>修正撤销过程异常终止造成素材丢失的问题；Windows 最后重命名失败时仍保留以新名完成的影片。</p>
+<p>**取舍与验收：**适合有同步盘或文件占用的流程；仍需独立备份，不能拿唯一母盘做恢复演练。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.73">论文／原始发行说明或报道</a></p>
+<h2 id="4-用-compileproject-先编译不捕获">4. 用 compileProject 先编译不捕获</h2>
+<p>宿主可先读取工程编译结果，检查 HTML、媒体和几何关系，不必每次都出最终电影。</p>
+<p>**取舍与验收：**适合批量模板预检；编译通过不代表帧画面或声音达标。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.73">论文／原始发行说明或报道</a></p>
+<h2 id="5-人物字幕的位移不再被入场动画吃掉">5. 人物/字幕的位移不再被入场动画吃掉</h2>
+<p>保存的位置与 GSAP from() 入场动画共同生效，以往入场时位置可能复原。</p>
+<p>**取舍与验收：**对字幕安全区与角色站位有帮助；分别比较编辑预览和输出第一个可见帧。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.74">论文／原始发行说明或报道</a></p>
+<h2 id="6-长片收尾减少重复写盘">6. 长片收尾减少重复写盘</h2>
+<p>长片分段捕获后只需一次最终写入。官方慢磁盘样例里，40秒、20段片子的最后一帧后等待由98.7秒降至48.5秒。</p>
+<p>**取舍与验收：**这是特定试验，不是总渲染提速一倍；区分捕获耗时与最终封装耗时。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.74">论文／原始发行说明或报道</a></p>
+<h2 id="7-换到第二个片段播放不再多等约八秒">7. 换到第二个片段播放不再多等约八秒</h2>
+<p>Studio 不再为已经释放的第一段额外等待；正在显示且尚未就绪的片段仍需加载。</p>
+<p>**取舍与验收：**重复从第2、3段启播测响应，别误算冷启动首次加载为回归。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.75">论文／原始发行说明或报道</a></p>
+<h2 id="8-分享前列出缺失依赖">8. 分享前列出缺失依赖</h2>
+<p>宿主可通过 compositionDependencies 列出 HTML、CSS 和静态导入引用但未找到的文件，并观察上传尝试/结果。</p>
+<p>**取舍与验收：**适合交付团队复现；只能识别其支持的引用，不等于动态网络素材一定完整。正式交付仍在断网副本打开一次。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.75">论文／原始发行说明或报道</a></p>
+<h2 id="今天优先看三个">今天优先看三个</h2>
+<ul>
+<li>先扫描空间，再决定清缓存：先看清具体路径与大小；断开的移动盘不应误认作删除的安装。无需为核对功能实际清理任何文件。</li>
+<li>人物/字幕的位移不再被入场动画吃掉：对字幕安全区与角色站位有帮助；分别比较编辑预览和输出第一个可见帧。</li>
+<li>分享前列出缺失依赖：适合交付团队复现；只能识别其支持的引用，不等于动态网络素材一定完整。正式交付仍在断网副本打开一次。</li>
+</ul>
+<p>**流程判断：**将依赖清单、三帧样张、测试机型随交接包一起保存。 将纸面设计、播放器预览、最终编码文件分开验收；若只有一处发生偏差，只返工那一环。</p>
+<h2 id="今日小练习让另一位剪辑师能接手工程2025-分钟">今日小练习：让另一位剪辑师能接手工程（20–25 分钟）</h2>
+<p>**材料：**一段自有短片、两张字幕卡、离线项目副本。</p>
+<p>**操作：**1. 给素材和字体列清单。2. 在第二镜进场一帧检查字幕位置。3. 从第二段起播并导出一份小样，记录最终写盘等待。</p>
+<p>**验收：**工程在副本缺哪一项能定位；预览与成片的字幕位置一致；记录等待时间并写明设备。</p>
+<p>**思考：**为什么编译成功不能证明画面安全区正确？</p>
+<p>**用于真实项目：**将依赖清单、三帧样张、测试机型随交接包一起保存。</p>
+<footer>AI Daily Hub · 独立离线版 · 文中原始来源需联网访问</footer></main></body></html>

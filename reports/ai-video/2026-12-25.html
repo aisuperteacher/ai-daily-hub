@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 短剧技术日报｜2026-12-25</title><style>html{color-scheme:light}body{margin:0;background:#f7f5ef;color:#172e34;font:17px/1.72 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:850px;margin:auto;background:#fffef9;padding:32px clamp(16px,5vw,52px) 3rem;border-top:8px solid #126761}header{color:#426462;font-size:.85rem;letter-spacing:.075em}h1,h2,h3{line-height:1.35;color:#133d41}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:.4em 0 .7em}h2{border-top:1px solid #c9d7d0;padding-top:1em;margin-top:1.6em;font-size:1.4rem}h3{font-size:1.12rem}a{color:#045f65;text-underline-offset:.14em;overflow-wrap:anywhere}pre{background:#eaf2ec;padding:1em;overflow:auto}code{overflow-wrap:anywhere}blockquote{border-left:3px solid #c9a45b;padding-left:1rem}table{border-collapse:collapse;width:100%;font-size:.93em}td,th{padding:.55rem;border:1px solid #cbd7d3;text-align:left;overflow-wrap:anywhere}th{background:#e2eee7}p,li{overflow-wrap:anywhere}nav a{display:block}footer{padding-top:2em;color:#57716e;font-size:.8em}@media(max-width:550px){body{font-size:16px}main{padding-left:14px;padding-right:14px}td,th{padding:.28rem}}@media print{body,main{background:white}main{padding:0}a{color:inherit}}</style></head><body><main><header>AI DAILY HUB · 2026 冬季补刊</header><h1 id="ai-短剧技术日报2026-12-25">AI 短剧技术日报｜2026-12-25</h1>
+<p>北京时间07:00窗口补刊。下面按「可用于什么镜头、变化在哪里、怎么判断值得采用」拆开写。同一版本下不同制作环节不是多款新模型；未标价的项目不推断云端免费，未做付费生成。</p>
+<h2 id="1-dacapo分钟级虚构角色替换">1. DaCapo：分钟级虚构角色替换</h2>
+<p>论文于北京时间25日02:44提交。作者用稀疏关键帧锚点与后续分块合成保持长片身份，重点在不改变背景和其他角色，而非把每帧都重新画一遍。</p>
+<p>**取舍与验收：**研究原型报告的 768p 实时结果不是任意显卡、任意片长保证。用自有虚构角色的转身镜头查看遮挡前后服饰是否一致，不用真人素材。 <a href="https://arxiv.org/abs/2612.41409">论文／原始发行说明或报道</a></p>
+<h2 id="2-长镜头评估角色正确不代表动作归属正确">2. 长镜头评估：角色正确不代表动作归属正确</h2>
+<p>旧研究补录（12月8日）：ANIMACT 把角色、道具、动作和互动的绑定分开。两个人物都画对、却由另一个人递出物品，仍是叙事错误。</p>
+<p>**取舍与验收：**无需付费：从同一片段截三帧，分别记录谁拿什么、谁递给谁；不能只凭相似度分数验收。 <a href="https://arxiv.org/abs/2612.13992">论文／原始发行说明或报道</a></p>
+<h2 id="3-windows-批量素材检查">3. Windows 批量素材检查</h2>
+<p>check、snapshot、render 在大素材目录响应更快，Windows 启动较少辅助进程；差别体现在开始工作前的等待，不是生成模型画质。</p>
+<p>**取舍与验收：**本地开源工具；项目大才有明显差异。保留同一份素材清单，记录首次预览到可用画面的时间。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.68">论文／原始发行说明或报道</a></p>
+<h2 id="4-分布式渲染升级顺序">4. 分布式渲染升级顺序</h2>
+<p>分片可能拒绝不同 FFmpeg 版本生成的计划，而不是自动重试。混合滚动升级可能让一条片子停在半途。</p>
+<p>**取舍与验收：**先让进行中的任务结束，固定计划器与分片版本。单机制作不必为此拆分部署。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.68">论文／原始发行说明或报道</a></p>
+<h2 id="5-iphone-剪切预览黑闪">5. iPhone 剪切预览黑闪</h2>
+<p>剪切、跳转、移除片段时，播放器修复黑闪或短暂错误帧。用手机审片时可避免把播放器瞬时错误错判成素材坏帧。</p>
+<p>**取舍与验收：**适合立即测试；同时看导出文件和预览，在同一剪接点逐帧对比。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.69">论文／原始发行说明或报道</a></p>
+<h2 id="6-无音轨片段可以继续导出">6. 无音轨片段可以继续导出</h2>
+<p>修复静音素材的渲染，并改进含 Opus 的 WebM 取帧。空镜、口播和现场静音动作镜头有不同音轨布局。</p>
+<p>**取舍与验收：**不代表任意编码都兼容；以一个真正没有音轨的空镜和一个正常对白镜头做小样，不引入配乐。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.69">论文／原始发行说明或报道</a></p>
+<h2 id="7-云端读取链接素材的临时失败">7. 云端读取链接素材的临时失败</h2>
+<p>临时失败时重新读取已链接素材，降低偶发网络问题使整部短片作废的概率。</p>
+<p>**取舍与验收：**重试不解决永久 404 或授权失效；交付时仍应建立本地可复现素材清单。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.69">论文／原始发行说明或报道</a></p>
+<h2 id="8-参考素材进入团队生产流程">8. 参考素材进入团队生产流程</h2>
+<p>24日的采访报道把即梦从个人尝试走向团队生产作为观察重点。这是流程证据，不是所有账号已经开通某一能力的证明。</p>
+<p>**取舍与验收：**制作人先给人物、道具、场景各分配稳定标识和来源，再比较团队复用效果；套餐和 API 对个人的开放范围未核实。 <a href="https://finance.people.com.cn/n1/2026/1224/c1004-40857248.html">论文／原始发行说明或报道</a></p>
+<h2 id="今天优先看三个">今天优先看三个</h2>
+<ul>
+<li>DaCapo：分钟级虚构角色替换：研究原型报告的 768p 实时结果不是任意显卡、任意片长保证。用自有虚构角色的转身镜头查看遮挡前后服饰是否一致，不用真人素材。</li>
+<li>iPhone 剪切预览黑闪：适合立即测试；同时看导出文件和预览，在同一剪接点逐帧对比。</li>
+<li>参考素材进入团队生产流程：制作人先给人物、道具、场景各分配稳定标识和来源，再比较团队复用效果；套餐和 API 对个人的开放范围未核实。</li>
+</ul>
+<p>**流程判断：**把三行检查变成每条镜头旁的连续性表，用于成片复审。 将纸面设计、播放器预览、最终编码文件分开验收；若只有一处发生偏差，只返工那一环。</p>
+<h2 id="今日小练习角色与道具连续性2025-分钟">今日小练习：角色与道具连续性（20–25 分钟）</h2>
+<p>**材料：**自绘两位虚构角色、两张道具示意图、任意可以步进的播放器。</p>
+<p>**操作：**1. 画三格：A 持杯、A 递杯、B 接杯。2. 每格记录人物身份、动作承担者和手中道具。3. 不看分镜重排三格，让另一人或自己隔几分钟判断道具流向。</p>
+<p>**验收：**三个时点的持有人均可判定；如有矛盾，只重做出错那格。</p>
+<p>**思考：**相同角色的脸没有变，如果杯子瞬间回到 A 手里，为什么仍是不合格？</p>
+<p>**用于真实项目：**把三行检查变成每条镜头旁的连续性表，用于成片复审。</p>
+<footer>AI Daily Hub · 独立离线版 · 文中原始来源需联网访问</footer></main></body></html>

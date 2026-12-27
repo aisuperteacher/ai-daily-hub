@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 336
+    "verified_full_reports": 352
   },
   "categories": [
     {
@@ -17,6 +17,27 @@
       "description": "逐日核对 OpenAI、Anthropic、Google、xAI、Z.ai、DeepSeek、腾讯、阿里、Kimi、字节、TypeSafe、Meta、百度的官方变化，附工程实践与版本迁移。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-27",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-12-27",
+          "label": "2026-12-27 · 补刊",
+          "path": "reports/official-ai/2026-12-27.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-12-26",
+          "label": "2026-12-26 · 补刊",
+          "path": "reports/official-ai/2026-12-26.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "全球 AI 大模型与 Agent 技术官方日报｜2026-12-25",
+          "label": "2026-12-25 · 补刊",
+          "path": "reports/official-ai/2026-12-25.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-24",
           "title": "全球 AI 大模型与 Agent 技术官方日报｜2026 年 12 月 24 日（补发）",
@@ -428,6 +449,27 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-27",
+          "title": "全球 AI、科技与机器人政策趋势日报｜2026-12-27",
+          "label": "2026-12-27 · 补刊",
+          "path": "reports/ai-policy/2026-12-27.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "全球 AI、科技与机器人政策趋势日报｜2026-12-26",
+          "label": "2026-12-26 · 补刊",
+          "path": "reports/ai-policy/2026-12-26.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "全球 AI、科技与机器人政策趋势日报｜2026-12-25",
+          "label": "2026-12-25 · 补刊",
+          "path": "reports/ai-policy/2026-12-25.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-24",
           "title": "全球 AI、科技与机器人政策、法规、会议及政经趋势日报｜2026-12-24",
           "label": "2026-12-24 · 芯片法案 / 稀土 / 数据赋能 / AI治理",
@@ -755,6 +797,27 @@
       "source_status": "partial_archive",
       "reports": [
         {
+          "date": "2026-12-27",
+          "title": "AI Coding 工具日报｜2026-12-27",
+          "label": "2026-12-27 · 补刊",
+          "path": "reports/ai-coding/2026-12-27.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "AI Coding 工具日报｜2026-12-26",
+          "label": "2026-12-26 · 补刊",
+          "path": "reports/ai-coding/2026-12-26.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "AI Coding 工具日报｜2026-12-25",
+          "label": "2026-12-25 · 补刊",
+          "path": "reports/ai-coding/2026-12-25.html",
+          "kind": "full"
+        },
+        {
           "date": "2026-12-24",
           "title": "AI Coding 工具日报｜2026 年 12 月 24 日（补发）",
           "label": "2026-12-24 · Codex 0.180.0 / Claude Code 2.1.357（补发）",
@@ -1035,6 +1098,27 @@
       "description": "结合 GitHub Trending、Star 增长与仓库更新，分析开源项目用途、成熟度、优劣、风险和场景。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-27",
+          "title": "GitHub 热榜日报｜2026-12-27",
+          "label": "2026-12-27 · 补刊",
+          "path": "reports/github-trending/2026-12-27.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "GitHub 热榜日报｜2026-12-26",
+          "label": "2026-12-26 · 补刊",
+          "path": "reports/github-trending/2026-12-26.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "GitHub 热榜日报｜2026-12-25",
+          "label": "2026-12-25 · 补刊",
+          "path": "reports/github-trending/2026-12-25.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-24",
           "title": "GitHub 热榜日报｜2026 年 12 月 24 日（补发）",
@@ -1362,6 +1446,27 @@
       "description": "视频生成/编辑、角色一致性、语音、口型驱动、人脸、3D、制作工作流与实战练习。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-27",
+          "title": "AI 短剧技术日报｜2026-12-27",
+          "label": "2026-12-27 · 补刊",
+          "path": "reports/ai-video/2026-12-27.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "AI 短剧技术日报｜2026-12-26",
+          "label": "2026-12-26 · 补刊",
+          "path": "reports/ai-video/2026-12-26.html",
+          "kind": "full"
+        },
+        {
+          "date": "2026-12-25",
+          "title": "AI 短剧技术日报｜2026-12-25",
+          "label": "2026-12-25 · 补刊",
+          "path": "reports/ai-video/2026-12-25.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-24",
           "title": "AI 短剧技术雷达｜2026 年 12 月 24 日（补发）",
@@ -1777,6 +1882,13 @@
       "description": "追踪抖音、小红书、视频号、B 站、YouTube、TikTok 等平台创作规则、政策和激励机会。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-27",
+          "title": "自媒体政策周报｜2026年12月21日至27日",
+          "label": "2026-12-27 · 12/21–27 周报（补刊）",
+          "path": "reports/creator-policy/2026-12-27.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-20",
           "title": "自媒体政策与创作者机会周报｜2026.12.14—12.20",

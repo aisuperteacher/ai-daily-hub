@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 短剧技术日报｜2026-12-26</title><style>html{color-scheme:light}body{margin:0;background:#f7f5ef;color:#172e34;font:17px/1.72 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:850px;margin:auto;background:#fffef9;padding:32px clamp(16px,5vw,52px) 3rem;border-top:8px solid #126761}header{color:#426462;font-size:.85rem;letter-spacing:.075em}h1,h2,h3{line-height:1.35;color:#133d41}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:.4em 0 .7em}h2{border-top:1px solid #c9d7d0;padding-top:1em;margin-top:1.6em;font-size:1.4rem}h3{font-size:1.12rem}a{color:#045f65;text-underline-offset:.14em;overflow-wrap:anywhere}pre{background:#eaf2ec;padding:1em;overflow:auto}code{overflow-wrap:anywhere}blockquote{border-left:3px solid #c9a45b;padding-left:1rem}table{border-collapse:collapse;width:100%;font-size:.93em}td,th{padding:.55rem;border:1px solid #cbd7d3;text-align:left;overflow-wrap:anywhere}th{background:#e2eee7}p,li{overflow-wrap:anywhere}nav a{display:block}footer{padding-top:2em;color:#57716e;font-size:.8em}@media(max-width:550px){body{font-size:16px}main{padding-left:14px;padding-right:14px}td,th{padding:.28rem}}@media print{body,main{background:white}main{padding:0}a{color:inherit}}</style></head><body><main><header>AI DAILY HUB · 2026 冬季补刊</header><h1 id="ai-短剧技术日报2026-12-26">AI 短剧技术日报｜2026-12-26</h1>
+<p>北京时间07:00窗口补刊。下面按「可用于什么镜头、变化在哪里、怎么判断值得采用」拆开写。同一版本下不同制作环节不是多款新模型；未标价的项目不推断云端免费，未做付费生成。</p>
+<h2 id="1-后台渲染不再阻塞前台编辑">1. 后台渲染不再阻塞前台编辑</h2>
+<p>CLI 可后台渲染，把编辑中间稿与生成成片分开；Chrome 定位素材更快，剪到修剪片段时较少停在黑帧。</p>
+<p>**取舍与验收：**先复制小项目，确认输出路径和日志；后台作业不等于关机仍会继续。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.70">论文／原始发行说明或报道</a></p>
+<h2 id="2-时间轴语法的错误分级">2. 时间轴语法的错误分级</h2>
+<p>多个定时元素本身不再等同于警告，闭合标记造成元素落在合成根外才应被认真处理。</p>
+<p>**取舍与验收：**适合 CI 对模板批量检查；不要为了日志安静而忽略真正的结构错误。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.70">论文／原始发行说明或报道</a></p>
+<h2 id="3-撤销保留最后一份素材">3. 撤销保留最后一份素材</h2>
+<p>撤销或重做使文件离开项目时，历史仍保留最后可恢复的一份。剪辑师误删后恢复不再取决于原目录恰好还有副本。</p>
+<p>**取舍与验收：**历史可能超出容量上限，不能替代独立备份；在副本做一次删片再撤销。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.71">论文／原始发行说明或报道</a></p>
+<h2 id="4-一次拖拽作为一次可撤销操作">4. 一次拖拽作为一次可撤销操作</h2>
+<p>宿主可把一次手势产生的多个保存合并到一条历史操作。更容易把镜头的时间点和关联资源一起恢复。</p>
+<p>**取舍与验收：**需要宿主结束该操作；现有集成不能假定自动合并成功。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.71">论文／原始发行说明或报道</a></p>
+<h2 id="5-在导出前报告不受支持的音量曲线">5. 在导出前报告不受支持的音量曲线</h2>
+<p>检查能提示无法导出的音量曲线和效果。优先在对白轨发现问题，不要渲染完十分钟才发觉音效设置失效。</p>
+<p>**取舍与验收：**只用自录对白即可比较导出前后响度；并非新增合成音乐能力。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.71">论文／原始发行说明或报道</a></p>
+<h2 id="6-hdr-标签容错不是正确调色">6. HDR 标签容错不是正确调色</h2>
+<p>标记 bt2020c 的素材不再必然让整条导出失败；工具可能按另一种色彩解释处理并给警告。</p>
+<p>**取舍与验收：**真正恒定亮度的素材可能明显偏红；保留原片和色卡，在审片设备比对，不能以退出码 0 验收颜色。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.72">论文／原始发行说明或报道</a></p>
+<h2 id="7-safari-播放不再回跳到源片头">7. Safari 播放不再回跳到源片头</h2>
+<p>对有入点的片段，修复播放中画面偶尔回到原始起点的情况。镜头在动作中途切入时最容易看出旧问题。</p>
+<p>**取舍与验收：**先比较实际走到的帧而非仅看时间码；本地回归无需新视频模型。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.72">论文／原始发行说明或报道</a></p>
+<h2 id="8-停在最后一个截取镜头的尾帧">8. 停在最后一个截取镜头的尾帧</h2>
+<p>片尾取自长素材的中段时，应停在选段末帧而不是原素材结尾。能减少片尾突然出现无关道具造成的穿帮。</p>
+<p>**取舍与验收：**选段实际末帧与导出末帧都截图验证；不要把播放器循环归在生成模型名下。 <a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.72">论文／原始发行说明或报道</a></p>
+<h2 id="今天优先看三个">今天优先看三个</h2>
+<ul>
+<li>后台渲染不再阻塞前台编辑：先复制小项目，确认输出路径和日志；后台作业不等于关机仍会继续。</li>
+<li>在导出前报告不受支持的音量曲线：只用自录对白即可比较导出前后响度；并非新增合成音乐能力。</li>
+<li>停在最后一个截取镜头的尾帧：选段实际末帧与导出末帧都截图验证；不要把播放器循环归在生成模型名下。</li>
+</ul>
+<p>**流程判断：**同时保存原片、剪接清单和小样，日后换播放器仍能复查。 将纸面设计、播放器预览、最终编码文件分开验收；若只有一处发生偏差，只返工那一环。</p>
+<h2 id="今日小练习找出一次剪接和一次色彩错判2025-分钟">今日小练习：找出一次剪接和一次色彩错判（20–25 分钟）</h2>
+<p>**材料：**两段自有静音视频、一个发色均匀的道具、剪辑器和播放器。</p>
+<p>**操作：**1. 在第二段中间取一段并剪进第一段。2. 记录预期的首尾帧。3. 看时间线预览，再看导出片，若有 HDR 原片另核颜色。</p>
+<p>**验收：**首尾动作和方向一致，片尾不跳；把颜色和画面错误分别归因。</p>
+<p>**思考：**为什么导出成功不等于颜色正确？</p>
+<p>**用于真实项目：**同时保存原片、剪接清单和小样，日后换播放器仍能复查。</p>
+<footer>AI Daily Hub · 独立离线版 · 文中原始来源需联网访问</footer></main></body></html>

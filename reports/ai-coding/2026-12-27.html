@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Coding 工具日报｜2026-12-27</title><style>html{color-scheme:light}body{margin:0;background:#f7f5ef;color:#172e34;font:17px/1.72 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:850px;margin:auto;background:#fffef9;padding:32px clamp(16px,5vw,52px) 3rem;border-top:8px solid #126761}header{color:#426462;font-size:.85rem;letter-spacing:.075em}h1,h2,h3{line-height:1.35;color:#133d41}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:.4em 0 .7em}h2{border-top:1px solid #c9d7d0;padding-top:1em;margin-top:1.6em;font-size:1.4rem}h3{font-size:1.12rem}a{color:#045f65;text-underline-offset:.14em;overflow-wrap:anywhere}pre{background:#eaf2ec;padding:1em;overflow:auto}code{overflow-wrap:anywhere}blockquote{border-left:3px solid #c9a45b;padding-left:1rem}table{border-collapse:collapse;width:100%;font-size:.93em}td,th{padding:.55rem;border:1px solid #cbd7d3;text-align:left;overflow-wrap:anywhere}th{background:#e2eee7}p,li{overflow-wrap:anywhere}nav a{display:block}footer{padding-top:2em;color:#57716e;font-size:.8em}@media(max-width:550px){body{font-size:16px}main{padding-left:14px;padding-right:14px}td,th{padding:.28rem}}@media print{body,main{background:white}main{padding:0}a{color:inherit}}</style></head><body><main><header>AI DAILY HUB · 2026 冬季补刊</header><h1 id="ai-coding-工具日报2026-12-27">AI Coding 工具日报｜2026-12-27</h1>
+<p>补刊｜还原至北京时间 07:00。<strong>Qwen Code 0.32.0 是正式且有行为破坏的改动；OpenCode 的 Rust 客户端仍是预览；Codex alpha.23 不等于新正式版。</strong></p>
+<h2 id="qwen-code-0320serve-改为从安装位置运行-skills">Qwen Code 0.32.0：Serve 改为从安装位置运行 Skills</h2>
+<p><a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0">v0.32.0</a> 于 26 日 15:10 发布。之前 Serve 会逐轮复制 Skill；现在从安装路径运行。官方将它列为 breaking change：相对导入、技能发现、权限和 Hooks 要跟真实安装位置配套。假设「每轮有一个临时副本」的插件或脚本可能失效。不会改用 Serve 的纯聊天用户不必为此重装。</p>
+<p>**检查方式：**给一个能读取同目录固定说明文件、只返回字符串的无副作用 Skill 跑两轮；核对两次都找到同一依赖、授权提示符合预期。记录配置，不把技能包的安装目录当一次性写入目录。SSH_LOCAL 存储的新 session Worktree 支持另测，不与此次技能路径变更混算。</p>
+<h2 id="opencode-native-preview10插件目录与管道输出">OpenCode native preview.10：插件目录与管道输出</h2>
+<p><a href="https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10">cli-rs-v0.1.0-preview.10</a> 于 26 日 20:11 发布。Rust 客户端仍使用 OpenCode 的服务端，不是主稳定版 2.6.7 的升级。全局配置可展开以主目录起头的插件路径；命令输出在管道和重定向场景保留原始字节，不因为人眼习惯尾随换行而改变数据。Windows CI 测试不是每个平台都做过人工交互测试。</p>
+<p>**个人/团队取舍：**用到 Windows 本地插件或 JSON 管道的测试者可试。保留现有主 CLI，在相同输入上对比插件路径解析及 JSON 可读性。只要稳定 TUI 的用户可跳过。</p>
+<h2 id="codex-和-pi区分构建标签与用户可感知变化">Codex 和 Pi：区分构建标签与用户可感知变化</h2>
+<p><a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23">rust-v0.181.0-alpha.23</a> 于 26 日 19:25 发布。没有足够内容可归纳为新的稳定功能。Pi 的正式版 <a href="https://github.com/earendil-works/pi/releases/tag/v1.12.0">v1.12.0</a> 昨日已覆盖，今天不重复算更新。Qwen 的 nightly 和 TypeScript SDK 标签也不能替代对应 CLI 的版本证明。</p>
+<h2 id="逐工具核查边界">逐工具核查边界</h2>
+<table>
+<thead>
+<tr class="header">
+<th>工具/产品线</th>
+<th>结论和该看的入口</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/anthropics/claude-code/releases">Claude Code</a>｜<a href="https://github.com/google-antigravity/antigravity-cli/releases">Antigravity CLI</a></td>
+<td>所取官方发行记录中，截止本期未发现晚于 12/24 的 2.1.358、1.6.4 的新稳定标签。前期已详报，不重复计数。</td>
+</tr>
+<tr class="even">
+<td><a href="https://antigravity.google/docs/changelog/">Antigravity App / IDE / 扩展 / SDK</a></td>
+<td>CLI、桌面、编辑器及 SDK 分轨；没有核实到本窗口内这些分轨新的独立稳定发布，不用 Gemini 代替。</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/google-gemini/gemini-cli/releases">Gemini CLI</a>｜<a href="https://cursor.com/changelog">Cursor</a>｜<a href="https://docs.x.ai/developers/release-notes">Grok</a></td>
+<td>未取得可可靠归入本日、且影响 Windows 安装/配置/API 兼容的新正式条目；不等于没有灰度、服务端更新或开发提交。</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/earendil-works/pi/releases">Pi</a>｜<a href="https://github.com/openai/codex/releases">Codex</a>｜<a href="https://github.com/anomalyco/opencode/releases">OpenCode</a></td>
+<td>稳定、alpha、preview 分开判断，按下列变动决定是否跟进。</td>
+</tr>
+</tbody>
+</table>
+<p>没有在本地安装或运行各发行版；行动为验证建议，而不是已通过测试。</p>
+<p>**今天的选择：**升级顺序是先验证 Qwen Serve 的相对路径，再酌情试 Rust 预览；没有对应场景则保留稳定版。</p>
+<footer>AI Daily Hub · 独立离线版 · 文中原始来源需联网访问</footer></main></body></html>

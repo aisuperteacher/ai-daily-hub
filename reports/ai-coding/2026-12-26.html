@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Coding 工具日报｜2026-12-26</title><style>html{color-scheme:light}body{margin:0;background:#f7f5ef;color:#172e34;font:17px/1.72 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:850px;margin:auto;background:#fffef9;padding:32px clamp(16px,5vw,52px) 3rem;border-top:8px solid #126761}header{color:#426462;font-size:.85rem;letter-spacing:.075em}h1,h2,h3{line-height:1.35;color:#133d41}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:.4em 0 .7em}h2{border-top:1px solid #c9d7d0;padding-top:1em;margin-top:1.6em;font-size:1.4rem}h3{font-size:1.12rem}a{color:#045f65;text-underline-offset:.14em;overflow-wrap:anywhere}pre{background:#eaf2ec;padding:1em;overflow:auto}code{overflow-wrap:anywhere}blockquote{border-left:3px solid #c9a45b;padding-left:1rem}table{border-collapse:collapse;width:100%;font-size:.93em}td,th{padding:.55rem;border:1px solid #cbd7d3;text-align:left;overflow-wrap:anywhere}th{background:#e2eee7}p,li{overflow-wrap:anywhere}nav a{display:block}footer{padding-top:2em;color:#57716e;font-size:.8em}@media(max-width:550px){body{font-size:16px}main{padding-left:14px;padding-right:14px}td,th{padding:.28rem}}@media print{body,main{background:white}main{padding:0}a{color:inherit}}</style></head><body><main><header>AI DAILY HUB · 2026 冬季补刊</header><h1 id="ai-coding-工具日报2026-12-26">AI Coding 工具日报｜2026-12-26</h1>
+<p>补刊｜还原至北京时间 07:00。<strong>今天值得升级验证的是 Pi 1.12.0；Codex 的 alpha 和 Qwen 的 AOT 预览不需要替换生产工具链。</strong></p>
+<h2 id="pi-1120先看工具错误信息和依赖而不是重做配置">Pi 1.12.0：先看工具错误信息和依赖，而不是重做配置</h2>
+<p><a href="https://github.com/earendil-works/pi/releases/tag/v1.12.0">v1.12.0</a> 于北京时间 26 日 02:51 发布，属于正式版本。发行记录包括：Google AI Ultra 登录失效时改成通用重新登录提示；bash 工具对已结束进程的耗时不再从后续初始化完成才起算；升级 semver 依赖。脚本实际退出和报告的耗时过去可能错位，做 CI 超时诊断的团队直接受益。没有证据说明本版提升了模型本身。</p>
+<p>**行动：**先在测试工作区保留旧版锁文件与可回退包；对同一个短命令比较退出码、stderr 和计时。仅依赖旧版提示文字的健康检查应改为识别明确的状态。离线分发单独检查锁文件和依赖，不能只替换可执行文件。影响：脚本诊断中等，普通交互低。</p>
+<h2 id="codex有预发布无需把-alpha-当-stable">Codex：有预发布，无需把 alpha 当 stable</h2>
+<p><a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22">rust-v0.181.0-alpha.22</a> 于 25 日 12:29 是 <strong>alpha</strong>；同日还有 alpha.20/.21。标签本身没有列出可据以宣称的新能力。不从某一次构建号推导模型、额度或正式升级。CI 启动时记录版本；对比预发布另建目录，不改日常轨道。</p>
+<h2 id="qwen-codeaot-预览和-cli-正式包不是同一条线">Qwen Code：AOT 预览和 CLI 正式包不是同一条线</h2>
+<p><a href="https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.31.1">bun-aot-preview-v0.31.1</a> 于 26 日 00:06 发布。它值得做分发体积、启动速度和插件解析的对照，不属于把同一版本的主 CLI 强制迁移到单文件的公告。无 AOT 试验需求的团队可忽略。</p>
+<h2 id="逐工具核查边界">逐工具核查边界</h2>
+<table>
+<thead>
+<tr class="header">
+<th>工具/产品线</th>
+<th>结论和该看的入口</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/anthropics/claude-code/releases">Claude Code</a>｜<a href="https://github.com/google-antigravity/antigravity-cli/releases">Antigravity CLI</a></td>
+<td>所取官方发行记录中，截止本期未发现晚于 12/24 的 2.1.358、1.6.4 的新稳定标签。前期已详报，不重复计数。</td>
+</tr>
+<tr class="even">
+<td><a href="https://antigravity.google/docs/changelog/">Antigravity App / IDE / 扩展 / SDK</a></td>
+<td>CLI、桌面、编辑器及 SDK 分轨；没有核实到本窗口内这些分轨新的独立稳定发布，不用 Gemini 代替。</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/google-gemini/gemini-cli/releases">Gemini CLI</a>｜<a href="https://cursor.com/changelog">Cursor</a>｜<a href="https://docs.x.ai/developers/release-notes">Grok</a></td>
+<td>未取得可可靠归入本日、且影响 Windows 安装/配置/API 兼容的新正式条目；不等于没有灰度、服务端更新或开发提交。</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/earendil-works/pi/releases">Pi</a>｜<a href="https://github.com/openai/codex/releases">Codex</a>｜<a href="https://github.com/anomalyco/opencode/releases">OpenCode</a></td>
+<td>稳定、alpha、preview 分开判断，按下列变动决定是否跟进。</td>
+</tr>
+</tbody>
+</table>
+<p>没有在本地安装或运行各发行版；行动为验证建议，而不是已通过测试。</p>
+<p>**今天的选择：**有 Pi 工具超时误判时，先复核 1.12.0；没有发行说明的 alpha 只记录，不推动升级。</p>
+<footer>AI Daily Hub · 独立离线版 · 文中原始来源需联网访问</footer></main></body></html>

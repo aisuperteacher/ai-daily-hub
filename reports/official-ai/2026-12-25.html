@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球 AI 大模型与 Agent 技术官方日报｜2026-12-25</title><style>html{color-scheme:light}body{margin:0;background:#f7f5ef;color:#172e34;font:17px/1.72 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:850px;margin:auto;background:#fffef9;padding:32px clamp(16px,5vw,52px) 3rem;border-top:8px solid #126761}header{color:#426462;font-size:.85rem;letter-spacing:.075em}h1,h2,h3{line-height:1.35;color:#133d41}h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:.4em 0 .7em}h2{border-top:1px solid #c9d7d0;padding-top:1em;margin-top:1.6em;font-size:1.4rem}h3{font-size:1.12rem}a{color:#045f65;text-underline-offset:.14em;overflow-wrap:anywhere}pre{background:#eaf2ec;padding:1em;overflow:auto}code{overflow-wrap:anywhere}blockquote{border-left:3px solid #c9a45b;padding-left:1rem}table{border-collapse:collapse;width:100%;font-size:.93em}td,th{padding:.55rem;border:1px solid #cbd7d3;text-align:left;overflow-wrap:anywhere}th{background:#e2eee7}p,li{overflow-wrap:anywhere}nav a{display:block}footer{padding-top:2em;color:#57716e;font-size:.8em}@media(max-width:550px){body{font-size:16px}main{padding-left:14px;padding-right:14px}td,th{padding:.28rem}}@media print{body,main{background:white}main{padding:0}a{color:inherit}}</style></head><body><main><header>AI DAILY HUB · 2026 冬季补刊</header><h1 id="全球-ai-大模型与-agent-技术官方日报2026-12-25">全球 AI 大模型与 Agent 技术官方日报｜2026-12-25</h1>
+<p>补刊｜还原至北京时间 08:00；页面若只标当地日期、没有时分，保守归入下一期。<strong>今日必看：腾讯 Hy4.1-flash：看激活算力，也要看驻留内存。</strong></p>
+<h2 id="1-腾讯-hy41-flash看激活算力也要看驻留内存">1. 腾讯 Hy4.1-flash：看激活算力，也要看驻留内存</h2>
+<p>**变更、时间和证据：**24 日官方权重仓库有提交；模型卡标注原生图文输入、文本输出，最多 1M 上下文，约 220B 总参数、每 token 约 12B 激活。它不是图像生成器。 <a href="https://huggingface.co/tencent/Hy4.1-flash">厂商原文</a></p>
+<p>**机制与价值：**稀疏激活减少每个 token 涉及的专家，不能据此把显存需求按一个 12B 稠密模型估计。端到端延迟、长上下文 KV 缓存和吞吐均需实测，厂商并未承诺个人电脑性能。</p>
+<p>**适用场景和工程取舍：**适用于长文档与图像联合抽取、截图问答；服务端记录最大输入与缓存策略，客户端按模态校验。独立 Java/Python 网关只依赖输入输出契约；审查腾讯许可再决定部署，未核实统一 API 单价。</p>
+<p>**行动与优先级：**必看：先做图文提取的 A/B 小样，不直接迁移生产。</p>
+<h2 id="2-智谱-glm-54权重许可与-api-是三件事">2. 智谱 GLM-5.4：权重、许可与 API 是三件事</h2>
+<p>**变更、时间和证据：**近七日补录：12/23 官方模型仓库有初始化以及后续 LICENSE 更新记录。该时间是仓库证据，不等同于模型首次商业发布。 <a href="https://huggingface.co/zai-org/GLM-5.4">厂商原文</a></p>
+<p>**机制与价值：**审核权重与许可证可判断自托管是否可行，但不能依据模型卡推定现有 API 别名自动升级、区域开放或免费。</p>
+<p>**适用场景和工程取舍：**适合需要固定版本的部署评估。网关应存下权重 revision、服务端实际模型 ID、数据保留要求；商业条款、context/Thinking 参数分别查实际部署文档。</p>
+<p>**行动与优先级：**建议看：只对准备自托管或升级的业务安排评估。</p>
+<h2 id="13-家官方巡检">13 家官方巡检</h2>
+<table>
+<thead>
+<tr class="header">
+<th>厂商及入口</th>
+<th>当期核验结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://developers.openai.com/api/docs/changelog">OpenAI</a></td>
+<td>所查公开来源未取得应归入当日的新公告；不含账户灰度或所有子产品。</td>
+</tr>
+<tr class="even">
+<td><a href="https://platform.claude.com/docs/en/release-notes/overview">Anthropic</a></td>
+<td>所查公开来源未取得应归入当日的新公告；不含账户灰度或所有子产品。</td>
+</tr>
+<tr class="odd">
+<td><a href="https://ai.google.dev/gemini-api/docs/changelog">Google</a></td>
+<td>覆盖有限，未能确认本窗口新条目；不推断全产品线无更新。</td>
+</tr>
+<tr class="even">
+<td><a href="https://docs.x.ai/developers/release-notes">xAI</a></td>
+<td>所查公开来源未取得应归入当日的新公告；不含账户灰度或所有子产品。</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/zai-org/GLM-5.4">智谱/Z.ai</a></td>
+<td>历史补录：仓库/许可，非当日首发</td>
+</tr>
+<tr class="even">
+<td><a href="https://api-docs.deepseek.com/updates/">DeepSeek</a></td>
+<td>所查公开来源未取得应归入当日的新公告；不含账户灰度或所有子产品。</td>
+</tr>
+<tr class="odd">
+<td><a href="https://huggingface.co/tencent/Hy4.1-flash">腾讯</a></td>
+<td>重要：模型卡与 24 日权重库更新</td>
+</tr>
+<tr class="even">
+<td><a href="https://docs.modelstudio.console.alibabacloud.com/zh/model-studio/newly-released-models">阿里巴巴</a></td>
+<td>所查公开来源未取得应归入当日的新公告；不含账户灰度或所有子产品。</td>
+</tr>
+<tr class="odd">
+<td><a href="https://platform.moonshot.ai/docs/changelog">Moonshot/Kimi</a></td>
+<td>覆盖有限，未能确认本窗口新条目；不推断全产品线无更新。</td>
+</tr>
+<tr class="even">
+<td><a href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-model-release">字节跳动</a></td>
+<td>所查公开来源未取得应归入当日的新公告；不含账户灰度或所有子产品。</td>
+</tr>
+<tr class="odd">
+<td><a href="https://typesafe.ai/">TypeSafe.ai</a></td>
+<td>覆盖有限，未能确认本窗口新条目；不推断全产品线无更新。</td>
+</tr>
+<tr class="even">
+<td><a href="https://dev.meta.ai/">Meta</a></td>
+<td>所查公开来源未取得应归入当日的新公告；不含账户灰度或所有子产品。</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/PaddlePaddle/PaddleOCR/releases">百度</a></td>
+<td>覆盖有限，未能确认本窗口新条目；不推断全产品线无更新。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="版本基线迁移与实践">版本基线、迁移与实践</h2>
+<table>
+<thead>
+<tr class="header">
+<th>对比项</th>
+<th>应做</th>
+<th>不要做</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>标识</td>
+<td>保存上述精确模型或版本 ID；区别官方仓库修订和托管部署</td>
+<td>不要把网页的更新时间当成新模型首发</td>
+</tr>
+<tr class="even">
+<td>协议与输入</td>
+<td>分别用纯文本、图文输入或 Skill 相对资源做契约验证</td>
+<td>不要把两个协议名称相近当完全兼容</td>
+</tr>
+<tr class="odd">
+<td>许可、计费与可用性</td>
+<td>分开核对权重许可、部署地、托管费率和账号权限</td>
+<td>不从开源标签、模型大小或宣传语推断商用无条件或零费用</td>
+</tr>
+</tbody>
+</table>
+<p>**工程清单（20分钟起步）：**固定两份脱敏输入，写出可机械核对的输出字段；记录模型、时间与错误，预先设小额限额或只做离线夹具。对不支持的参数明确报错，不静默降级到另一个模型。若没有独立复测，则只把厂商指标写为声明，不填未经核实的 P95、费用或吞吐。</p>
+<p>**综合判断：**必看：先做图文提取的 A/B 小样，不直接迁移生产。</p>
+<footer>AI Daily Hub · 独立离线版 · 文中原始来源需联网访问</footer></main></body></html>
