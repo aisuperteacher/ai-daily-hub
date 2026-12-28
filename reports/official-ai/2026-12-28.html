@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球 AI 大模型与 Agent 技术官方日报｜2026-12-28</title><style>html{scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0;color:#162638;background:#edf1f6;font:17px/1.78 system-ui,-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}main{max-width:960px;margin:auto;background:#fff;padding:clamp(18px,5vw,55px)}header{border-top:8px solid #0a6d78;padding:28px 0}h1{font-size:clamp(28px,4vw,44px);line-height:1.24;margin:12px 0;color:#0b2f49}h2{font-size:1.32em;margin-top:40px;padding:12px 0 8px;border-bottom:2px solid #c6dee2;color:#125363}h3{font-size:1.1em;color:#21466a}p,li{margin:.75em 0}a{color:#086e95;text-decoration:underline}nav{display:flex;gap:.55rem;flex-wrap:wrap;background:#edf7f7;padding:1rem;border-radius:12px}nav a{font-size:.87em;padding:6px 10px;background:white;border:1px solid #c5e0e5;border-radius:7px}code{background:#edf2f4;color:#234c67;padding:2px 6px;border-radius:5px;font-size:.94em}small{display:block;color:#526b78}footer{margin-top:36px;border-top:1px solid #d9e3e9;padding:20px 0}strong{color:#173a51}@media(max-width:540px){body{font-size:16px}ul{padding-left:20px}}</style></head><body><main><header><a href="https://dailyhub.ainiya.de/">AI Daily Hub｜日报首页</a><h1>全球 AI 大模型与 Agent 技术官方日报｜2026-12-28</h1><small>2026-12-28（补刊）｜北京时间 09:27 核验截止。以12月27日至28日最新可核公开资料为主；如引用更早日期均标注。不冒充原 07:00/08:00/09:00 自动报告。</small></header><nav aria-label="报告目录"><a href="#s1">今日必看</a><a href="#s2">一、阿里 Qwen：Managed Agent 的等待状态开始走向可观测（P0）</a><a href="#s3">二、火山方舟：12 月 27 日更新 Agent Plan 公告，模型发布日期仍是 12 月 23 日（P1）</a><a href="#s4">三、十三家官方巡检表</a><a href="#s5">四、工程实践与迁移清单</a></nav><article><h2 id="s1">今日必看</h2>
+<p>本期最值得关注的是 Qwen Code 的新夜间构建为托管 Agent 暴露待审批项，以及火山方舟例行更新模型上线公告。没有核实到 13 家厂商新发布的旗舰基座模型，不把昨日的已知版本重新包装成发布新闻。</p>
+<h2 id="s2">一、阿里 Qwen：Managed Agent 的等待状态开始走向可观测（P0）</h2>
+<ul>
+<li><strong>发布信息</strong>：Qwen Code <code>v0.32.0-nightly.20261227.86ebe1c4</code>，GitHub 标注 12 月 27 日 22:03 发布，属于预发行。北京时间对应次日凌晨。 <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4">官方 Release</a></li>
+<li><strong>核心机制</strong>：该夜间构建公开变更包括在 Managed Agent 会话列表中暴露待审批、待提问事项；对 Managed-only 环境明确登记本地工作空间、修复会话接续，并增加会话存储异常、首次运行恢复有关的测试。Agent 不应以进程还活着作为唯一工作进度信号。</li>
+<li><strong>价值与证据</strong>：这是工程治理能力，不是新模型性能提升；本次未测吞吐量、成功率或多租户隔离，不能把测试条目当作生产能力认证。</li>
+<li><strong>业务场景</strong>：银行或企业自动化工作流中，任务可能停在人工审批、权限缺失或资源未分配；管理页面需要分清已完成、等待人工和真正失败，而不是只显示成功/失败两种状态。</li>
+<li><strong>迁移边界</strong>：预发行不能直接替换生产版本。将执行结果、待审批状态、业务交付回执设计成独立字段；重试前读取当前进度与已提交产物，避免重复执行外部操作。审查租户身份和工作区权限。</li>
+<li><strong>实践</strong>：构造三条模拟会话：全文已交付但归档待审批、正文未完成、已提交但部署尚未完成。写一个状态聚合器，分别提示“等待审批”“生成失败”“发布中”。检查未获得授权时不会调用写操作。</li>
+<li><strong>行动判断</strong>：研究状态契约；仅在隔离环境评估 nightly。实际 CLI 配置/升级影响由 AI Coding 日报独立分析。</li>
+</ul>
+<h2 id="s3">二、火山方舟：12 月 27 日更新 Agent Plan 公告，模型发布日期仍是 12 月 23 日（P1）</h2>
+<ul>
+<li><strong>来源</strong>：<a href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-model-release">Agent Plan 个人版模型上线公告</a> 页面更新时间 12 月 27 日；表中 12 月 23 日上线 <code>doubao-seed-2.2-turbo</code>、<code>coze-2.2-turbo</code>、<code>kimi-k3.2-flash</code>。因此将其记为目录核验，不算 27 日又发布三款模型。 </li>
+<li><strong>能力与机制</strong>：第一款强调复杂办公任务与多模态理解，第二款面向 Agent/Coding，第三款侧重短响应、高频工作流。产品文档描述为厂商定位，不是同样条件下的独立评测。</li>
+<li><strong>价值</strong>：把交互延迟、工具可靠性、重试与兜底纳入模型选型；便宜或响应快的模型并不自动意味着每个完成任务成本低。</li>
+<li><strong>场景</strong>：会议摘要和结构化事件提取可单独选择响应速度优先的模型；复杂财务表和跨系统任务应以最终业务正确性为准。</li>
+<li><strong>迁移</strong>：控制台订阅方案、实际账户可用型号、并发和计费另行核对；模型路由密钥不得写进提示词或测试日志。 </li>
+<li><strong>十五分钟实践</strong>：设计同一组十条匿名合成客服请求，把成功标准定为字段完整、工具参数有效、无重复副作用，离线定义成本指标；在正式付费验证前先用模拟响应测试路由。 </li>
+<li><strong>建议</strong>：本次不新增付费调用；保留原路由与回退开关。</li>
+</ul>
+<h2 id="s4">三、十三家官方巡检表</h2>
+<ul>
+<li>OpenAI｜<a href="https://developers.openai.com/api/docs/changelog">API 更新日志</a> 可查公开记录；当前抓到的最新为 12 月 18 日 Live 1.2，未发现本窗口新 API 公告；<a href="https://github.com/openai/codex/releases">Codex release</a> 有 alpha 构建信号，未确认正式发布，不重复写 CLI 细节。其他 SDK/账号级部署待核。</li>
+<li>Anthropic｜<a href="https://platform.claude.com/docs/en/release-notes/overview">Platform release notes</a> 可查 12 月 22 日的成本统计说明及此前 5.6 系列，无新的已证实公告；Agent SDK/Java 独立版本需另核验，不据模型列表推断升级。</li>
+<li>Google｜<a href="https://ai.google.dev/gemini-api/docs/changelog">Gemini API release notes</a> 可查 12 月 18 日 Helium GA；本窗口未证实新的模型/API 更新。Antigravity 单列工具日报；Vertex AI 区域配额和模型权限未完整核实。</li>
+<li>xAI｜<a href="https://docs.x.ai/developers/release-notes">官方 API 日志</a> 12 月 14 日记录使用量骤升可能返回 429/slow_down；本窗口无证实新增，Build 单独跟踪。</li>
+<li>智谱｜<a href="https://github.com/zai-org/glm-5">GLM 官方仓库</a> 仍列 GLM-5.4；暂无证实当日新权重、API 定价和 SDK，账号优惠不作为新模型新闻。</li>
+<li>DeepSeek｜<a href="https://api-docs.deepseek.com/updates/">API Changelog</a> 检索到 V4.1 Flash 1214 的既有更新；未发现窗口内新发布记录；多模态与计费地域进一步待核。</li>
+<li>腾讯｜<a href="https://huggingface.co/tencent/Hy4.1-flash">Hy4.1-flash 官方模型卡</a> 以及模型相关检索未确认 27–28 日新模型；TokenHub 账号级上下架、价格及地域需单独核验。</li>
+<li>阿里｜<a href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models">Model Studio 模型公告</a> 及 Qwen Code 夜间构建如上；Qwen4 既有模型不能重复列为今日发布。</li>
+<li>Kimi｜<a href="https://platform.kimi.ai/docs/get-your-api-key">官方 API 快速入门</a> 列 K3.2 Flash、K3.1 Pro 及多协议调用目录；旧 changelog 地址跳转，因此无法独立确认 Kimi 原始更新日期，状态为部分核验。</li>
+<li>字节｜<a href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-model-release">Agent Plan 公告</a> 27 日更新时间已核，模型发布日期为 23 日。Seedance 媒体交付细节由短剧日报分析。</li>
+<li>TypeSafe AI｜<a href="https://typesafe.ai/blog/jev-1-16">Jev 博客</a> 12 月 16 日， <a href="https://api.typesafe.ai/redoc">API参考</a>；当前价格页存在截至 31 日 UTC 的 Jev 1.16 限时信息，本窗口未证实新版本。不要把 Choice/Score 置信度当模型正确率，需自己的校准集。</li>
+<li>Meta｜<a href="https://ai.meta.com/blog/">AI 博客</a> 可读但公开列表覆盖不足；<a href="https://dev.meta.ai/">开发者门户</a> 模型区域、Llama 权重、SAM 与许可尚未完全验证，不能断言当天无事。</li>
+<li>百度｜<a href="https://github.com/PaddlePaddle/PaddleOCR/releases">PaddleOCR Releases</a> 与千帆公开入口 <a href="https://cloud.baidu.com/doc/qianfan/">文档</a> 检索未确认新发行；千帆 API/Java 客户端、模型付费与权限待核，PaddleOCR-VL 1.8 已是既有版本。</li>
+</ul>
+<h2 id="s5">四、工程实践与迁移清单</h2>
+<p>模型发布、功能开放、API 可用、SDK 升级和账号有权使用是不同事件。建立 model_id/version/channel、region/endpoint、tool_schema、rollback、budget 与 result_receipt 字段；每次更新至少确认两组模拟错误和正常结果。今天重点术语：Pending Approval、Managed Agent、Routing、Idempotency、Result Receipt。无独立付费实测，不虚构性能数据。</p>
+</article><footer><small>2026-12-28 补刊 · 依据公开来源重新整理，不代表原任务按时成功。HTML 与完整文字正文同源。</small></footer></main></body></html>

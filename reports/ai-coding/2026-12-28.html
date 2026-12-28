@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Coding 工具日报｜2026-12-28</title><style>html{scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0;color:#162638;background:#edf1f6;font:17px/1.78 system-ui,-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}main{max-width:960px;margin:auto;background:#fff;padding:clamp(18px,5vw,55px)}header{border-top:8px solid #0a6d78;padding:28px 0}h1{font-size:clamp(28px,4vw,44px);line-height:1.24;margin:12px 0;color:#0b2f49}h2{font-size:1.32em;margin-top:40px;padding:12px 0 8px;border-bottom:2px solid #c6dee2;color:#125363}h3{font-size:1.1em;color:#21466a}p,li{margin:.75em 0}a{color:#086e95;text-decoration:underline}nav{display:flex;gap:.55rem;flex-wrap:wrap;background:#edf7f7;padding:1rem;border-radius:12px}nav a{font-size:.87em;padding:6px 10px;background:white;border:1px solid #c5e0e5;border-radius:7px}code{background:#edf2f4;color:#234c67;padding:2px 6px;border-radius:5px;font-size:.94em}small{display:block;color:#526b78}footer{margin-top:36px;border-top:1px solid #d9e3e9;padding:20px 0}strong{color:#173a51}@media(max-width:540px){body{font-size:16px}ul{padding-left:20px}}</style></head><body><main><header><a href="https://dailyhub.ainiya.de/">AI Daily Hub｜日报首页</a><h1>AI Coding 工具日报｜2026-12-28</h1><small>2026-12-28（补刊）｜北京时间 09:27 核验截止。以12月27日至28日最新可核公开资料为主；如引用更早日期均标注。不冒充原 07:00/08:00/09:00 自动报告。</small></header><nav aria-label="报告目录"><a href="#s1">今日摘要</a><a href="#s2">P0｜Qwen Code 夜间构建：权限、模型路由、Windows 文本和工作树</a><a href="#s3">P1｜OpenAI Codex：0.181.0-alpha.32 仅预发布</a><a href="#s4">P2｜其他工具逐一核查</a><a href="#s5">今日验证清单（不需要真实业务文件或付费调用）</a></nav><article><h2 id="s1">今日摘要</h2>
+<p>今天最有使用价值的信号是一份 Qwen Code 夜间构建，涉及托管会话待审批可见性、Windows 行尾及模型配置迁移；Codex 新的 Alpha 是预发布观察项。Antigravity CLI 暂未确认超过 1.6.4 的正式版。没有必要仅为版本号换动生产环境。</p>
+<h2 id="s2">P0｜Qwen Code 夜间构建：权限、模型路由、Windows 文本和工作树</h2>
+<p>官方版本为 <code>v0.32.0-nightly.20261227.86ebe1c4</code>；GitHub 标记 12/27 22:03，按 UTC 转北京时间 12/28 06:03。是 pre-release，不是新版正式稳定安装建议。<a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4">官方发布清单</a></p>
+<h3>1. Managed 会话挂起和待审批：High，需关注</h3>
+<p>更新条目包括会话列表与侧栏显示待批准和待提问；Hooks/MCP 会话也可提问，及恢复没有被认领的首次运行。原来的进度监控若只观察进程退出码，就难以区分等待人和真正运行结束。适用于后台 Agent 自动归档、企业定时需求及长期执行任务。建议将业务状态与 UI 状态分开采集，禁止自动点击批准。Breaking-risk：中；公开条目不等于所有历史会话均可恢复。</p>
+<h3>2. Windows CRLF 与 /forget：Medium，回归测试</h3>
+<p>Memory 变更保留 CRLF 行尾，并避开格式异常的 frontmatter。Windows 管理共享规则时，避免工具只改一行却重写全文件。对副本执行合成 Markdown 的新旧版本差异，验证行尾、编码、frontmatter 是否原样保留，勿在业务规则目录直接测试。Breaking-risk：低到中；未执行实际安装或文本改写。</p>
+<h3>3. 配置迁移与单文件 AOT 路径：High，继续观察</h3>
+<p>构建提到把 Provider 与 Model Routing 写回 0.28 的键结构、单文件 AOT CLI，以及在服务端更新模型 ID 时迁移引用。这些并非稳定迁移保证，而是新运行方式的重要开发信号。可能影响便携部署、企业模型网关、离线内网的自定义 JSON；先备份配置并在空目录验证模型列表、请求代理、工具权限、SDK 协议兼容性。不要覆盖旧安装目录，也不要把模型真实密钥拷贝到测试环境。Breaking-risk：高，等正式文档再考虑全量升级。</p>
+<h3>4. Worktree 与测试隔离：Medium，适合多 Agent 并行</h3>
+<p>条目含在工作区间移动工作树会话及测试目录隔离、只清理当前执行。对跨盘 Windows 多 Worktree 使用，先检查独立工作树绑定、分支归属、恢复与未提交改动。不能把 PR 列表里的修复等同于所有路径组合均已支持。<a href="https://github.com/QwenLM/qwen-code/pull/22183">官方工作树条目</a></p>
+<h2 id="s3">P1｜OpenAI Codex：0.181.0-alpha.32 仅预发布</h2>
+<p><a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32">官方 Releases</a> 显示 12 月 27 日 20:21 发布、标为 Alpha / prerelease，晚于昨日报道的 alpha.23。说明页未提供足够用户可感知的独立变化，不能凭编号或签名宣称 Windows MCP、Skills、Hooks 全部修好了。稳定版基线仍以自身安装渠道为准。建议记录包渠道、版本、发布时间，隔离地验证相同的模型选择、流式工具和权限流程；不要直接替换正式版本。Breaking-risk：未确认。</p>
+<h2 id="s4">P2｜其他工具逐一核查</h2>
+<ul>
+<li><strong>Google Antigravity（必须覆盖）</strong>：<a href="https://github.com/google-antigravity/antigravity-cli/releases">独立 CLI Releases</a> 首列 1.6.4，仍是 12 月 24 日版本；<a href="https://antigravity.google/docs/changelog/">App/IDE/扩展/SDK changelog</a> 当前抓到 App 2.43.1。没有证据证明 28 日发生新正式升级。通用日志与专门 CLI release 分开对照，不拿 App 版本当 CLI。此前 CLI 1.6.4 的安全/Worktree 修复继续列为基线，今天不重复旧版全文。</li>
+<li><strong>Claude Code</strong>：<a href="https://github.com/anthropics/claude-code/releases">官方 Releases</a> 页面可核验 12 月 24 日发布；仓库虽有后续更新但未确认新正式 CLI 版本。Windows Git Bash、Hook 审批需分别验证，勿从源码日期推出 package 版本。</li>
+<li><strong>Pi</strong>：<a href="https://github.com/earendil-works/pi/releases">官方 Releases</a> 最新条目 1.12.0，12 月 25 日发布。昨天已收录，CI 中 27 日活动不算正式版。便携内网的锁定插件与 Node 运行时不动；只看批准清单中的实际版本兼容。</li>
+<li><strong>OpenCode</strong>：<a href="https://github.com/anomalyco/opencode/releases">官方 Releases</a> 2.6.7 与 native preview.10 的旧基线未确认升级。不同渠道 Latest 不同；Web/desktop/native CLI 可能不是一个包，不混用升级命令。</li>
+<li><strong>Cursor</strong>：<a href="https://cursor.com/changelog">官方 changelog</a> 当前记录最靠前为 12 月 7 日团队 Agent 协作变化；今日 SDK/客户端分阶段部署未核。个人配置、团队服务账号权限分开。</li>
+<li><strong>Gemini CLI</strong>：<a href="https://github.com/google-gemini/gemini-cli/releases">官方 Releases</a> 可见 nightly/preview 多分支，但本窗口无足够证据给出新的稳定版及变更；Antigravity 迁移不能当成 Gemini CLI 安装升级。 </li>
+<li><strong>Grok Build</strong>：<a href="https://docs.x.ai/developers/release-notes">开发者 API Release Notes</a> 只确认旧 API 基线；产品 CLI/插件版本未获得独立来源，待核。 </li>
+<li><strong>Qwen Code</strong>：详见上述 Nightly；保留 0.32.0 正式版作为比较基线。<a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0">Release</a></li>
+</ul>
+<h2 id="s5">今日验证清单（不需要真实业务文件或付费调用）</h2>
+<p>1. 用 PowerShell 的 <code>Get-Command agy -All</code>、<code>Get-Command codex -All</code>、<code>Get-Command pi -All</code> 确认路径，再用对应 <code>--version</code> 读取本机版本。</p>
+<p>2. 对合成的 2 个工作树，验证模型网关配置加载、Hooks 拒绝后不会写文件、MCP 请求报错不会改变其他会话。保留日志中的时间、版本、预期及实际输出。</p>
+<p>3. 给项目的 release 流程记录 stable/prerelease 区分；预发行仅单独安装，失败时回退。 </p>
+<p>4. 本期仅官方公开更新资料核验，没有安装、升级、测试真实工作环境或收费 API。</p>
+</article><footer><small>2026-12-28 补刊 · 依据公开来源重新整理，不代表原任务按时成功。HTML 与完整文字正文同源。</small></footer></main></body></html>
