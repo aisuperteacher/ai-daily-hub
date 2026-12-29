@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球 AI 大模型与 Agent 技术官方日报｜2026-12-29</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e7;color:#222e2b;font:16px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:1050px;margin:auto;padding:clamp(14px,4vw,44px)}header{font-size:13px;letter-spacing:.09em;font-weight:700;border-bottom:4px solid #153c38;padding:12px 0}nav{display:flex;flex-wrap:wrap;gap:8px 14px;padding:15px 0;border-bottom:1px solid #b2bdb3}nav a,a{color:#075c53}h1{font-size:clamp(27px,5vw,44px);line-height:1.25;margin:26px 0}h2{font-size:23px;margin-top:36px;padding:10px 12px;background:#deebe2;border-left:5px solid #126b60}h3{font-size:20px;margin-top:32px}p{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #c6d0c6;padding:9px;text-align:left;vertical-align:top}th{background:#deebe2}.table-wrap{overflow-x:auto;margin:14px 0}pre{overflow:auto;background:#1b2a27;color:#f7f9f4;padding:15px;border-radius:5px;font-size:13px}code{font-family:ui-monospace,Consolas,monospace}.check{display:block;margin:.5em 0}footer{border-top:1px solid #b2bdb3;margin-top:35px;padding:15px 0;font-size:13px}@media(max-width:600px){table{min-width:420px}h2{font-size:20px}h3{font-size:18px}}
+</style></head><body><main><header>AI DAILY HUB · OFFICIAL AI · 2026.12.29</header>
+<nav><a href="#s1">必看摘要</a><a href="#s2">七维分析</a><a href="#s3">13家巡检</a><a href="#s4">版本基线</a><a href="#s5">迁移矩阵</a><a href="#s6">成本与TypeSafe</a><a href="#s7">Checklist</a><a href="#s8">综合判断</a></nav>
+<h1>全球 AI 大模型与 Agent 技术官方日报｜2026-12-29</h1>
+<p><b>北京时间 2026-12-29 10:15 核验截止。</b> 覆盖 12 月 28 日上一期截止后至 12 月 29 日上午，并补录此前遗漏的重要 API 与生命周期事项。日常 CLI/IDE 小版本按职责去重；保留模型 API、Agent Runtime、跨语言企业集成及生产治理变化。</p>
+<h2 id="s1">一、今日必看摘要</h2>
+<p><b>必看 P0：百度千帆旧 Agent 开发服务计划于 2027-01-31 下线。</b> 涉及工作流、知识库、工具及 API 迁移。</p>
+<p><b>必看 P0：Google Managed Agents 持久化环境。</b> 旧 base_environment 将于 2027-01-15 移除，多租户必须重新验证文件系统隔离。</p>
+<p><b>必看 P1：Kimi K3.2 Flash 原厂 API 接入状态补核。</b> 官方快速入门已提供直接调用方式；需验证账户权限、成本和效果。</p>
+<p>其他关注：Qwen Code 0.33.1 备份恢复与模型引用迁移；DeepSeek 图片搜索 API；火山方舟 LTS。</p>
+<h2 id="s2">二、重要官方更新七维分析</h2>
+<h3>01 百度｜千帆旧 Agent 开发服务升级及下线</h3>
+<p><b>① 发布事实：</b>官方公告日期 2026-12-28，计划 2027-01-31 停止原有 Agent 开发服务，由 DuMate 企业版开发平台承接。<a href="https://cloud.baidu.com/doc/qianfan/s/Dmy6z3527?tab=guide">下线公告</a> · <a href="https://cloud.baidu.com/doc/qianfan/s/emy2g3c3r?tab=guide">迁移替代方案</a>。</p>
+<p><b>② 核心机制：</b>原有平台转向新的 Agent Harness。自主规划能力保留但执行引擎改变；工作流编排、知识库、数据库、批量任务及监控暂不支持或存在能力差异；工具广场改为 Skill/MCP 集成。百度 AI 搜索及百科工具不受此旧 Agent 服务下线影响。</p>
+<p><b>③ 价值：</b>这是业务连续性风险，而非普通 SDK 升级。文件挂载不等于完整 RAG，Agent 可运行不代表工作流可无损迁移。</p>
+<p><b>④ 场景：</b>企业客服、知识库问答、跨系统自动化、审批及内部助手。</p>
+<p><b>⑤ 企业工程：</b>Spring Boot Provider Adapter 隔离供应商接口；拆分 Agent 定义、模型配置、工具权限、知识检索、任务状态和业务回执。Nacos 管非敏感路由/灰度，不代替数据备份。</p>
+<p><b>⑥ 迁移与验收：</b>导出 Agent、自定义工具 YAML、知识库源文件和外部 API 配置。YAML 不保证可直接导入；知识库切片不一定能完整导出。PowerShell 扫描：<code>git grep -n -i -E "qianfan|baidubce|agent_id|workflow_id|knowledge_base"</code>。检查 Spring 配置、Nacos、数据库、定时任务。固定 20 条脱敏样本，验证检索引用、工具权限、终态、失败恢复与重复执行。SDK 最低版本、Java 接入、区域、实名和计费仍需账户核验。</p>
+<p><b>⑦ 优先级：必看。</b> 立即启动迁移评估。</p>
+<h3>02 Google｜Managed Agents 持久化环境与 base_environment 退役</h3>
+<p><b>① 发布事实：</b>原始日期 2026-12-22；API 为 v1beta；base_environment 计划 2027-01-15 移除。<a href="https://aistudio.google.com/docs/changelog">Gemini API Changelog</a> · <a href="https://aistudio.google.com/docs/custom-agents#migrating-from-base-environment">迁移指南</a>。</p>
+<p><b>② 机制：</b>旧环境每次执行派生新沙箱；新机制支持持久化执行环境、版本化 Agent Template 和 Agent 更新接口。管理接口包括 <code>/v1beta/agents/templates</code> 与 <code>PATCH /v1beta/agents/{id}</code>；删除 Agent 也会删除其拥有的环境。</p>
+<p><b>③ 价值：</b>长期任务可继续执行，但机械替换字段可能令多个用户共享文件系统，产生严重租户数据泄露风险。</p>
+<p><b>④ 场景：</b>多租户 Agent、长期研究、代码项目和内部文件处理。</p>
+<p><b>⑤ 企业工程：</b>分开建模 Template、Agent Instance、Tenant ID、Sandbox ID、Business Task ID 和 Checkpoint。共享模板不意味着共享可写执行环境。</p>
+<p><b>⑥ 实践：</b><code>git grep -n "base_environment"</code>。单用户迁移到持久化 environment；多租户使用 Template 并为每个用户/租户创建独立 Agent。双租户测试：A 写文件，B 尝试读取，验证拒绝；A 恢复后验证可继续执行。SDK 最低版本、区域、环境计费及数据保留需另核。</p>
+<p><b>⑦ 优先级：必看。</b> 1 月 15 日前完成契约和隔离测试。</p>
+<h3>03 Moonshot｜Kimi K3.2 Flash 原厂 API 状态补核</h3>
+<p><b>① 发布事实：</b>重新核对原厂快速入门、模型列表和价格页；未推断首次开放时刻，也未进行真实账户调用。<a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">快速入门</a> · <a href="https://platform.kimi.ai/docs/models">模型列表</a> · <a href="https://platform.kimi.ai/docs/pricing/chat">价格</a>。</p>
+<p><b>② 机制：</b>Model ID <code>kimi-k3.2-flash</code>；Context 1,048,576 Token；默认输出配置 131,072 Token；Thinking 始终开启；effort 支持 low/medium/high/xhigh/max，默认 max；输入文本、图像、视频，输出文本；Chat Completions；缓存 TTL 默认 5m，可选 1h。图片支持 Base64 或 ms://，不支持任意公网图片 URL；多轮工具调用需保留完整 assistant 消息。</p>
+<p><b>③ 价值：</b>官方建议 K3.1 Pro 负责复杂规划、Flash 负责高频并行执行。官方 APEX-Agents 76.2 属厂商评测，未独立复现；默认 max 可能过度思考。</p>
+<p><b>④ 场景：</b>文档处理、提取、代码库搜索、并行测试和高频只读 Worker。</p>
+<p><b>⑤ 企业工程：</b>Gateway 分开管理 effort、缓存、工具 Schema、任务截止时间；并行 Worker 使用独立工作区、任务 ID 和最小权限。</p>
+<p><b>⑥ 成本与实践：</b>官方价格（美元/百万 Token）：输入 $0.30、输出 $1.20、缓存命中 $0.006、5m 写入 $0.30、1h 写入 $0.60。100K 普通输入+20K 输出约 $0.054，不含缓存写入和工具。PowerShell 示例：</p>
+<pre><code>$body = @{
+  model = "kimi-k3.2-flash"
+  reasoning_effort = "low"
+  messages = @(@{ role = "user"; content = "Summarize this synthetic test case." })
+} | ConvertTo-Json -Depth 8
+Invoke-RestMethod -Method Post -Uri "https://api.moonshot.ai/v1/chat/completions" -Headers @{Authorization="Bearer $env:MOONSHOT_API_KEY"} -ContentType "application/json" -Body $body</code></pre>
+<p>执行会产生真实 API 费用。先对比 low/high 的成功率、Token、P95、工具回执和成本。K2 系列计划于 12 月底退役，具体停服时刻需核验。</p>
+<p><b>⑦ 优先级：必看。</b> 先盘点 K2 依赖，再将 Flash 纳入小规模候选测试。</p>
+<h3>04 阿里｜Qwen Code 0.33.1 / TypeScript SDK 0.1.63</h3>
+<p><b>① 发布事实：</b>正式 Release 日期 2026-12-28。<a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1">CLI Release</a> · <a href="https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.63">SDK Release</a> · <a href="https://github.com/QwenLM/qwen-code/pull/22473">模型引用迁移 PR</a> · <a href="https://github.com/QwenLM/qwen-code/pull/22595">H2 备份 PR</a>。</p>
+<p><b>② 机制：</b>模型 ID 原位编辑及内部引用迁移；已停止的 Managed H2 存储支持流式备份、恢复和应用前校验；新增可选 JDBC/连接获取指标；ACP 扩展实时用量与错误信息。加密备份引擎和 OSS 适配器尚未启用完整用户备份功能。</p>
+<p><b>③ 价值：</b>模型引用一致性、会话恢复和协议能力协商是企业 Agent Runtime 基础；无独立吞吐/恢复成功率数据。</p>
+<p><b>④ 场景：</b>Spring Boot Managed Agent、跨语言 Worker、远程开发、会话备份和模型 Gateway。</p>
+<p><b>⑤ 企业工程：</b>内部稳定模型 ID 关联路由，供应商 Model ID 作为版本化属性；备份内容可能含代码、上下文和凭据引用，必须加密及访问控制。</p>
+<p><b>⑥ 实践：</b><code>qwen --version</code>、<code>java -version</code>、<code>npm view @qwen-code/qwen-code version</code>。测试模型引用一致性、运行中 H2 拒绝不安全备份、停止状态恢复、失败关闭、ACP 未知方法处理。独立构建目标为 macOS/Linux，不能外推 Windows 原生支持。</p>
+<p><b>⑦ 优先级：建议看。</b> 企业 Runtime 团队开展备份及路由契约实验。</p>
+<h3>05 DeepSeek｜Search API 图片搜索</h3>
+<p><b>① 发布事实：</b>原厂 Changelog 日期 2026-12-25，本期补录。<a href="https://api-docs.deepseek.com/updates/">API Changelog</a> · <a href="https://api-docs.deepseek.com/guides/search/">Web Search 指南</a>。</p>
+<p><b>② 机制：</b><code>POST /v1/tools/search</code> 新增 <code>text_to_image</code>、<code>image_to_image</code>。图片结果 content 是文本/图片片段数组。支持 JPEG、PNG、GIF 首帧、WebP；单图 32 MiB、边长 10–8192、请求体 48 MiB。</p>
+<p><b>③ 价值：</b>视觉搜索和多模态 RAG；相关性分数不是校准概率，也不代表图片版权许可。</p>
+<p><b>④ 场景：</b>图片来源调查、图文资料检索、素材管理和多模态研究。</p>
+<p><b>⑤ 企业工程：</b>Java Gateway 使用不同 DTO；限制文件大小、外部 URL、格式和租户权限。外部图片是非可信输入。</p>
+<p><b>⑥ 成本与实践：</b>标准价每千次成功请求 $0.75；HTTP 200 且有结果才计费。文本与图片搜索共享账户级 100 QPS。先 Mock 空结果、null 链接、多态 Schema 和 429 退避，再真实调用。</p>
+<p><b>⑦ 优先级：建议看。</b> 有视觉搜索或多模态 RAG 的项目优先验证。</p>
+<h3>06 字节｜火山方舟模型 LTS 生命周期机制</h3>
+<p><b>① 发布事实：</b>官方文档更新时间 12/26，属于历史机制补录。<a href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/lts-mechanism">LTS 说明</a>。</p>
+<p><b>② 机制：</b>指定模型版本至少支持一年，正式下线前至少提前三个月通知，法律和安全例外另论。官方示例：<code>doubao-seed-2-0-lite-260428</code>、<code>doubao-seed-2-0-mini-260428</code>，版本日 2026-04-28，最早下线 2027-04-30。</p>
+<p><b>③ 价值：</b>降低被动迁移不确定性，但不保证输出永远一致或自动获得新能力。</p>
+<p><b>④ 场景：</b>长期运行的企业文本、多模态和 Agent 系统。</p>
+<p><b>⑤ 工程：</b>建立 Model ID、发布日期、退役日期、通知、替代模型和回归结果登记表，关联 Gateway 灰度配置。</p>
+<p><b>⑥ 行动：</b>盘点滚动别名和固定版本；根据业务评测决定是否锁定版本。价格、Context、工具协议、Thinking、区域和许可按各模型文档核验。</p>
+<p><b>⑦ 优先级：建议看。</b> 长期生产系统纳入选型标准。</p>
+<h3>07 Anthropic｜Java SDK 可恢复 Messages 历史兼容补录</h3>
+<p><b>① 发布事实：</b>2026-12-22 Java SDK 3.27.0。<a href="https://github.com/anthropics/anthropic-sdk-java/releases/tag/v3.27.0">官方 Release</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/resumption">恢复指南</a>。</p>
+<p><b>② 机制：</b>Resumption Beta、服务端超时、恢复拦截器和恢复 Token；stopDetails() 返回联合类型。</p>
+<p><b>③ 价值：</b>长推理可恢复，但不保证工具恰好执行一次。</p>
+<p><b>④ 场景：</b>长文档、复杂推理、Spring Boot Gateway 和长时间工具任务。</p>
+<p><b>⑤ 工程：</b>恢复 Token 当作敏感状态凭证；保存逻辑任务 ID、工具回执、预算和截止时间。</p>
+<p><b>⑥ 实践：</b><code>mvn dependency:tree "-Dincludes=com.anthropic:*"</code>、<code>mvn clean verify</code>。测试暂停、恢复、网络失败、拒绝；检查 Token 不进明文日志，工具回执不重复应用。旧库可能因直接读取 Beta 联合类型出现 ClassCastException，需重新编译。</p>
+<p><b>⑦ 优先级：建议看。</b> Java Agent Runtime 集成团队优先验证。</p>
+<h2 id="s3">三、13 家官方巡检状态</h2>
+<div class="table-wrap"><table><thead><tr><th>厂商</th><th>状态</th><th>核验与待核</th></tr></thead><tbody>
+<tr><td>OpenAI</td><td>待补核</td><td><a href="https://developers.openai.com/api/docs/changelog">API日志</a>、<a href="https://github.com/openai/openai-java/releases">Java</a>、<a href="https://github.com/openai/openai-python/releases">Python</a>、<a href="https://github.com/openai/openai-node/releases">Node</a>；研究和账户灰度待核。</td></tr>
+<tr><td>Anthropic</td><td>历史补录</td><td>Java 3.27.0；<a href="https://platform.claude.com/docs/en/release-notes/overview">平台日志</a>；CLI 日常版本去重。</td></tr>
+<tr><td>Google</td><td>重要更新</td><td><a href="https://aistudio.google.com/docs/changelog">Gemini</a> Managed Agents；<a href="https://deepmind.google/blog/">DeepMind</a>；Vertex 区域和权限待核。</td></tr>
+<tr><td>xAI</td><td>待补核</td><td><a href="https://docs.x.ai/developers/release-notes">API日志</a>；Build、实时语音和定价待核。</td></tr>
+<tr><td>智谱/Z.ai</td><td>待补核</td><td><a href="https://docs.bigmodel.cn/cn/update/new-releases">中文日志</a>；Coding Plan、新权重待核。</td></tr>
+<tr><td>DeepSeek</td><td>重要更新</td><td><a href="https://api-docs.deepseek.com/updates/">API</a> 图片搜索；仓库活动不当作正式版本。</td></tr>
+<tr><td>腾讯</td><td>既有版本复核</td><td><a href="https://cloud.tencent.com/document/product/1823/130675">TokenHub</a> Hy4.1 Flash 已在上一期报道。</td></tr>
+<tr><td>阿里</td><td>重要更新</td><td>Qwen 0.33.1、SDK 0.1.63；<a href="https://docs.qwencloud.com/changelog/models">QwenCloud</a>。</td></tr>
+<tr><td>Kimi</td><td>重要状态补核</td><td><a href="https://platform.kimi.ai/docs/models">模型列表</a>、价格；账户实际可用性待实测。</td></tr>
+<tr><td>字节</td><td>小更新</td><td><a href="https://console.volcengine.com/ark/region%3Acn-beijing/docs/lts-mechanism">LTS</a>；Trae/即梦全渠道待核。</td></tr>
+<tr><td>TypeSafe</td><td>既有版本复核</td><td><a href="https://typesafe.ai/blog">博客</a>、<a href="https://docs.typesafe.ai/models">模型</a>、<a href="https://api.typesafe.ai/redoc">ReDoc</a>。</td></tr>
+<tr><td>Meta</td><td>未能完整核实</td><td><a href="https://research.meta.ai/">研究</a>、<a href="https://huggingface.co/meta-llama">Llama HF</a>、<a href="https://github.com/facebookresearch/sam3/releases">SAM3</a>；Llama Stack 和许可待核。</td></tr>
+<tr><td>百度</td><td>重要更新</td><td>千帆旧 Agent 下线；<a href="https://github.com/PaddlePaddle/PaddleOCR/releases">PaddleOCR</a>、<a href="https://github.com/PaddlePaddle/PaddleNLP/releases">PaddleNLP</a>。</td></tr>
+</tbody></table></div>
+<p>十三家均有查询记录，但部分厂商子渠道和账户动态文档未穷尽；所查渠道无新增不等于全厂商无新增。</p>
+<h2 id="s4">四、正式版本与 Model ID 基线</h2>
+<div class="table-wrap"><table><thead><tr><th>产品</th><th>版本/ID</th><th>状态</th></tr></thead><tbody>
+<tr><td>百度旧 Agent</td><td>2027-01-31</td><td>计划下线</td></tr><tr><td>Google Managed Agents</td><td>v1beta</td><td>旧字段 2027-01-15 移除</td></tr><tr><td>Kimi</td><td>kimi-k3.2-flash</td><td>原厂接入指南已提供</td></tr><tr><td>Qwen CLI / SDK</td><td>0.33.1 / 0.1.63</td><td>正式</td></tr><tr><td>Anthropic Java</td><td>3.27.0</td><td>正式 SDK，恢复功能 Beta</td></tr><tr><td>OpenAI Java/Python/Node</td><td>5.12.1 / 3.76.1 / 7.82.1</td><td>所查正式版本</td></tr><tr><td>Codex / Claude Code / Gemini CLI</td><td>0.180.0 / 2.1.358 / 0.74.1</td><td>所查正式版本</td></tr><tr><td>DeepSeek</td><td>deepseek-flash</td><td>既有模型</td></tr><tr><td>智谱</td><td>glm-5.4</td><td>既有 API</td></tr><tr><td>腾讯</td><td>hy4-flash</td><td>云端升级 Hy4.1 Flash</td></tr><tr><td>TypeSafe</td><td>jev-1.16.0</td><td>既有 LTS</td></tr><tr><td>PaddleOCR/NLP</td><td>3.8.0 / 3.0.0-beta3</td><td>正式/Beta</td></tr>
+</tbody></table></div>
+<h2 id="s5">五、跨厂商兼容性与迁移矩阵</h2>
+<div class="table-wrap"><table><thead><tr><th>风险</th><th>推荐验收</th></tr></thead><tbody>
+<tr><td>千帆 Agent 退役</td><td>导出原始资产，重建工作流并业务回归</td></tr><tr><td>Google 持久化沙箱</td><td>每租户独立实例，验证删除与恢复</td></tr><tr><td>Kimi 默认 max</td><td>显式 effort，记录真实 Token</td></tr><tr><td>Kimi K2 生命周期</td><td>扫描旧 Model ID，保留回退</td></tr><tr><td>Qwen 模型引用</td><td>原子迁移，固定评测集</td></tr><tr><td>Qwen H2 备份</td><td>停止状态、校验、空目录恢复</td></tr><tr><td>DeepSeek 图片搜索</td><td>多态 DTO、空结果、链接安全和限流</td></tr><tr><td>Claude 恢复</td><td>工具回执与模型恢复状态分离</td></tr><tr><td>MCP/Skills/Hooks</td><td>来源审查、参数 ACL、业务回执</td></tr><tr><td>Compaction</td><td>摘要不代替事务记录，重试前查询回执</td></tr>
+</tbody></table></div>
+<p>模型路由至少保存 provider、model_id、version、protocol、region、thinking_effort、request_id、task_id、idempotency_key、execution_status 和 result_receipt。Nacos 管配置；Gateway 管认证、预算、路由和观测；Runtime 管执行和恢复；业务数据库保存最终事实。</p>
+<h2 id="s6">六、成本及 TypeSafe AI 专项</h2>
+<p>Jev 1.16 标准输入 $0.042/百万 Token，输出免费；美国锁定端点 1.1 倍。默认每请求 64K、每问题 32K，扩展到 262K 属实验性。Choice、Score、Noul、Box 是类型化决策原语；Box 需要 Jev 1.14 或以上。</p>
+<p><a href="https://docs.typesafe.ai/models">模型文档</a> · <a href="https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost">价格说明</a>。RLCD、独立校准、P95 和动态 API Schema 本期未取得新增实证。临时优惠不在本日报展开。</p>
+<p>单次成功任务成本 = 模型调用 + 工具 + 重试 + 失败恢复。不同 Tokenizer、模态和工具开销不同，不做不可靠的单价排行榜。</p>
+<h2 id="s7">七、工程行动 Checklist</h2>
+<ul>
+<li>盘点千帆旧 Agent、工作流、知识库及 Java/API 依赖，完成数据导出。</li>
+<li>扫描 Google base_environment，做双租户 Sandbox 测试。</li>
+<li>检查 Kimi K2 依赖，测试 K3.2 Flash low/high。</li>
+<li>本地测试 Qwen H2 备份恢复和模型引用一致性。</li>
+<li>Mock DeepSeek 图片搜索空结果、多态响应和限流。</li>
+<li>建立模型 LTS/退役登记表。</li>
+<li>允许 Claude 成本报表空字段，重新获取历史月度数据。</li>
+<li>补核 Meta、智谱、百度 SDK、Trae 等未完整渠道。</li>
+</ul>
+<h2 id="s8">八、综合判断</h2>
+<p>本期最重要的工程结论是：Agent 业务资产不能与供应商 Runtime 生命周期绑定。百度平台下线可能要求重建业务编排；Google 环境迁移改变文件系统隔离边界；Qwen 恢复与引用迁移、Kimi 高频 Worker 路由提供其他工程参考。</p>
+<p>建议先做不收费的双租户隔离实验和备份恢复实验，再进行真实模型调用。持久化模型会话不等于持久化业务事实，模型判断不等于业务授权。</p>
+<p>本期未执行收费 API 调用、生产迁移、独立 Benchmark 复现或账户资格验证。日常 CLI 小修复、活动优惠和短剧制作流程按职责去重。</p>
+<footer>2026-12-29 · 公开资料核验 · 完整离线报告</footer></main></body></html>
