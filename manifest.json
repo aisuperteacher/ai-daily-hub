@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 399
+    "verified_full_reports": 400
   },
   "categories": [
     {
@@ -1516,6 +1516,13 @@
       "description": "视频生成/编辑、角色一致性、语音、口型驱动、人脸、3D、制作工作流与实战练习。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2026-12-30",
+          "title": "AI 短剧技术雷达｜2026-12-30",
+          "label": "2026-12-30 · LightX2V / Seedance 接入 / Krea 2 图生图 / HyperFrames 0.10.81",
+          "path": "reports/ai-video/2026-12-30.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-29",
           "title": "AI 短剧技术雷达｜2026-12-29",
