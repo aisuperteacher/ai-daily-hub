@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Dev Tools Daily Brief｜2026-12-31</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f0e6;color:#212e36;font:16px/1.8 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(16px,5vw,50px)}header{border-top:10px solid #164f4b;padding:20px 0}h1{line-height:1.2;font-size:clamp(28px,5vw,44px)}h2{border-top:3px solid #164f4b;padding-top:12px;margin-top:36px}h3{border-left:4px solid #bf882b;padding-left:12px}a{color:#145f7c;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:12px;background:#e3eae4;padding:12px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:9px;border:1px solid #bbb;text-align:left;vertical-align:top}th{background:#efe1ba}pre{background:#263541;color:white;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px}code{font-family:Consolas,monospace}figure{max-width:530px;margin:18px auto}figure svg{display:block;width:100%;height:auto}footer{border-top:1px solid #aaa;margin-top:30px;padding-top:12px}.note{background:#e3eae4;border-left:4px solid #164f4b;padding:12px}@media print{body{background:white}nav{display:none}}</style></head><body><main><header><h1>AI Dev Tools Daily Brief｜2026-12-31</h1><p class="note">归档说明：本期复用北京时间 12 月 31 日 06:34 已生成的原日报正文与公开源链接。仅补齐离线 HTML 排版与归档，非再次检索。部分原交互图表在可读导出中未提供完整图形，保留可读说明及原有静态示意；版本和安全风险以相应官方文档为准。</p></header><nav><a href="#s1">一、今日重要变化速览</a><a href="#s2">二、Google Antigravity CLI 1.6.6</a><a href="#s3">三、Gemini CLI：Headless Plan Mode 权限升级修复已合并</a><a href="#s4">四、OpenCode Native 0.1.0-preview.11</a><a href="#s5">五、Pi：远程连接退避与机器注册修复</a><a href="#s6">六、其他必检对象核验结果</a><a href="#s7">七、今日工程决策</a></nav>
+<p><strong>2026 年 12 月 31 日｜星期四｜北京时间</strong></p>
+<p>统计窗口：12 月 30 日 06:30 至 12 月 31 日 06:33。已对照上一期归档，排除重复发布的历史更新。</p>
+<p>今天最值得关注的是 <strong>Antigravity CLI 1.6.6 的权限与无人值守运行行为变化，以及 Gemini CLI 已合并的 Plan Mode 权限升级修复</strong>。</p>
+<h2 id="s1">一、今日重要变化速览</h2>
+<p><strong>Google Antigravity CLI 1.6.6</strong></p>
+<p>正式版 · 12 月 30 日</p>
+<p>(High)</p>
+<p>Windows Junction 权限、Headless 认证、插件安装、共享权限规则、Remote Control、JSON 输出协议等修复。</p>
+<p>行动：Test before upgrading</p>
+<hr>
+<p><strong>Gemini CLI：Plan Mode 安全修复</strong></p>
+<p>主分支已合并 · 12 月 31 日</p>
+<p>(High)</p>
+<p>防止无人值守任务从 Plan Mode 自动提升为 YOLO 权限。</p>
+<p>行动：Change config / 等待正式发行</p>
+<hr>
+<p><strong>OpenCode Native 0.1.0-preview.11</strong></p>
+<p>预发布 · 12 月 31 日</p>
+<p>(High)</p>
+<p>内置 Server 升至 2.7.0，改善 ACP、插件、认证、Windows 后台服务；混用不同 Server 版本可能造成命令重复执行。</p>
+<p>行动：Test before upgrading</p>
+<hr>
+<p><strong>Pi：远程连接退避策略修复</strong></p>
+<p>主分支提交 · 12 月 30 日</p>
+<p>(Medium)</p>
+<p>改善远程 Agent 重连、HTTP 409 处理及复制机器后的注册行为。</p>
+<p>行动：No action（正式版用户）</p>
+<h2 id="s2">二、Google Antigravity CLI 1.6.6</h2>
+<p>(正式 Release) 2026-12-30 13:03:22（北京时间）</p>
+<p>官方 Changelog 与 GitHub Release 一致，包含 5 项改进和 50 项修复。本期筛选真正影响开发工作流的变化。</p>
+<h3>2.1 Windows Junction 与符号链接权限识别</h3>
+<p><strong>变化内容</strong></p>
+<p>通过符号链接或 Windows NTFS Directory Junction 打开的本地工作区，此前可能被错误识别为工作区之外的目录。</p>
+<p>1.6.6 修复后，在 <code>accept-edits</code> 和 <code>auto</code> 模式中，实际属于工作区的文件写入可以按照现有策略自动批准。</p>
+<p><strong>技术意义</strong></p>
+<p>权限系统需要判断真实文件路径，而不能只依赖用户打开项目时使用的路径字符串。</p>
+<figure><svg viewBox="0 0 340 190" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="65" y="8" width="210" height="43" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b" /><text x="170" y="25" text-anchor="middle" font-size="11" fill="currentColor">Agent 打开的工作区</text><text x="170" y="40" text-anchor="middle" font-size="11" fill="currentColor">D:\workspace\project</text><path d="M170 51 V76" stroke="#64748b" stroke-width="1.5" /><path d="M165 70 L170 77 L175 70" fill="none" stroke="#64748b" /><rect x="75" y="78" width="190" height="30" rx="6" fill="#d97706" fill-opacity=".1" stroke="#d97706" /><text x="170" y="97" text-anchor="middle" font-size="11" fill="currentColor">NTFS Junction / Symlink</text><path d="M170 108 V133" stroke="#64748b" stroke-width="1.5" /><path d="M165 127 L170 134 L175 127" fill="none" stroke="#64748b" /><rect x="65" y="135" width="210" height="45" rx="7" fill="#16a34a" fill-opacity=".1" stroke="#16a34a" /><text x="170" y="153" text-anchor="middle" font-size="11" fill="currentColor">实际工作区目录</text><text x="170" y="169" text-anchor="middle" font-size="11" fill="currentColor">E:\projects\project</text></svg></figure>
+<p>旧版本</p>
+<p>可能误判为工作区外部访问，产生额外审批。</p>
+<p>1.6.6</p>
+<p>正确识别工作区内的文件，应用对应权限规则。</p>
+<div class="table-wrap"><table><tr><th>受影响场景</th><th>具体影响</th></tr><tr><td>Windows 10/11</td><td>Junction 工作区权限判断改善</td></tr><tr><td>PowerShell 5.1/7</td><td>通过链接目录进入项目时值得回归</td></tr><tr><td>Git Worktree</td><td>使用链接目录组织工作树时相关</td></tr><tr><td>ACP / Headless</td><td>同样涉及工作区权限识别</td></tr><tr><td>Remote Agent</td><td>本次路径权限修复不适用于该模式</td></tr></table></div>
+<p>原有受保护路径、显式 Ask 规则、<code>force_ask</code> Hooks 和 Strict 权限模式不受此次放宽影响。</p>
+<p><strong>严重度：High｜兼容性利好，涉及权限边界。</strong></p>
+<p><strong>行动：Test before upgrading。</strong></p>
+<pre><code>agy --version
+
+Get-Item . | Format-List FullName,LinkType,Target</code></pre>
+<p>使用临时工作区验证：工作区内允许的写入正常执行，工作区外路径和显式 Ask 规则仍然受到保护。</p>
+<p><strong>Breaking-risk：Medium。</strong>部分原先需要人工审批的工作区内操作可能不再弹出审批。</p>
+<p><strong>谁可以忽略：</strong>不使用链接工作区的普通本地开发者。</p>
+<h3>2.2 Headless 认证行为发生变化</h3>
+<p>未认证的 <code>-p</code> 或 <code>--input-format stream-json</code> 任务现在默认立即失败，并要求先完成登录。</p>
+<p>此前，在存在交互终端的情况下，无人值守命令可能退回交互式 OAuth 授权流程。</p>
+<p><strong>技术意义：</strong>认证初始化与业务任务执行的边界更加明确，避免自动化任务意外进入登录流程。</p>
+<div class="table-wrap"><table><tr><th>场景</th><th>影响</th></tr><tr><td>Windows 定时脚本</td><td>不再依赖自动弹出登录</td></tr><tr><td>CI/CD</td><td>认证失败能更早暴露</td></tr><tr><td>SSH / Linux</td><td>减少无人值守任务卡住</td></tr><tr><td>多账号环境</td><td>降低意外改变已有认证状态的风险</td></tr></table></div>
+<p><strong>严重度：High｜可靠性利好，兼容风险。</strong></p>
+<p><strong>行动：Change config + Test before upgrading。</strong></p>
+<p>交互式环境先确认认证：</p>
+<pre><code>agy --version
+agy login --help</code></pre>
+<p>需要登录时，在授权环境中独立完成 <code>agy login</code>，不要依赖业务脚本自动进入 OAuth。</p>
+<p><strong>Breaking-risk：High。</strong>依赖旧版隐式登录行为的脚本需要调整。</p>
+<p><strong>谁可以忽略：</strong>已完成认证且只使用交互式 CLI 的用户。</p>
+<h3>2.3 Headless JSON 协议与退出行为修复</h3>
+<p>此次版本对程序化调用有几个重要影响：</p>
+<div class="table-wrap"><table><tr><th>项目</th><th>1.6.6 变化</th></tr><tr><td><code>init.tools</code></td><td>使用当前实际文件工具名称</td></tr><tr><td><code>conversation_id</code></td><td>部分提前失败场景仍保留已知会话 ID</td></tr><tr><td><code>--print-timeout</code></td><td>负值不再静默处理，返回退出码 2</td></tr><tr><td>认证期间取消</td><td><code>finished_reason</code> 正确标记为 <code>interrupted</code></td></tr><tr><td><code>/config</code> 文本输出</td><td>未设置值显示 <code>null</code>，不再混同空字符串</td></tr><tr><td>stderr 重定向</td><td>减少动画及 ANSI 控制字符污染日志</td></tr></table></div>
+<p>文件工具名称的变化尤其值得注意：</p>
+<div class="table-wrap"><table><tr><th>旧输出名称</th><th>修正后的名称</th></tr><tr><td><code>view_file</code></td><td><code>read_file</code></td></tr><tr><td><code>write_to_file</code></td><td><code>write_file</code></td></tr><tr><td><code>replace_file_content</code></td><td><code>edit_file</code></td></tr></table></div>
+<p>这里修复的是 <code>stream-json</code> 初始化信息中的工具名称，不意味着所有工具在今天才完成重命名。</p>
+<p><strong>技术意义：</strong>Agent Harness、日志解析器、工具白名单及自动化调度器应以真实工具定义为准，而不是依赖过期的初始化输出。</p>
+<p><strong>严重度：High｜协议可靠性利好，存在解析兼容风险。</strong></p>
+<p><strong>行动：Test before upgrading。</strong></p>
+<pre><code>agy --help
+agy --version</code></pre>
+<p>在已认证测试环境验证负数 timeout 的错误处理：</p>
+<pre><code>agy -p &quot;test&quot; --print-timeout -1
+$LASTEXITCODE</code></pre>
+<p>预期新版应拒绝无效参数，返回退出码 2。</p>
+<p><strong>Breaking-risk：High。</strong>严格校验工具名称、退出码、JSON 字段及事件类型的集成需要回归测试。</p>
+<p><strong>谁可以忽略：</strong>不解析 CLI 输出的普通交互用户。</p>
+<h3>2.4 插件安装与 Windows DNS 修复</h3>
+<p>1.6.6 改善三个实际使用问题：</p>
+<ul><li>Windows 插件 CLI 连接本地语言服务器时，避免 DNS 查询阻塞导致连接超时。</li><li>安装插件时，如果 <code>import_manifest.json</code> 损坏，先检查清单，不再提前复制或覆盖插件文件后才报错。</li><li>支持正确识别包含斜杠的 Git Tag，并改善符号链接及 Junction 插件目录补全。</li></ul>
+<p><strong>技术意义：</strong>插件安装需要先完成来源解析和清单验证，再执行文件变更，避免失败后留下不一致的安装状态。</p>
+<p><strong>严重度：High｜可靠性利好。</strong></p>
+<p><strong>行动：Test before upgrading。</strong></p>
+<pre><code>agy plugin --help
+agy plugin validate --help</code></pre>
+<p>对于企业插件仓库，建议验证损坏清单不会覆盖已有插件，并确认包含斜杠的 Tag 能被正确识别。</p>
+<p><strong>Breaking-risk：Medium。</strong>依赖旧版插件安装错误处理的脚本应重新检查。</p>
+<p><strong>谁可以忽略：</strong>未使用自定义 Plugins 的用户。</p>
+<h3>2.5 权限规则缓存与 Shell 模式安全</h3>
+<p>当 <code>~/.gemini/config/config.json</code> 中的 <code>userSettings</code> 被删除时，旧版本可能继续使用之前缓存的共享权限规则。</p>
+<p>1.6.6 会清除这种情况下的旧规则缓存。文件缺失或格式损坏时，仍保留缓存行为。</p>
+<p>另外，修复了从队列召回普通聊天消息时可能仍停留在 <code>!</code> Shell 模式的问题，降低普通聊天文本被错误作为本地命令执行的风险。</p>
+<p><strong>严重度：High｜安全利好。</strong></p>
+<p><strong>行动：Test before upgrading。</strong></p>
+<pre><code>$cfg = Join-Path $HOME &quot;.gemini/config/config.json&quot;
+
+Test-Path $cfg</code></pre>
+<p>建议在独立测试配置中验证 <code>/permissions</code> 的有效规则，以及普通聊天与 Shell 模式切换行为。不要直接清空实际使用的权限配置。</p>
+<p><strong>Breaking-risk：Medium。</strong>依赖共享规则缓存的用户可能观察到权限行为变化。</p>
+<p><strong>谁可以忽略：</strong>没有共享权限配置、也不使用 Shell 模式的用户。</p>
+<h3>2.6 Remote Control、Swarm 与上下文管理</h3>
+<p>本次还改善了：</p>
+<ul><li>WebRTC 拥塞情况下的交互响应，将小型交互请求优先于大量后台同步。</li><li><code>/swarm</code> 成员等待消息时的 <code>since</code> 参数处理。</li><li>单独执行 <code>/compact</code> 不再占用近期用户请求记录。</li><li>不可用地区导致的模型拒绝停止无效重试。</li><li>流式引用内容去重及存储限制，减少长会话内存占用。</li></ul>
+<p><strong>技术意义：</strong>远程 Agent 的控制平面、任务执行及后台同步需要分别管理，长任务中尤其要避免无效重试和无关上下文堆积。</p>
+<p><strong>严重度：Medium｜性能与稳定性利好。</strong></p>
+<p><strong>行动：Test before upgrading。</strong></p>
+<p>重点测试慢速网络远程控制、多 Agent 消息交付、上下文压缩前后任务恢复。</p>
+<p><strong>Breaking-risk：Low 至 Medium。</strong>依赖引用文本完整长度或旧重试行为的集成需要检查。</p>
+<p><strong>谁可以忽略：</strong>只执行短任务的本地单 Agent 用户。</p>
+<p>官方来源：<a href="https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.6" target="_blank" rel="noopener noreferrer">Antigravity CLI 1.6.6 Release</a> · <a href="https://antigravity.google/docs/changelog/?tab=cli" target="_blank" rel="noopener noreferrer">CLI Changelog</a>。</p>
+<hr>
+<h2 id="s3">三、Gemini CLI：Headless Plan Mode 权限升级修复已合并</h2>
+<p>(已合并，尚未确认正式发行)</p>
+<p>提交：<code>1d1e2a8ec4a3f062042beefc1992f8150b894a7b</code></p>
+<p>合并提交时间：北京时间 <strong>2026-12-31 04:04:31</strong>。</p>
+<p>这是 12 月 29 日日报提到的安全 PR #31123 的实质进展：此前尚未合并，现在已经进入主分支。</p>
+<h3>3.1 核心变化：启动权限决定自动模式转换的上限</h3>
+<p>旧行为：Headless 模式下，退出 Plan 可能自动提升至 YOLO。</p>
+<p>修复后的行为</p>
+<p>自动退出 Plan Mode 不再擅自提升到高于启动时授权的模式。</p>
+<p>源码增加了 <code>launchApprovalMode</code>，并加强高权限模式与工作区信任状态的校验。</p>
+<p>如果使用 Plan Mode 启动，新行为是完成计划后保持只读计划模式，而不是自动进入 YOLO。</p>
+<h3>3.2 对实际开发工作的影响</h3>
+<div class="table-wrap"><table><tr><th>场景</th><th>具体影响</th></tr><tr><td>CI/CD</td><td>旧版自动实施流程可能需要调整</td></tr><tr><td>企业代码审查 Agent</td><td>避免计划任务意外修改代码</td></tr><tr><td>Windows / PowerShell</td><td>同样需要验证实际文件修改行为</td></tr><tr><td>Headless Agent</td><td>启动权限成为重要安全边界</td></tr><tr><td>自定义 Harness / SDK</td><td>应将初始授权与运行时模式转换分开</td></tr><tr><td>不受信任的工作区</td><td>高权限模式受到更严格校验</td></tr></table></div>
+<p><strong>严重度：High｜安全利好，工作流兼容风险。</strong></p>
+<p><strong>行动：Change config（现有自动化需检查）+ 等待正式发行。</strong></p>
+<pre><code>gemini --version
+npm view @google/gemini-cli dist-tags --json
+gemini --help</code></pre>
+<p>正式包含该修复的版本发布后，可以在临时工作区使用：</p>
+<pre><code>gemini --approval-mode plan -p &quot;Analyze this project without modifying files&quot;</code></pre>
+<p>验证计划任务不会意外修改文件或执行实施操作。不要为了恢复旧行为直接启用无限制 YOLO 权限。</p>
+<p><strong>Breaking-risk：High。</strong>依赖退出 Plan 后自动实施的无人值守工作流需要重新设计权限策略。</p>
+<p><strong>谁可以忽略：</strong>不使用 Gemini CLI 或不使用非交互式 Plan Mode 的用户。</p>
+<p>当前 GitHub 与 npm 的正式发行基线仍为 0.74.1，不能将这次源码合并误报成已经可以通过 npm 安装的正式修复。</p>
+<p>官方来源：<a href="https://github.com/google-gemini/gemini-cli/commit/1d1e2a8ec4a3f062042beefc1992f8150b894a7b" target="_blank" rel="noopener noreferrer">合并提交</a> · <a href="https://github.com/google-gemini/gemini-cli/pull/31123" target="_blank" rel="noopener noreferrer">PR #31123</a> · <a href="https://github.com/google-gemini/gemini-cli/releases" target="_blank" rel="noopener noreferrer">Releases</a>。</p>
+<h2 id="s4">四、OpenCode Native 0.1.0-preview.11</h2>
+<p>(Preview) 北京时间 2026-12-31 05:05:08</p>
+<p>这是 Rust Native TUI 的独立预发布版本，内置 OpenCode Server 从 2.6.7 升至 2.7.0，不是 OpenCode 主程序 2.7.1。</p>
+<h3>4.1 最重要的升级风险：不同 Server 版本交替启动</h3>
+<p>OpenCode Native 与常规 OpenCode 可以共享会话、设置及后台 Server。</p>
+<p>如果两者使用不同版本的 Server，可能在切换客户端时重复重启 Server。官方特别指出，进行中的模型任务恢复时可能重复之前的步骤，导致命令执行两次。</p>
+<figure><svg viewBox="0 0 340 220" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="146" height="48" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b" /><text x="81" y="29" font-size="12" text-anchor="middle" fill="currentColor">普通 OpenCode</text><text x="81" y="45" font-size="11" text-anchor="middle" fill="currentColor">Server 2.6.7</text><rect x="186" y="10" width="146" height="48" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b" /><text x="259" y="29" font-size="12" text-anchor="middle" fill="currentColor">Native preview.11</text><text x="259" y="45" font-size="11" text-anchor="middle" fill="currentColor">Server 2.7.0</text><path d="M81 58 V77 H170 V92 M259 58 V77 H170" stroke="#64748b" fill="none" stroke-width="1.5" /><rect x="80" y="94" width="180" height="43" rx="6" fill="#d97706" fill-opacity=".12" stroke="#d97706" /><text x="170" y="111" text-anchor="middle" font-size="12" fill="currentColor">共享后台 Server</text><text x="170" y="127" text-anchor="middle" font-size="10" fill="currentColor">版本切换可能触发重启</text><path d="M170 137 V159 M165 153 L170 160 L175 153" stroke="#64748b" fill="none" /><rect x="45" y="161" width="250" height="42" rx="6" fill="#dc2626" fill-opacity=".09" stroke="#dc2626" /><text x="170" y="178" text-anchor="middle" font-size="12" fill="currentColor">进行中的 Agent 恢复步骤</text><text x="170" y="193" text-anchor="middle" font-size="11" fill="#dc2626">存在命令重复执行风险</text></svg></figure>
+<p>这对数据库变更、部署命令、Git 提交、文件迁移以及其他非幂等操作尤其重要。</p>
+<p><strong>严重度：High｜运行时兼容风险。</strong></p>
+<p><strong>行动：Test before upgrading。</strong></p>
+<pre><code>opencode --version
+opencode-native --version
+
+Get-Command opencode,opencode-native -All
+
+opencode-native update --check</code></pre>
+<p>如果同时使用两个客户端，应先将独立 OpenCode 升级至兼容版本，并在没有重要任务运行时关闭旧窗口、完成版本切换。</p>
+<p>不要将 Native 安装包中的 Server 直接覆盖到原有 OpenCode 安装目录。</p>
+<p><strong>Breaking-risk：High（混用不兼容的 Server 版本时）。</strong></p>
+<p><strong>谁可以忽略：</strong>仅使用普通 OpenCode、不安装 Native Preview 的用户。</p>
+<h3>4.2 ACP 与 MCP 生命周期</h3>
+<p>新版 Native Client 改善 ACP 会话模式、默认 Agent 模型变体、Assistant 消息 ID 和会话结束后的 MCP Server 清理，并同步多项生成 API 类型。</p>
+<p><strong>技术意义：</strong>IDE 或自定义 ACP Client 不能简单地把一个 Assistant Turn 当成只有一个消息 ID 的输出。会话结束也应该释放对应的 MCP 资源。</p>
+<div class="table-wrap"><table><tr><th>场景</th><th>影响</th></tr><tr><td>JetBrains / IDE ACP 集成</td><td>会话状态及消息处理需要回归</td></tr><tr><td>自定义 ACP Client</td><td>检查消息 ID 和事件归属</td></tr><tr><td>多 Agent</td><td>避免不同会话资源相互干扰</td></tr><tr><td>MCP</td><td>检查关闭会话后的资源清理</td></tr></table></div>
+<p><strong>严重度：Medium｜协议及生命周期可靠性利好。</strong></p>
+<p><strong>行动：Test before upgrading。</strong></p>
+<p><strong>Breaking-risk：Medium。</strong>严格依赖旧事件结构或旧生成类型的客户端需要测试。</p>
+<p><strong>谁可以忽略：</strong>不使用 ACP 集成的用户。</p>
+<h3>4.3 Windows 后台服务、插件及 CI 输出</h3>
+<p>新版还改善：</p>
+<ul><li>Windows 后台服务隐藏控制台窗口。</li><li>本地 TUI Plugins 通过符号链接加载及重新加载。</li><li>插件加载超时时直接报错，而不是输出不完整的目录。</li><li>重试步骤的部分文本不再混入 <code>run</code> 最终输出。</li><li>敏感命令参数不再写入日志。</li><li>独立 Server 启动后无法就绪时增加超时处理。</li><li>登录和设备授权流程改善。</li></ul>
+<p><strong>技术意义：</strong>提高 CLI 自动化输出、插件故障识别和后台服务管理的确定性。</p>
+<p><strong>严重度：Medium｜可靠性与安全利好。</strong></p>
+<p><strong>行动：Test before upgrading。</strong></p>
+<p>在 CI 中检查完整输出、错误退出状态、插件超时和后台 Server 就绪检测。</p>
+<p><strong>Breaking-risk：Medium。</strong>依赖旧版部分输出或插件失败后继续运行的脚本可能需要调整。</p>
+<p><strong>谁可以忽略：</strong>普通稳定版 CLI 用户。</p>
+<p>官方来源：<a href="https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11" target="_blank" rel="noopener noreferrer">OpenCode Native preview.11</a> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0" target="_blank" rel="noopener noreferrer">OpenCode 2.7.0</a>。</p>
+<h2 id="s5">五、Pi：远程连接退避与机器注册修复</h2>
+<p>(主分支开发提交) 北京时间 2026-12-30 09:00:38</p>
+<p>本期 GitHub Releases 与 npm Tags 交叉核验结果：</p>
+<p>npm latest</p>
+<p>正式发行</p>
+<p>legacy-node20</p>
+<p>独立旧版渠道</p>
+<h3>5.1 Pi Roam 与远程执行环境</h3>
+<p>当天新增两项相关源码提交：</p>
+<ul><li>远程服务器已有其他 Host 占用时，改善连接退避策略。</li><li>正确等待 HTTP 409 返回的 <code>Retry-After</code>。</li><li>增加随机退避时间，减少大量客户端同步重试。</li><li><code>Retry-After</code> 等待时间设置上限。</li><li>复制机器后，提示将其重新注册为新机器。</li></ul>
+<p><strong>技术意义</strong></p>
+<p>这是分布式系统中的典型重连风暴与节点身份管理问题。</p>
+<p>机制示意图：并非 Pi 实测重连时间数据。</p>
+<div class="table-wrap"><table><tr><th>场景</th><th>影响</th></tr><tr><td>Pi Roam</td><td>降低服务器占用时的无效连接重试</td></tr><tr><td>多机器 Remote Agent</td><td>改善连接竞争</td></tr><tr><td>虚拟机克隆</td><td>避免直接复用既有机器注册身份</td></tr><tr><td>企业远程执行环境</td><td>降低集中重连造成的额外负载</td></tr><tr><td>本地离线 Pi CLI</td><td>不涉及远程连接时影响有限</td></tr></table></div>
+<p><strong>严重度：Medium｜可靠性利好。</strong></p>
+<p><strong>行动：No action（正式版用户）。</strong></p>
+<pre><code>pi --version
+
+npm view @earendil-works/pi-coding-agent dist-tags --json</code></pre>
+<p>不要为了获取这些远程修复而直接升级已锁定版本和 Extensions 的离线部署包。</p>
+<p><strong>Breaking-risk：Low 至 Medium。</strong>依赖旧版重连时序及机器身份管理的自定义集成需要测试。</p>
+<p><strong>谁可以忽略：</strong>仅使用本地 Pi CLI、未使用 Pi Roam 或远程执行环境的用户。</p>
+<p>官方来源：</p>
+<p><a href="https://github.com/earendil-works/pi/commit/6549fef836a13f6e9e8a073761c809616e5dd19a" target="_blank" rel="noopener noreferrer">Pi Roam 退避修复</a> · <a href="https://github.com/earendil-works/pi/commit/ed3cf65fb402dc48990b019e97b828b0b3e85ea9" target="_blank" rel="noopener noreferrer">远程环境注册及退避修复</a> · <a href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent?activeTab=versions" target="_blank" rel="noopener noreferrer">npm Tags</a>。</p>
+<hr>
+<h2 id="s6">六、其他必检对象核验结果</h2>
+<h3>6.1 正式版本与发布渠道</h3>
+<div class="table-wrap"><table><tr><th>工具</th><th>当前核实基线</th><th>本期重要新增</th></tr><tr><td>Codex CLI</td><td>0.180.0</td><td>未确认</td></tr><tr><td>Claude Code</td><td>latest：2.1.358</td><td>未确认</td></tr><tr><td>Claude Code</td><td>stable：2.1.352</td><td>未确认</td></tr><tr><td>Cursor</td><td>独立日志最近记录 12 月 7 日</td><td>未确认</td></tr><tr><td>Pi</td><td>1.12.0</td><td>主分支修复</td></tr><tr><td>OpenCode</td><td>2.7.0</td><td>Native Preview 更新</td></tr><tr><td>Grok Build TUI</td><td>2.0.31</td><td>未确认</td></tr><tr><td>Grok Build Agent SDK</td><td>0.8.8</td><td>未确认</td></tr><tr><td>Gemini CLI</td><td>0.74.1</td><td>主分支安全修复</td></tr><tr><td>Antigravity CLI</td><td>1.6.6</td><td>正式更新</td></tr></table></div>
+<p>特别注意，Claude Code 的 npm <code>latest</code>、<code>next</code> 和 <code>stable</code> 标签不完全相同。当前 <code>latest</code> 与 <code>next</code> 是 2.1.358，而 <code>stable</code> 标签是 2.1.352。</p>
+<h3>6.2 Google Antigravity 独立产品线</h3>
+<p>除 CLI 外，另外检查了 App、IDE、Extensions、SDK、Releases 和 Gemini CLI 迁移文档。</p>
+<div class="table-wrap"><table><tr><th>独立产品</th><th>官方日志可见基线</th></tr><tr><td>Antigravity CLI</td><td>1.6.6（12 月 30 日）</td></tr><tr><td>Antigravity App</td><td>2.43.1（12 月 24 日）</td></tr><tr><td>Antigravity IDE</td><td>2.10.0（12 月 4 日）</td></tr><tr><td>Antigravity SDK</td><td>0.1.24（11 月 16 日）</td></tr><tr><td>JetBrains Extension</td><td>Marketplace 实际分发版本待核</td></tr></table></div>
+<p>JetBrains 官方文档仍要求 IntelliJ 系列 IDE 2026.2.1 或更高版本，未发现足够证据确认本期新增扩展发行。</p>
+<p>官方独立核验入口：<a href="https://antigravity.google/docs/changelog/" target="_blank" rel="noopener noreferrer">App Changelog</a> · <a href="https://antigravity.google/docs/changelog/?tab=ide" target="_blank" rel="noopener noreferrer">IDE</a> · <a href="https://antigravity.google/docs/ide/extensions/jetbrains/" target="_blank" rel="noopener noreferrer">JetBrains</a> · <a href="https://antigravity.google/docs/changelog/?tab=sdk" target="_blank" rel="noopener noreferrer">SDK</a> · <a href="https://antigravity.google/releases/" target="_blank" rel="noopener noreferrer">Releases</a> · <a href="https://antigravity.google/docs/cli/gcli-migration/" target="_blank" rel="noopener noreferrer">迁移指南</a>。</p>
+<p>其他工具官方来源：<a href="https://github.com/openai/codex/releases" target="_blank" rel="noopener noreferrer">Codex</a> · <a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener noreferrer">Claude Code</a> · <a href="https://cursor.com/changelog" target="_blank" rel="noopener noreferrer">Cursor</a> · <a href="https://grok.com/product/build/changelog" target="_blank" rel="noopener noreferrer">Grok Build</a> · <a href="https://docs.grok.com/build/agents-window/agent-sdk/changelog" target="_blank" rel="noopener noreferrer">Grok Agent SDK</a>。</p>
+<h2 id="s7">七、今日工程决策</h2>
+<h3>今日开发环境检查清单</h3>
+<hr>
+<p>预计总耗时</p>
+<p><strong>40 分钟</strong></p>
+<p>建议优先关注 Antigravity CLI 和 Gemini CLI 的权限变化，其次是 OpenCode 混用 Server 版本时的重复执行风险。</p>
+<p>对于 Agent Harness 的设计，今天的更新再次说明三个重要原则：<strong>权限不能在自动状态转换中擅自提升、任务恢复必须考虑幂等性、会话生命周期与底层资源生命周期必须分别管理。</strong></p>
+<h2>八、核验边界</h2><p>本期重要变化来自公开发行记录、官方文档及源码提交，未实际在 Windows 或企业环境安装测试。严重度及 Breaking-risk 属于工程影响评估，并非官方漏洞评级。原定时运行完成正文但未完成 HTML 与归档；本文件为同一期正文的离线归档补齐。</p><footer><a href="../../?topic=ai-coding">返回 AI Coding 日报历史归档</a> · AI Daily Hub · ai-coding · 2026-12-31</footer></main></body></html>
