@@ -1,11 +1,11 @@
 {
   "version": 3,
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "scope": "public_briefings_only",
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 411
+    "verified_full_reports": 412
   },
   "categories": [
     {
@@ -1558,6 +1558,13 @@
       "description": "视频生成/编辑、角色一致性、语音、口型驱动、人脸、3D、制作工作流与实战练习。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2027-01-01",
+          "title": "AI 短剧技术雷达｜2027-01-01",
+          "label": "2027-01-01 · Qwen Audio 4 / GPT Image 编辑状态 / DofiAvatar",
+          "path": "reports/ai-video/2027-01-01.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-31",
           "title": "AI 短剧技术雷达｜2026-12-31",
