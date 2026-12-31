@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 412
+    "verified_full_reports": 413
   },
   "categories": [
     {
@@ -852,6 +852,13 @@
       "description": "跟踪 AI 编码工具官方版本、模型配置、CLI、Windows/PowerShell、MCP、Skills、Hooks 与 Breaking Changes。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2027-01-01",
+          "title": "AI Dev Tools Daily Brief｜2027-01-01",
+          "label": "2027-01-01 · Antigravity 1.6.7 / Gemini Nightly / Grok SDK 0.8.9 / Pi / OpenCode",
+          "path": "reports/ai-coding/2027-01-01.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-31",
           "title": "AI Dev Tools Daily Brief｜2026-12-31",
