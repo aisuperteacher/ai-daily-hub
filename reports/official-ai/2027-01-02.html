@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球 AI 大模型与 Agent 技术官方日报｜2027-01-02</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#20302d;font:16px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:1060px;margin:auto;padding:clamp(14px,4vw,40px)}header{font-size:13px;font-weight:700;border-bottom:3px solid #183f3b;padding:10px 0}h1{font-size:clamp(27px,5vw,42px);line-height:1.3;border-bottom:4px solid #17675e;padding-bottom:16px}h2{margin-top:36px;background:#deebe2;border-left:5px solid #17675e;padding:8px 12px;font-size:22px}h3{font-size:19px;margin-top:28px}a{color:#075c53}nav{display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px 0}.table{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;background:white;font-size:14px}th,td{border:1px solid #bfc9c2;padding:9px;text-align:left;vertical-align:top}th{background:#deebe2}pre{background:#1b2a27;color:#fff;padding:14px;overflow:auto;font-size:13px}label{display:block;margin:8px 0}@media(max-width:600px){table{min-width:420px}h2{font-size:20px}}@media print{body{background:white}nav{display:none}}</style></head><body><main><header>AI DAILY HUB · OFFICIAL AI · 2027.01.02</header><nav><a href="#s1">一、今日必看摘要</a><a href="#s2">二、重要官方更新七维分析</a><a href="#s3">三、13 家厂商 A/B/C/S 巡检矩阵</a><a href="#s4">四、正式版本与 Model ID 基线</a><a href="#s5">五、跨厂商兼容性与迁移矩阵</a><a href="#s6">六、生命周期提醒</a><a href="#s7">七、工程行动 Checklist</a><a href="#s8">八、综合判断</a><a href="#s9">九、末轮补核：Anthropic 第三方遥测数据治理事件</a></nav><h1>全球 AI 大模型与 Agent 技术官方日报</h1>
+<p><strong>2027 年 1 月 2 日｜星期六｜北京时间 UTC+8</strong></p>
+<h2 id="s1">一、今日必看摘要</h2>
+<p>1. <strong>Grok 5 Beta 上期漏报补录。</strong> SpaceX Super Intelligence 于 2026 年 12 月 31 日发布官方公告。API 模型 grok-5-beta 支持 576K 上下文、四档推理强度，但仅向选定企业团队开放，并非 GA。</p>
+<p>2. <strong>Qwen Code 0.36.0：分布式 Agent Runtime 的重要升级。</strong> 1 月 1 日正式发布，增加定时任务分片扫描、请求去重、后台 Worker 恢复和跨工作区授权等机制。</p>
+<p>3. <strong>DeepSeek Harness 0.4.1-alpha.2：会话级联清理与日志写入前校验。</strong> 1 月 1 日发布预览版本，为企业 Agent 的插件治理、任务删除及生命周期管理提供了值得研究的实现案例。</p>
+<p>此外，补录 Qwen 实时语音识别的说话人区分能力，并确认 TypeSafe Jev 标准费率已到生效时间。</p>
+<p><strong>覆盖水位与完整性说明：</strong> 已回读 1 月 1 日完整报告及 manifest。前一期未记录精确覆盖截止 C，本期按北京时间 2026-12-30 07:29:38 至 2027-01-02 07:29:38 的 72 小时估计窗口回扫，并针对旧缺口补查。13 家均已发起官方渠道检索，但部分产品、社媒原帖、地区目录和权重变更未能完整读取，不能将本期所有厂商水位认定为完整推进。预检确认 1 月 2 日文件和索引尚不存在。</p>
+<h2 id="s2">二、重要官方更新七维分析</h2>
+<h3>01｜xAI / SpaceX Super Intelligence：上期漏报补录——Introducing Grok 5</h3>
+<p><strong>① 发布事实。</strong> 官方公告及独立 API 文档均标注 2026-12-31；原始页面未提供可核实的发布时间和时区，因此不虚构精确北京时间。上期 1 月 1 日报告只检查了 API 通用日志，遗漏本次独立模型公告。本期补录，不称为 1 月 2 日首发。</p>
+<p>官方来源：<a href="https://spacexsi.com/news/grok-5">发布公告</a>、<a href="https://docs.grok.com/developers/grok-5-beta">Beta API 文档</a>、<a href="https://docs.grok.com/developers/models">模型目录</a>、<a href="https://docs.grok.com/build/agents-window/models/grok-5-beta">Grok Build 模型说明</a>。</p>
+<p><strong>② 核心机制。</strong></p>
+<div class="table"><table>
+<tr><th>项目</th><th>官方规格</th></tr>
+<tr><td>Model ID</td><td>grok-5-beta</td></tr>
+<tr><td>API Base URL</td><td>https://api.grok.com/v1</td></tr>
+<tr><td>API</td><td>Responses API</td></tr>
+<tr><td>上下文</td><td>576,000 Token，含输入与输出</td></tr>
+<tr><td>默认输出上限</td><td>128,000 Token，含推理和工具调用</td></tr>
+<tr><td>Thinking</td><td>low / medium（默认）/ high / max</td></tr>
+<tr><td>输入与输出</td><td>文本、图像输入；文本输出</td></tr>
+<tr><td>工具</td><td>函数调用、网页搜索、X 搜索、代码执行</td></tr>
+<tr><td>多轮推理</td><td>保留并原样传递加密 reasoning 内容</td></tr>
+<tr><td>开放状态</td><td>限量 Beta；API 仅选定企业团队</td></tr>
+</table></div>
+<p>Grok Build 文档另列 256K 常规上下文及 576K 最大上下文，不能与 API 上限混为一谈。官方宣布 1M 长上下文的后续计划，但尚不属于本期已开放能力。</p>
+<p><strong>③ 价值与证据。</strong> 厂商发布的评测表中，Grok 5 Beta 在 AA Intelligence Index v5.1.1 得 60，在 CodeBench 4.1 得 67.5%。官方还报告 Grok Bot 的单轮执行速度提升约 25%–40%。上述均是厂商发布或引用的结果，未进行独立复现，也不能推导实际企业 P95、SLA 或全面领先所有模型。</p>
+<p><strong>④ 适用场景。</strong> 复杂软件工程、知识工作、多 Agent 编排、工程设计及代码分析。</p>
+<p><strong>⑤ 企业工程帮助。</strong> Java/Spring Boot Gateway 应按供应商独立适配 Responses 协议；保存请求模型、实际响应模型、工具关联 ID、加密推理对象和真实业务回执。不能将加密 reasoning 转成普通文本，也不能因 Base URL 兼容就假定工具、存储、流式事件完全一致。</p>
+<p><strong>⑥ 成本、兼容性与实践。</strong></p>
+<p>以下为官方列示的标准费率基线，单位美元/百万 Token，不使用临时 Beta 折扣作为长期预算：</p>
+<div class="table"><table>
+<tr><th>请求输入长度</th><th>输入</th><th>缓存命中</th><th>输出</th></tr>
+<tr><td>低于 256K</td><td>2.00</td><td>0.20</td><td>6.00</td></tr>
+<tr><td>达到 256K</td><td>4.00</td><td>0.40</td><td>12.00</td></tr>
+</table></div>
+<p>长上下文阶梯适用于达到阈值的整次请求，并非仅超出部分。100K 普通输入加 20K 计费输出按标准价为 $0.32，不含工具费用。Beta 实际优惠及后续 1M 计费计划与当前基线应分开管理。</p>
+<p>官方文档指出 n &gt; 1 会返回 400；有服务端工具或文件附件的请求不受同一 max_output_tokens 限制，应另设任务预算。官方提供 TypeScript、JavaScript、Python 和 HTTP 示例。Java 最低 SDK 版本、账号地区、数据保留条款、开放权重许可与自部署方案未核实。产品端申请页正文未能完整读取，Ultra 等套餐实际资格不作确认。</p>
+<p>PowerShell 接入示例，仅在已获得 Beta API 资格并接受费用时执行：</p>
+<pre><code>$body = @{
+  model = &quot;grok-5-beta&quot;
+  input = &quot;Review a synthetic order validation function.&quot;
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post -Uri &quot;https://api.grok.com/v1/responses&quot; -Headers @{Authorization=&quot;Bearer $env:XAI_API_KEY&quot;} -ContentType &quot;application/json&quot; -Body $body</code></pre>
+<p>先通过 Mock 验证无资格、400、429、加密推理回传、256K 计费分档和未知工具事件。获得权限后再用固定 20 条脱敏任务测成功率、P95、真实用量及总成本，避免直接迁移生产流量。</p>
+<p><strong>⑦ 优先级：必看。</strong> 关注接口和实际资格；现阶段不作为全量生产模型。</p>
+<h3>02｜阿里巴巴：Qwen Code 0.36.0 与 TypeScript SDK 0.1.67</h3>
+<p><strong>① 发布事实。</strong> GitHub 发行记录标注 2027-01-01，SDK 0.1.67 捆绑 CLI 0.36.0。官方原文：<a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0">CLI Release</a>、<a href="https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.67">SDK Release</a>、<a href="https://github.com/QwenLM/qwen-code/pull/23593">定时任务分片 PR #23593</a>。</p>
+<p><strong>② 核心机制。</strong> 本期仅提炼企业 Runtime 机制：</p>
+<p>- 调度器可使用 Rendezvous Hashing 将扫描工作划分为 256 个虚拟分片，根据副本心跳调整归属；默认关闭。</p>
+<p>- POST /session/:id/prompt 可接受小写 UUID v4 promptId，用作轮次 ID 和去重键。</p>
+<p>- 外部 Worker 的后台 Shell 和 Monitor 可保存输出、取消及跨服务重启恢复。</p>
+<p>- Java 宿主可为工作区会话选择模型并声明 Context、推理强度与 Gateway Thinking 配置。</p>
+<p>- 跨工作区 ACP 权限、Git Clone 租约和后继执行者的代次隔离得到加强；Clone 部分能力仍默认禁用或不面向生产。</p>
+<p><strong>③ 价值与证据。</strong> 官方 PR 在一台 MySQL 主机的 10 万条调度记录测试中，64 分片所有者的恢复页查询中位延迟为 190.56ms，而扫描全部 256 分片为 812.16ms。约减少 76.5%，但仅是特定数据库查询实验，不等于集群吞吐、任务完成延迟或故障切换性能。</p>
+<p><strong>④ 适用场景。</strong> 多副本调度、企业 Agent Worker 池、长期任务、Java 控制面与跨语言 ACP 集成。</p>
+<p><strong>⑤ 企业工程帮助。</strong> 分片决定谁扫描任务，租约和 Fencing Token 决定谁能有效执行，业务幂等键决定真实事务能否重复应用。这三者必须分离。Nacos 可管理非敏感配置，数据库保存权威任务状态和回执。后台进程恢复不代表业务事务已成功。</p>
+<p><strong>⑥ 实践与兼容性。</strong> 在隔离的两副本测试环境启用官方配置：</p>
+<pre><code>qwen.managed-agent.automation.sharding-enabled=true</code></pre>
+<p>先备份数据库，验证 H2/MySQL V28 迁移路径，再启动两副本。构造重复 promptId、过期心跳、查询超时和旧 Worker 回写等测试。验收同一业务发生项只形成一个有效运行、后继副本能接管、过期执行者不能覆盖结果、晚到回调不触发第二次输入。另检查跨工作区 ACL、后台 Shell 恢复和显式关闭 Skills 的场景。</p>
+<p>Release 未列已知 Breaking Change，但不代表外部插件、数据库迁移及权限契约无风险。新基础模型 ID、价格、许可、地区与实际模型 Thinking 能力未因本次客户端/SDK 发布得到新确认。</p>
+<p><strong>⑦ 优先级：必看。</strong> 先完成两副本故障恢复实验，再灰度启用分片。</p>
+<h3>03｜DeepSeek：Harness v0.4.1-alpha.2</h3>
+<p><strong>① 发布事实。</strong> GitHub 官方 Release 标注 2027-01-01，标签 dsh-v0.4.1-alpha.2，属于预发布而非稳定版。<a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.2">官方 Release</a>。</p>
+<p><strong>② 核心机制。</strong> 会话删除新增对子 Agent、侧边对话及定时任务的关联清理；session/before-append 事件允许插件在会话日志写入前拒绝追加。图片搜索进入 Harness，另修复 MCP 服务说明过长造成连接失败的问题。上游 Cordis Fiber 异常传播、清理及部分类型契约发生变化。</p>
+<p><strong>③ 价值。</strong> 将会话生命周期、任务依赖与日志校验纳入 Runtime，而非仅做 UI 删除。没有独立性能或安全测试证据。</p>
+<p><strong>④ 场景。</strong> 企业会话管理、插件治理、长期 Agent 任务和视觉检索。</p>
+<p><strong>⑤ 工程帮助。</strong> 删除请求应先处理运行中任务及待执行计划，保留法定或业务所需审计记录，并独立核对外部事务。插件拒绝写入时，不应自动删除真实工具回执；本地日志权限不能替代业务权限。</p>
+<p><strong>⑥ 实践与兼容性。</strong> 建立一个父会话、两个子任务、一项待执行计划及一条已确认外部事务回执。在隔离环境测试删除、插件拒绝追加、进程中断和迟到回调，验收无孤儿任务、已取消计划不再启动、外部回执仍可审计。旧 Cordis 插件应按升级指南回归类型和异常语义。未确认新模型 Context、Thinking、价格、权重或区域变化；图片搜索 API 原始发布日期仍为 12 月 25 日，不重复列为新 API。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 工程机制值得研究，Alpha 不建议直接部署生产。</p>
+<h3>04｜阿里巴巴：Qwen-Audio-4-ASR 的说话人区分更新（历史补录）</h3>
+<p><strong>① 发布事实。</strong> QwenCloud 2026-12-30 模型日志记录，前两期未展开该语音模型变化。涉及 qwen-audio-4-asr-streaming 和 qwen-audio-4-asr。<a href="https://docs.qwencloud.com/changelog/models">官方日志</a>、<a href="https://docs.qwencloud.com/models/qwen-audio-4-asr-streaming">流式模型卡</a>、<a href="https://docs.qwencloud.com/models/qwen-audio-4-asr">非流式模型卡</a>。</p>
+<p><strong>② 核心机制。</strong> 流式 ASR 通过 WebSocket 接收音频并增量返回文字，新增可选实时说话人区分；新加坡、北京的模型卡均标注该区分功能仅受邀开放。北京规格列 1M Context、64K 最大输入和 16K 最大输出；非流式模型提供 HTTP API，其对应长度栏未列具体数值。</p>
+<p><strong>③ 价值。</strong> 将多人的会议、访谈或客服录音按说话人组织，有助于后续摘要及业务提取。说话人分组并非实名身份识别，实际准确率未独立验证。</p>
+<p><strong>④ 场景。</strong> 实时字幕、会议纪要、客服质检及音频知识库。</p>
+<p><strong>⑤ 工程帮助。</strong> Media Gateway 应区分增量和最终文本、说话人标签及时间戳，并对音频授权、留存和敏感字段独立治理。不能将模型生成的说话人标签当作身份认证。</p>
+<p><strong>⑥ 实践与兼容性。</strong> 使用获得授权的双人合成或自录音频，分别测试普通转写与说话人区分，记录 WER、DER、首个稳定字幕时间、最终时间戳、断线恢复及实际用量。模拟同一片段的重复事件，保证下游不重复入库。具体地域费率、完整事件 Schema、Java SDK 版本、权重许可及部署方式尚未完整核实；该功能不应按全账号 GA 配置。模型卡未证实通用 LLM Thinking 参数适用。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 有实时语音业务的团队可先开展契约实验。</p>
+<h3>05｜TypeSafe AI：Jev 1.16 标准计费生效</h3>
+<p><strong>① 官方事实。</strong> 这是此前公告的价格生效节点，不是新模型首发。jev-1.16.0 自 2027-01-01 00:00 UTC，即北京时间 1 月 1 日 08:00，恢复标准输入费率。<a href="https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost">计费说明</a>、<a href="https://docs.typesafe.ai/models">模型文档</a>。</p>
+<p><strong>② 机制。</strong> 输入 $0.042/百万 Token，输出免费；美国锁定端点费率为 1.1 倍。jev-latest 当前仍指向 jev-1.14.0，jev-preview 指向 jev-1.16.0。标准 Context 每请求 64K、每问题 32K；262K 扩展和图像仍属 Danger Zone。</p>
+<p><strong>③ 价值。</strong> 价格与别名是独立变量。固定模型版本可以防止未经回归的置信度阈值漂移。RLCD 和厂商校准宣传不等于实际业务准确率。</p>
+<p><strong>④ 场景。</strong> 分类、业务路由、结构化决策、工具前置审查。</p>
+<p><strong>⑤ 工程帮助。</strong> 对 POST /v1/systemone 的 Choice、Score、Noul、Box 建立明确的类型映射，保留实际响应模型和业务侧阈值。Box 要求 Jev 1.14 或以上；不能以模型置信度代替审批授权。</p>
+<p><strong>⑥ 行动。</strong> 更新成本模型：100M 输入 Token 的标准费用为 $4.20，美国锁定端点为 $4.62。固定 jev-1.16.0 并重新评估误放行率和漏判率。该模型保证至少支持至 2028-12-16，退役至少提前 12 个月通知。ReDoc 仍需 JavaScript，完整动态 Schema、独立 P95、SDK 变化和欧洲/APAC 实际上线未核实。海外数据驻留扩展是此前预告，不能提前视为已开放。</p>
+<p><strong>⑦ 优先级：建议看。</strong> 既有用户更新预算及版本配置；临时优惠活动不另展开。</p>
+<h2 id="s3">三、13 家厂商 A/B/C/S 巡检矩阵</h2>
+<p>A 为发布/研究，B 为模型/产品，C 为变更证据，S 为重大事件快速补查。S 已发起定向搜索，但没有取得可直接核验的社媒原帖时明确标记为未核实，不以旧搜索结果替代。</p>
+<div class="table"><table>
+<tr><th>厂商</th><th>A 发布/研究</th><th>B 模型/产品</th><th>C 变更证据</th><th>S 快查及下一期待核</th></tr>
+<tr><td>OpenAI</td><td><a href="https://openai.com/news/">新闻</a> 最新可见 12/23</td><td><a href="https://developers.openai.com/api/docs/models">模型</a>、<a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">ChatGPT 日志</a></td><td><a href="https://github.com/openai/openai-java/releases/latest">Java</a> 5.13.0、<a href="https://github.com/openai/openai-python/releases/latest">Python</a> 3.77.0、<a href="https://github.com/openai/openai-node/releases/latest">Node</a> 7.83.0、<a href="https://developers.openai.com/api/docs/changelog">API</a></td><td>未获新原帖；Codex 服务端、账号灰度待核</td></tr>
+<tr><td>Anthropic</td><td><a href="https://www.anthropic.com/news">新闻</a> 5.6 公告 12/21</td><td><a href="https://platform.claude.com/docs/en/models/overview">模型</a>、<a href="https://claude.com/changelog">产品日志</a> 12/22</td><td><a href="https://platform.claude.com/docs/en/release-notes/overview">平台</a>、<a href="https://github.com/anthropics/anthropic-sdk-java/releases/latest">Java</a> 3.27.0</td><td>未获新原帖；MCP、Agent SDK、Managed Agents 专属日志待核；末轮发现重要安全公告，发布时间水位待核（见第九章）</td></tr>
+<tr><td>Google</td><td><a href="https://deepmind.google/blog/">DeepMind</a> 已读入口</td><td><a href="https://aistudio.google.com/docs/models">Gemini 模型</a> Carbon/Neon</td><td><a href="https://aistudio.google.com/docs/changelog">API</a> 12/22；<a href="https://github.com/googleapis/python-genai/releases/latest">Python SDK</a> 3.12.0；<a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes">Vertex</a> 返回旧记录</td><td>未获新原帖；Vertex 新入口、Gemini Apps 待核</td></tr>
+<tr><td>xAI / SpaceXSI</td><td><a href="https://spacexsi.com/news">新闻</a> 12/31 Grok 5</td><td><a href="https://docs.grok.com/developers/models">模型</a>、<a href="https://docs.grok.com/developers/grok-5-beta">Beta</a></td><td><a href="https://docs.grok.com/developers/release-notes">API 日志</a> 仍为 12/14；<a href="https://grok.com/product/grok/changelog">产品日志</a> 已读</td><td><strong>重要补录</strong>；官方社媒原帖及消费端资格未核，语音和 Build 细分渠道待核</td></tr>
+<tr><td>智谱</td><td><a href="https://z.ai/blog">博客</a> 未读到列表</td><td><a href="https://docs.z.ai/guides/llm/glm-5.4">GLM-5.4</a></td><td><a href="https://docs.bigmodel.cn/cn/update/new-releases">中文公告</a> 12/02；<a href="https://huggingface.co/zai-org">模型仓库</a></td><td>未获新原帖；Coding Plan、权重 revision 待核</td></tr>
+<tr><td>DeepSeek</td><td><a href="https://www.deepseek.com/">官网</a> 仍示 V4.1 Flash 1214</td><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">模型价格</a></td><td><a href="https://api-docs.deepseek.com/updates/">API 日志</a> 12/25；<a href="https://github.com/deepseek-ai/deepseek-harness/releases">Harness</a> 1/1 Alpha</td><td><strong>小更新/预发布</strong>；研究、独立权重和社媒原帖待核</td></tr>
+<tr><td>腾讯</td><td><a href="https://hunyuan.tencent.com/">混元官网</a> 空壳</td><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型</a> 12/29 修订，未确认独有增量</td><td><a href="https://cloud.tencent.com/document/product/1823/130675">产品动态</a> 12/24；<a href="https://github.com/Tencent-Hunyuan">GitHub</a></td><td>未获新原帖；元宝、独立公告、权重变化待核</td></tr>
+<tr><td>阿里</td><td><a href="https://qwen.ai/">Qwen 官网</a> 空壳；<a href="https://qwenlm.github.io/blog/">旧博客</a> 指向新站</td><td><a href="https://help.aliyun.com/zh/model-studio/models">百炼模型</a></td><td><a href="https://docs.qwencloud.com/changelog/models">QwenCloud</a> 12/30；<a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0">Qwen Code</a> 1/1</td><td><strong>重要更新及补录</strong>；国际区差异、权重和原帖待核</td></tr>
+<tr><td>Kimi</td><td><a href="https://www.kimi.com/blog/">研究博客</a> 已读</td><td><a href="https://platform.kimi.ai/docs/models">模型</a>、<a href="https://platform.kimi.ai/docs/pricing/chat">计费</a></td><td><a href="https://github.com/MoonshotAI/kimi-code/releases/latest">Desktop</a> 1.9.0</td><td>未获新原帖；K2 实际退役及 K3.2 账户资格待核</td></tr>
+<tr><td>字节</td><td><a href="https://seed.bytedance.com/zh/seed_model_portfolio">Seed 模型家族</a> 已读</td><td><a href="https://docs.volcengine.com/docs/ark/model-list?lang=zh">方舟模型</a></td><td><a href="https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh">模型公告</a> 12 月目录；<a href="https://github.com/ByteDance-Seed">GitHub</a></td><td>未获新原帖；即梦、Trae、Managed Agents 及产品/退役日志待核</td></tr>
+<tr><td>TypeSafe</td><td><a href="https://typesafe.ai/blog">博客</a> Jev 1.16</td><td><a href="https://docs.typesafe.ai/models">模型</a>、<a href="https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost">计费</a></td><td><a href="https://docs.typesafe.ai/changelog">日志</a> 12/16；<a href="https://api.typesafe.ai/redoc">ReDoc</a> 空壳</td><td><strong>已知计费节点生效</strong>；Schema、SDK、校准与地区变更待核</td></tr>
+<tr><td>Meta</td><td><a href="https://research.meta.ai/">研究</a> 已读</td><td><a href="https://dev.meta.ai/docs/models">Meta Model API</a> 区分 Muse 托管与开放权重</td><td><a href="https://github.com/facebookresearch/sam3/releases">SAM3</a>、<a href="https://github.com/ogx-ai/ogx/releases/tag/v2.0.0">OGX</a></td><td>未获新原帖；消费端、Llama/Muse 权重许可待核</td></tr>
+<tr><td>百度</td><td><a href="https://ernie.baidu.com/">ERNIE 官网</a> 最新可见 11/11 Preview</td><td><a href="https://cloud.baidu.com/doc/qianfan/index.html">千帆</a>、<a href="https://cloud.baidu.com/product/model.html">文心模型</a></td><td><a href="https://github.com/PaddlePaddle/ERNIE/releases">ERNIE Releases</a>、<a href="https://github.com/PaddlePaddle/PaddleOCR/releases/latest">OCR</a> 3.8.0</td><td>未获新原帖；Java、PaddleNLP、地区与实名计费待核</td></tr>
+</table></div>
+<p><strong>水位结论：</strong> 13 家均发起检索，各行本期目标截止均为 2027-01-02 07:29:38 北京时间；由于均有至少一项必要渠道缺口，所有厂商的全渠道连续成功水位暂不推进。未确认新增的厂商均应标记为部分核验，而非全渠道无新增。下一期仍需回扫待核渠道，不得仅从本期截止向后检索。</p>
+<h2 id="s4">四、正式版本与 Model ID 基线</h2>
+<div class="table"><table>
+<tr><th>产品</th><th>版本或 ID</th><th>状态</th></tr>
+<tr><td>OpenAI Astra</td><td>gpt-6.3-astra</td><td>既有公开目录</td></tr>
+<tr><td>OpenAI Java / Python / Node</td><td>5.13.0 / 3.77.0 / 7.83.0</td><td>所查正式</td></tr>
+<tr><td>Anthropic</td><td>Opus 5.6 / Sonnet 5.6</td><td>既有目录</td></tr>
+<tr><td>Anthropic Java</td><td>3.27.0</td><td>所查正式</td></tr>
+<tr><td>Gemini Carbon / Neon</td><td>gemini-4-carbon / gemini-4-neon</td><td>既有目录</td></tr>
+<tr><td>Google Python GenAI</td><td>3.12.0</td><td>所查正式</td></tr>
+<tr><td>智谱</td><td>glm-5.4</td><td>既有 API</td></tr>
+<tr><td>DeepSeek</td><td>deepseek-flash</td><td>既有 API</td></tr>
+<tr><td>腾讯</td><td>hy4-flash</td><td>既有别名</td></tr>
+<tr><td>Qwen Code / TS SDK</td><td>0.36.0 / 0.1.67</td><td>新确认正式</td></tr>
+<tr><td>Kimi Desktop</td><td>1.9.0</td><td>所查正式</td></tr>
+<tr><td>Seed Evolving</td><td>doubao-seed-evolving</td><td>既有滚动版本</td></tr>
+<tr><td>TypeSafe</td><td>jev-1.16.0</td><td>既有 LTSafe</td></tr>
+<tr><td>百度 PaddleOCR</td><td>3.8.0</td><td>所查正式</td></tr>
+</table></div>
+<p>单列非 GA 或受限能力：grok-5-beta 为限量 Beta；DeepSeek Harness 0.4.1-alpha.2 为 Alpha；qwen-audio-4-asr-streaming 的实时说话人区分为受邀能力；ERNIE 5.5 Flash Preview 为预览产品。Meta 当前目录已读，但本期未逐一核实新的权重版本及许可证，不补填猜测值。</p>
+<h2 id="s5">五、跨厂商兼容性与迁移矩阵</h2>
+<div class="table"><table>
+<tr><th>技术领域</th><th>风险</th><th>建议验收</th></tr>
+<tr><td>Grok 5</td><td>Beta 无资格、上下文阶梯</td><td>模型权限、256K 边界及真实账单</td></tr>
+<tr><td>多轮推理</td><td>加密 reasoning 被改写</td><td>原样保留、工具关联回归</td></tr>
+<tr><td>Qwen 分片</td><td>错误接管、重复扫描</td><td>两副本失效恢复与旧租约拒绝</td></tr>
+<tr><td>请求去重</td><td>promptId 与业务幂等混同</td><td>重复请求仅产生一次真实事务</td></tr>
+<tr><td>DeepSeek Session</td><td>孤儿任务、审计丢失</td><td>级联清理及外部回执保留</td></tr>
+<tr><td>ASR</td><td>增量重复、说话人误归属</td><td>事件去重、WER/DER、同意与留存</td></tr>
+<tr><td>Jev</td><td>别名漂移、阈值失准</td><td>固定 ID、重新校准</td></tr>
+<tr><td>Nacos / Base URL</td><td>动态路由及协议不兼容</td><td>配置版本化、Adapter、回滚</td></tr>
+<tr><td>MCP/Skills/Hooks</td><td>扩展越权</td><td>来源审查、参数 ACL、取消与撤权</td></tr>
+<tr><td>Windows / Compaction</td><td>进程残留、摘要丢失事实</td><td>PowerShell 进程树、检查点及真实回执</td></tr>
+</table></div>
+<p>不同模型的 Tokenizer、推理配置、工具调用和成功率不一致，本期不提供无同口径实测的性能或性价比排行榜。</p>
+<h2 id="s6">六、生命周期提醒</h2>
+<p>Kimi 官方价格页仍表述 K2 系列计划于 2026 年 12 月底退役，尚不能据此确认全面停止服务。应检查旧 Model ID 实际权限并保留明确迁移策略。<a href="https://platform.kimi.ai/docs/pricing/chat">官方说明</a></p>
+<p>Google Managed Agents 的 base_environment 计划 2027-01-15 移除；百度千帆旧 Agent 开发服务计划 2027-01-31 下线。均为此前公告，不重复视为今日新增。<a href="https://aistudio.google.com/docs/changelog">Google 日志</a> · <a href="https://cloud.baidu.com/doc/qianfan/s/Dmy6z3527?tab=guide">百度下线公告</a></p>
+<h2 id="s7">七、工程行动 Checklist</h2>
+<label><input type="checkbox"> 将 Grok 5 记录为限量 Beta，不自动纳入生产默认路由。</label>
+<label><input type="checkbox"> Mock Grok Responses 事件、加密推理及上下文计费边界。</label>
+<label><input type="checkbox"> 验证 Qwen 两副本分片、心跳失效、租约与真实业务幂等。</label>
+<label><input type="checkbox"> 模拟 DeepSeek 会话删除及插件拒绝写入。</label>
+<label><input type="checkbox"> 用授权双人音频测试 ASR 增量事件及说话人区分。</label>
+<label><input type="checkbox"> 更新 Jev 标准价格，固定具体 Model ID 和决策阈值。</label>
+<label><input type="checkbox"> 核对 K2 退役及 Google、百度迁移资产。</label>
+<label><input type="checkbox"> 接续 13 家 A/B/C/S 未核渠道，不推进未经确认的覆盖水位。</label>
+<h2 id="s8">八、综合判断</h2>
+<p>今天最值得深入学习的是<strong>模型发布状态与生产契约治理，以及 Agent 调度中的分片、租约和幂等三层保障</strong>。</p>
+<p>Grok 5 漏报直接证明，通用 API Changelog 的最新日期不能代表厂商没有发布新模型。Qwen 和 DeepSeek 则展示了传统分布式系统技术在 Agent Runtime 中的直接应用：任务分片解决扫描效率，租约解决过期执行者问题，业务幂等解决重复副作用。</p>
+<p>建议优先执行不收费的双副本调度和 Mock API 契约实验。本文未实际调用收费接口、独立复现 Benchmark、进行生产升级或确认账号级权限；所有实践均是待执行方案。完整渠道覆盖仍有缺口，未发现的重要更新不能被排除。</p>
+<h2 id="s9">九、末轮补核：Anthropic 第三方遥测数据治理事件</h2>
+<p>此项是在本期正文形成后的最后一次专项检索中取得的官方材料。页面仅显示最近一小时更新，未提供可核实的绝对发布日期与时刻，暂不将其倒填为截止水位前的新发布。</p>
+<p><strong>① 官方事实。</strong> Anthropic 在<a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">Claude 官方帮助中心公告</a>确认，部分会话、项目及产物标题，以及少量位置数据被错误传输给反欺诈供应商 Sift。公司正在修复并协调数据删除。</p>
+<p><strong>② 技术机制与影响范围。</strong> 涉及 Claude 网页及桌面端等产品的部分元数据；预填提示词链接中的页面 URL 也可能含有提示词。官方说明完整对话及 API 请求、响应未被共享。移动端部分位置数据涉及 2025 年 9 月至 2026 年 7 月发布的应用版本。</p>
+<p><strong>③ 价值。</strong> 该事件说明企业 AI 系统的数据治理不能只检查模型输入，还须覆盖自动生成标题、遥测 SDK、URL、日志和第三方处理商。实际受影响人数及删除完成时间未确认。</p>
+<p><strong>④ 场景。</strong> 企业 AI 助手、Coding Agent、前端遥测及数据防泄漏。</p>
+<p><strong>⑤ 工程帮助。</strong> 在 Java Gateway 与客户端分别建立出站遥测字段白名单；禁止完整 Prompt、业务数据及含密钥的 URL 默认进入第三方分析服务。</p>
+<p><strong>⑥ 行动与验收。</strong> 官方建议移动端升级至 1.260709 或以上，网页端刷新页面，桌面端重启。企业可以使用合成提示词标记验证第三方请求不包含非必要数据，并核查供应商数据处理协议。没有新的 Model ID、Context、Thinking、SDK/API 价格或模型许可变化证据。</p>
+<p><strong>⑦ 优先级：必看（安全及企业治理）。</strong></p>
+<p>巡检矩阵补充：Anthropic 应记为“发现重要安全公告，发布时间水位待核”，而非仅记录未发现新增。</p></main></body></html>
