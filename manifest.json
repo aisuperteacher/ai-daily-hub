@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 423
+    "verified_full_reports": 424
   },
   "categories": [
     {
@@ -1210,6 +1210,13 @@
       "description": "结合 GitHub Trending、Star 增长与仓库更新，分析开源项目用途、成熟度、优劣、风险和场景。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2027-01-02",
+          "title": "GitHub 热榜日报｜2027 年 1 月 2 日",
+          "label": "2027-01-02 · SkillEvaluator / WeKnora / Floci",
+          "path": "reports/github-trending/2027-01-02.html",
+          "kind": "full"
+        },
         {
           "date": "2027-01-01",
           "title": "GitHub 热榜日报｜2027 年 1 月 1 日",
