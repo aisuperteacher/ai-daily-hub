@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 419
+    "verified_full_reports": 420
   },
   "categories": [
     {
@@ -3050,6 +3050,19 @@
       "description": "每周一北京时间09:00更新全球行业趋势，聚焦四大领域，按发生了什么、为何值得关注、接下来该关注什么解读，附来源与行动建议。提前版独立保存。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2027-01-01",
+          "title": "全球行业趋势与工作洞察周报｜第006期提前版",
+          "label": "第006期 · 12/28—01/01 提前版（08:30:12截止）",
+          "path": "reports/industry-weekly/2027-01-04_preview.html",
+          "kind": "full",
+          "edition": "preview",
+          "issue": "006",
+          "period_start": "2026-12-28",
+          "cutoff": "2027-01-01T08:30:12+08:00",
+          "scheduled_date": "2027-01-04",
+          "rolling_window_start": "2026-12-25T08:30:12+08:00"
+        },
         {
           "date": "2026-12-28",
           "title": "全球行业趋势与工作洞察周报｜第005期",
