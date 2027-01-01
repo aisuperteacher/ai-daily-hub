@@ -5,7 +5,7 @@
   "readme": "本仓库仅展示已经提交的完整 HTML 报告；页面内容由 categories[].reports 索引。",
   "counts": {
     "topic_count": 11,
-    "verified_full_reports": 420
+    "verified_full_reports": 421
   },
   "categories": [
     {
@@ -2071,6 +2071,13 @@
       "description": "追踪抖音、小红书、视频号、B 站、YouTube、TikTok 等平台创作规则、政策和激励机会。",
       "source_status": "partial_archive",
       "reports": [
+        {
+          "date": "2027-01-01",
+          "title": "自媒体政策周报｜2027 年 1 月 1 日跨年提前刊",
+          "label": "2027-01-01 · 跨年提前刊",
+          "path": "reports/creator-policy/2027-01-01.html",
+          "kind": "full"
+        },
         {
           "date": "2026-12-27",
           "title": "自媒体政策周报｜2026年12月21日至27日",
